@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="artifact-thumbnail" href="thumb.png">
 <title>Politique+</title>
-<meta name="claude:search" content="Politique+ est une application web en français pour suivre la présidentielle 2027 : un débat par jour sur lequel voter, illustré par des citations sourcées des sept principaux candidats. On y trouve aussi des extraits de discours, des fiches candidats, une boussole politique de 26 questions qui croise vos réponses avec les citations des candidats et les votes réels des groupes de députés et un jeu « Qui a dit ça ? ». Design sombre et immersif, halos bleu et rouge animés, cartes en verre dépoli et textes qui apparaissent mot à mot.">
+<meta name="claude:search" content="Politique+ est une application web en français pour suivre la présidentielle 2027 : un débat par jour sur lequel voter, illustré par des citations sourcées des sept principaux candidats. On y trouve aussi des extraits de discours, une vidéothèque d'extraits vidéo horodatés avec leur transcription, des fiches candidats, une boussole politique de 26 questions qui croise vos réponses avec les citations des candidats et les votes réels des groupes de députés et un jeu « Qui a dit ça ? ». Design sombre et immersif, halos bleu et rouge animés, cartes en verre dépoli et textes qui apparaissent mot à mot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;125,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -374,9 +374,16 @@ body.txl #app{zoom:1.15}
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="data.js"></script>
+<script src="debats.js"></script>
 <script src="live.js" onerror="void 0"></script>
 <script src="boussole.js"></script>
 <script src="presidentielle.js"></script>
+<script src="candidats.js"></script>
+<script src="videos.js"></script>
+<script src="impacts.js"></script>
+<script src="evolution.js"></script>
+<script src="promesses.js"></script>
+<script src="duel.js"></script>
 <script>
 {
 const D = window.PP;
@@ -457,6 +464,7 @@ function viewDebate(n, isToday) {
     <div class="subv"><button data-vote="neutre" data-id="${d.id}" aria-pressed="${v==='neutre'}">Sans avis</button><span id="rnote"></span>${isToday ? '<span class="timer" id="timer"></span>' : ''}</div>
     <details class="ctxt"><summary>Le contexte en 1 minute</summary><div class="in"><p style="margin:0">${esc(d.ctx)}</p>
       <div class="args"><div class="p"><b>L'argument pour</b>${esc(d.pour)}</div><div class="c"><b>L'argument contre</b>${esc(d.contre)}</div></div></div></details>
+    ${window.PPdeb ? PPdeb(d) : ''}
     ${isToday ? statsHtml() : ''}
   </section>
   <section>
@@ -509,7 +517,7 @@ function viewCandidates() {
   aura('#2f5bff', '#ff2e4d', '#0e9a86');
   const max = Math.max(...D.candidates.map(c => c.poll));
   return `<div class="view"><section>
-    <div class="sh"><div><h2>Les 7 candidats</h2><p>Classés selon la moyenne des intentions de vote au premier tour. La liste officielle sera connue après la clôture des parrainages, en mars 2027.</p></div></div>
+    <div class="sh"><div><h2>Les 7 candidats</h2><p>Classés selon la moyenne des intentions de vote au premier tour. La liste officielle sera connue après la clôture des parrainages, en mars 2027.</p></div><a class="btn" href="#promesses">Promesses face aux votes</a></div>
     <div class="cands">${D.candidates.map((c, i) => `<a class="glass cand rv" href="#c-${c.id}" style="--c:${c.color};--d:${i}"><span class="glow"></span>
       <div class="row" style="flex-wrap:nowrap">${av(c, 1)}<div><h3>${esc(c.name)}</h3><div class="party">${esc(c.party)}</div></div></div>
       <div class="big">${c.poll.toLocaleString('fr-FR')}<small> %</small></div>
@@ -525,6 +533,8 @@ function viewProfile(id) {
   return `<div class="view"><section class="prof">${av(c, 1)}<div><h1>${words(c.name)}</h1>
       <div class="meta">${esc(c.party)} · ${esc(c.role)} · ${esc(c.slogan)}</div>
       <div class="row" style="margin-top:18px"><span class="pill">${c.poll.toLocaleString('fr-FR')} % d'intentions de vote</span><a class="btn" href="#candidats">← Tous</a><a class="btn solid" href="#extraits-${c.id}">Ses discours</a></div></div></section>
+    ${window.PPfiche ? PPfiche(id) : ''}
+    ${window.PPP ? PPP.card(id) : ''}
     ${D.props.some(p => p.c === id) ? `<section><div class="sh"><div><h2 class="rv">Ses propositions</h2><p class="rv">Résumés de la rédaction, pas des citations. Chacun renvoie à sa source.</p></div><a class="btn" href="#comparer">Comparer</a></div>
       <div class="cmp" style="margin-top:0">${D.props.filter(p => p.c === id).map((p, i) => `<div class="glass rv" style="--c:${c.color};--d:${i % 3}"><span class="pill" style="align-self:flex-start">${esc(p.theme)}</span><div style="font-size:16px;line-height:1.45">${esc(p.t)}</div>${srcLine(p)}</div>`).join('')}</div></section>` : ''}
     ${(() => { const k = Object.keys(G).find(x => G[x].cand === id); return k ? `<section><div class="sh"><div><h2 class="rv">Les votes de son groupe</h2><p class="rv">${esc(G[k].name)} à l'Assemblée nationale, d'après Datan.</p></div><a class="btn" href="#votes">Tous les votes</a></div>
@@ -542,6 +552,7 @@ function viewExcerpts() {
   aura(c.color, c.color, '#05071a');
   return `<div class="view exs" style="--c:${c.color}">
     <div class="chips" role="group" aria-label="Filtrer par candidat"><button data-exf="all" aria-pressed="${exFilter==='all'}">Tous</button>${D.candidates.map(x => `<button data-exf="${x.id}" aria-pressed="${exFilter===x.id}">${esc(x.short)}</button>`).join('')}</div>
+    ${window.PPV ? PPV.teaser() : ''}
     <div id="exbox">
       <div class="eyebrow" style="margin-top:34px"><b>${esc(e.title)}</b><span>· extrait ${exIdx+1} sur ${list.length}</span></div>
       <blockquote class="exq${e.t.length > 220 ? ' long' : ''}">${words(e.t)}</blockquote>
@@ -581,6 +592,7 @@ function viewCompare() {
   const show = c => !cmpOn.size || cmpOn.has(c.id);
   return `<div class="view"><section>
     <div class="sh"><div><h2>Comparer les candidats</h2><p>La carte des positions, thème par thème. Touchez une ligne pour voir le détail, et choisissez les candidats à mettre face à face.</p></div></div>
+    ${window.PPduel ? PPduel.teaser() : ''}
     <div class="glass mx rv"><table><thead><tr><th>Thème</th>${D.candidates.map(c => `<th>${esc(c.short)}</th>`).join('')}</tr></thead>
       <tbody>${T.map(th => `<tr data-th="${esc(th)}" aria-selected="${th === cmpTheme}"><td>${esc(th)}</td>${D.candidates.map(c => `<td>${cell(c.id, th)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <div class="legend"><span><i style="background:#34d378"></i>Pour</span><span><i style="background:#ff2e4d"></i>Contre</span><span><i style="background:#9aa0c8"></i>Autre piste</span><span><i style="border:2px solid #9aa0c8;width:8px;height:8px"></i>Proposition seule</span><span>Sur la question du débat du thème. Positions tranchées : résumé éditorial.</span></div>
@@ -624,7 +636,7 @@ function detail(sc) {
   const tot = sc.tot, sum = tot ? tot[0] + tot[1] + tot[2] : 0, ks = Object.keys(G).sort((a, b) => (sc.g[b][1] + sc.g[b][2] + sc.g[b][3]) - (sc.g[a][1] + sc.g[a][2] + sc.g[a][3]));
   return `${hemiVote(sc)}<div class="cols"><div>
       <h4>Le texte</h4><p>${esc(sc.what)}</p>
-      <div class="cons"><h4>Ce que ça change</h4><p>${esc(sc.cons)}</p></div>
+      <div class="cons"><h4>Ce que ça change</h4><p>${esc(sc.cons)}</p></div>${window.PPI ? PPI.card(sc) : ''}
       ${tot ? `<h4>Résultat</h4><div class="tbar"><i style="width:${100*tot[0]/sum}%;background:#34d378"></i><i style="width:${100*tot[1]/sum}%;background:#9aa0c8"></i><i style="width:${100*tot[2]/sum}%;background:#ff2e4d"></i></div><div class="src">${tot[0]} pour · ${tot[1]} abstentions · ${tot[2]} contre</div>` : ''}
       <div class="you"><b style="font-size:14px">Et vous ?</b><button class="p" data-sv="P" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='P'}">Pour</button><button class="c" data-sv="C" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='C'}">Contre</button></div>
       <div class="src" style="margin-top:14px"><span>${esc(sc.srcl || "Datan · scrutin public de l'Assemblée nationale")}</span><a href="${esc(sc.u)}" target="_blank" rel="noopener">Voir le scrutin ↗</a></div>
@@ -642,7 +654,7 @@ function viewVotes() {
     <h1 class="q" style="font-size:clamp(40px,7vw,88px)">${words('Les actes, pas seulement les mots.')}</h1>
     <p style="max-width:640px;color:var(--mute);font-size:17px;line-height:1.55;margin:18px 0 0">Comment les groupes des candidats ont voté sur ${D.scrutins.length} textes marquants, et ce que chaque vote a changé. Touchez un vote pour le détail et donnez votre avis.</p>
   </section>
-  <section style="padding-bottom:0"><div class="chips tabs" role="tablist">${[['scrutins','Les scrutins'],['essentiel','L’essentiel en un coup d’œil'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements'],...(D.live ? [['semaine','Cette semaine']] : [])].map(([k, l]) => `<button role="tab" data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
+  <section style="padding-bottom:0"><div class="chips tabs" role="group" aria-label="Rubriques">${[['scrutins','Les scrutins'],['apres','Et après ? Conséquences'],['senat','Sénat'],['europe','Parlement européen'],['essentiel','L’essentiel en un coup d’œil'],['temps','Dans le temps'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements'],...(D.live ? [['semaine','Cette semaine']] : [])].map(([k, l]) => `<button data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
   ${vTab !== 'scrutins' ? '' : `<section>
     <div class="chips" role="group" aria-label="Thème"><button data-vth="all" aria-pressed="${vTheme==='all'}">Tous les thèmes</button>${TH.map(t => `<button data-vth="${esc(t)}" aria-pressed="${vTheme===t}">${esc(t)}</button>`).join('')}</div>
     <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher un vote</span><input id="vq" type="search" placeholder="Rechercher : retraites, ZFE, censure…" value="${esc(vQ)}" autocomplete="off"></label>
@@ -1023,7 +1035,18 @@ function viewSemaine() {
     ${fresh.length ? `<div class="glass vt rv"><table><tbody>${fresh.map(x => `<tr class="r" tabindex="0" data-goto="${x.id}"><td><div class="tt">${esc(x.title)}</div><div class="mt"><span class="res ${x.res==='Adopté'?'ok':'ko'}">${x.res}</span>${esc(x.date)} · ${esc(x.theme)}</div>${rbar(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="src">Tous les votes marquants récents sont déjà décryptés dans l’onglet « Les scrutins ».</p>'}
   </section>`;
 }
+/* Sénat + Parlement européen : code et données dans senat.js / europe.js, chargés à la demande */
+let chP = null;
+function viewChambres() {
+  const f = window.PPX && (vTab === 'senat' ? PPX.viewSenat : PPX.viewEurope);
+  if (f) { PPX.setH({esc, av, C, GL, gc, rbar, render, toast, heat, how}); return f(); }
+  chP ||= ['senat.js', 'europe.js'].reduce((p, s) => p.then(() => new Promise(res => { const sc = document.createElement('script'); sc.src = s; sc.onload = sc.onerror = res; document.head.appendChild(sc); })), Promise.resolve()).then(() => { if (location.hash.startsWith('#votes')) { const y = scrollY; render(); scrollTo(0, y); } });
+  return '<section><p class="src" role="status" style="padding:40px 0">Chargement des votes…</p></section>';
+}
 function vTabHtml() {
+  if (vTab === 'senat' || vTab === 'europe') return viewChambres();
+  if (vTab === 'apres') return window.PPI ? PPI.view() : '';
+  if (vTab === 'temps') return window.PPE ? PPE.view() : '';
   if (vTab === 'semaine' && LV) return viewSemaine();
   if (vTab === 'essentiel') return viewEssentiel();
   if (vTab === 'deputes') return viewDeputes();
@@ -1125,11 +1148,14 @@ function render() {
   let html;
   if (h.startsWith('c-')) html = viewProfile(h.slice(2));
   else if (h.startsWith('extraits')) { const f = h.split('-')[1]; if (f && C[f] && exFilter !== f) { exFilter = f; exIdx = 0; } html = viewExcerpts(); }
+  else if (h.startsWith('videos') && window.PPV) html = PPV.view(h);
   else if (h === 'candidats') html = viewCandidates();
   else if (h.startsWith('boussole')) html = window.PPB ? PPB.view(h) : viewCompass();
+  else if (h.startsWith('promesses') && window.PPP) html = PPP.view(h);
   else if (h === 'jeu') html = viewGame();
-  else if (h === 'comparer') html = viewCompare();
-  else if (h.startsWith('votes')) { if (!DP && D.datan) initDatan(); if (!DP) { loadDatan(); html = '<div class="view"><p role="status" style="padding:60px 0;color:var(--mute)">Chargement des données de l’Assemblée…</p></div>'; } else { const id = h.split('-')[1]; if (id === 'semaine' && D.live) vTab = 'semaine'; else if (id && D.scrutins.some(x => x.id === id)) { vOpen = id; vTheme = 'all'; vTab = 'scrutins'; } html = viewVotes(); } }
+  else if (h.startsWith('comparer-') && window.PPduel) html = PPduel.view(h);
+  else if (h === 'comparer' || h.startsWith('comparer-')) html = viewCompare();
+  else if (h.startsWith('votes')) { if (!DP && D.datan) initDatan(); if (!DP) { loadDatan(); html = '<div class="view"><p role="status" style="padding:60px 0;color:var(--mute)">Chargement des données de l’Assemblée…</p></div>'; } else { const id = h.split('-')[1]; if (id === 'semaine' && D.live) vTab = 'semaine'; else if (id === 'apres') vTab = 'apres'; else if (id === 'temps') vTab = 'temps'; else if (id && D.scrutins.some(x => x.id === id)) { vOpen = id; vTheme = 'all'; vTab = 'scrutins'; } html = viewVotes(); } }
   else if (h.startsWith('presidentielle') && window.PPpres) html = window.PPpres.view();
   else if (h === 'archives') html = viewArchive();
   else if (h.startsWith('jour-')) { const n = parseInt(h.slice(5), 10); html = viewDebate(isNaN(n) ? today : Math.max(0, Math.min(n, today + D.debates.length)), n === today); }
@@ -1137,7 +1163,7 @@ function render() {
   app.innerHTML = html;
   app.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
   refreshResults(); tick();
-  const base = h.startsWith('c-') ? 'candidats' : h.startsWith('jour') ? 'archives' : h.split('-')[0];
+  const base = h.startsWith('c-') ? 'candidats' : h.startsWith('jour') ? 'archives' : h.startsWith('videos') ? 'extraits' : h.split('-')[0];
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + base));
   if (h.startsWith('votes-')) setTimeout(() => app.querySelector(`tr[data-sc="${vOpen}"]`)?.scrollIntoView({block:'center'}), 60);
 }

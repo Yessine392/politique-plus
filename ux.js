@@ -39,7 +39,7 @@ function convValue(v, text) {
     if (hex) { const h = hex.length === 3 ? hex.replace(/./g, x => x + x) : hex; c = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
     else c = [+r, +g, +b];
     let n = conv(c[0], c[1], c[2]);
-    if (!n) { if (!text || lum(c) <= .16) return m; n = deepen(c); }
+    if (!n) { const neutral = Math.max(...c) - Math.min(...c) <= 70; if (!text || (text === 'neutral' && !neutral) || lum(c) <= .16) return m; n = deepen(c); }
     return a != null ? `rgba(${n.join(',')},${a})` : `rgb(${n.join(',')})`;
   });
 }
@@ -55,7 +55,7 @@ function walk(rules, out) {
       for (let i = 0; i < r.style.length; i++) {
         const p = r.style[i]; if (!PROP.test(p)) continue;
         const v = r.style.getPropertyValue(p); if (!v) continue;
-        body += `${p}:${convValue(v, p === 'color' || p === 'caret-color')}${r.style.getPropertyPriority(p) ? '!important' : ''};`;
+        body += `${p}:${convValue(v, p === 'color' || p === 'caret-color' ? 'all' : p.startsWith('--') ? 'neutral' : '')}${r.style.getPropertyPriority(p) ? '!important' : ''};`;
       }
       if (body) out.push(`${prefix(r.selectorText)}{${body}}`);
     } else if (r.cssRules && r.conditionText != null && !(r instanceof CSSKeyframesRule)) {
@@ -65,7 +65,7 @@ function walk(rules, out) {
   }
 }
 const EXTRA = `
-html.light{color-scheme:light}
+html.light{color-scheme:light;--mute:#4a4e6c}
 html.light .aura i{opacity:.2!important;filter:blur(110px)}
 html.light .aura:after{opacity:.35}
 html.light [fill="#fff"],html.light [fill="white"],html.light [fill="#f3f4ff"]{fill:#0d1030}
@@ -87,7 +87,8 @@ function buildLight() {
 }
 const sysLight = matchMedia('(prefers-color-scheme: light)');
 const forced = (new URLSearchParams(location.search).get('theme') || '').match(/^(light|dark)$/)?.[0];
-let theme = forced || get(KT) || 'dark';
+const viewer = () => root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; // thème imposé par la visionneuse Claude, s'il y en a un
+let theme = forced || get(KT) || viewer();
 function applyTheme(t, save) {
   theme = t;
   if (t === 'light') buildLight();
@@ -100,11 +101,14 @@ function applyTheme(t, save) {
 const ICON_SUN = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
 const ICON_MOON = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 if (theme === 'light') applyTheme('light');
+new MutationObserver(() => { if (!forced && !get(KT) && viewer() !== theme) applyTheme(viewer()); }).observe(root, {attributes: true, attributeFilter: ['data-theme']});
 sysLight.addEventListener?.('change', e => { if (!get(KT) && !forced) applyTheme(e.matches ? 'light' : 'dark'); });
 
 /* ---------- styles propres à ce module ---------- */
 const base = document.createElement('style'); base.id = 'ux-base';
 base.textContent = `
+:root{--mute:#b9bedf}
+.sel>span{color:var(--ink);opacity:.9}
 #thm{display:inline-grid;place-items:center}
 @media(max-width:820px){.bar #thm{margin-left:auto}.bar #thm+.tsz{margin-left:8px}}
 @media(max-width:820px){nav{overflow-x:auto;scrollbar-width:none;justify-content:flex-start;scroll-snap-type:x proximity}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 54px;scroll-snap-align:center}}
