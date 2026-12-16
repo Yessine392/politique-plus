@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="artifact-thumbnail" href="thumb.png">
+<title>Politique+</title>
+<meta name="claude:search" content="Politique+ est une application web en français pour suivre la présidentielle 2027 : un débat par jour sur lequel voter, illustré par des citations sourcées des sept principaux candidats. On y trouve aussi des extraits de discours, des fiches candidats, une boussole d'affinités et un jeu « Qui a dit ça ? ». Design sombre et immersif, halos bleu et rouge animés, cartes en verre dépoli et textes qui apparaissent mot à mot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;125,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05071a;--ink:#f3f4ff;--mute:#a3a8cc;--glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.12);
+--blue:#2f5bff;--red:#ff2e4d;--a1:#2f5bff;--a2:#ff2e4d;--a3:#5a2bff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.04;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+
+/* --- aura animée --- */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.aura i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.55;transition:background 1.2s var(--ease)}
+.aura .b1{background:var(--a1);left:-20vmax;top:-25vmax;animation:flot 22s ease-in-out infinite alternate}
+.aura .b2{background:var(--a2);right:-25vmax;top:10vmax;animation:flot 26s ease-in-out -8s infinite alternate-reverse;opacity:.42}
+.aura .b3{background:var(--a3);left:20vmax;bottom:-35vmax;animation:flot 30s ease-in-out -4s infinite alternate;opacity:.35}
+.aura:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0,transparent 40%,var(--bg) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+@keyframes flot{to{transform:translate(10vmax,8vmax) scale(1.18) rotate(30deg)}}
+
+/* --- en-tête --- */
+header{position:sticky;top:0;z-index:30;padding:14px 0}
+header:before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;background:rgba(5,7,26,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 21px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--blue) 0 33%,#fff 0 66%,var(--red) 0);box-shadow:0 0 18px var(--blue)}
+.logo b{color:var(--red)}
+nav{margin-left:auto;display:flex;gap:2px;padding:5px;border-radius:99px;background:rgba(12,14,40,.55);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+nav a{position:relative;z-index:0;text-decoration:none;padding:9px 15px;border-radius:99px;font-weight:600;font-size:14px;color:var(--mute);transition:color .25s;white-space:nowrap;display:flex;align-items:center;gap:7px}
+nav a svg{width:18px;height:18px;display:none}
+nav a:hover{color:#fff}
+nav a[aria-current]{color:#05071a}
+nav a[aria-current]:before{content:"";position:absolute;inset:0;border-radius:99px;background:#f3f4ff;z-index:-1;animation:pill .35s var(--ease)}
+@keyframes pill{from{transform:scale(.7);opacity:0}}
+@media(max-width:820px){
+ header{padding:12px 0}
+ nav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));margin:0;justify-content:space-between;z-index:40;border-radius:22px;padding:6px}
+ nav a{flex:1;flex-direction:column;gap:3px;font-size:10.5px;padding:8px 2px;border-radius:16px}
+ nav a[aria-current]:before{border-radius:16px}
+ nav a svg{display:block}
+ body{padding-bottom:96px}
+}
+
+/* --- primitives --- */
+main{min-height:70vh}
+.view{animation:entre .6s var(--ease) both}
+@keyframes entre{from{opacity:0;transform:translateY(14px)}}
+.eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--mute)}
+.eyebrow .live{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,46,77,.6);animation:pouls 1.8s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 10px rgba(255,46,77,0)}100%{box-shadow:0 0 0 0 rgba(255,46,77,0)}}
+.eyebrow b{color:#fff}
+.pill{padding:5px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);font-size:13px;color:#fff}
+.glass{position:relative;background:var(--glass);border:1px solid var(--edge);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.glass:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,-200px) var(--my,-200px),rgba(255,255,255,.09),transparent 60%);transition:opacity .3s}
+.w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);animation:mot .7s var(--ease) forwards;animation-delay:calc(var(--i)*45ms + 80ms)}
+@keyframes mot{to{opacity:1;transform:none;filter:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;background:var(--glass);border:1px solid var(--edge);transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:#f3f4ff;color:#05071a;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo,sans-serif;color:#fff;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 60%);box-shadow:0 0 0 2px rgba(255,255,255,.15),0 6px 20px -6px var(--c)}
+.av.s3{font-size:11px;letter-spacing:-.03em}
+.av.lg{width:72px;height:72px;font-size:24px}.av.lg.s3{font-size:20px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:auto;flex:none}
+.tag.pour{background:rgba(52,211,120,.16);color:#6ff0a6}.tag.contre{background:rgba(255,46,77,.18);color:#ff8a9b}.tag.autre{background:rgba(255,255,255,.08);color:var(--mute)}
+.src{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}p.src{display:block}
+.src a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.src a:hover{text-decoration-color:#fff}
+.src button{color:var(--mute);font-size:13px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+section{padding:26px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.sh h2{font-size:clamp(28px,4vw,44px)}
+.sh p{margin:8px 0 0;color:var(--mute);max-width:58ch}
+
+/* --- débat du jour --- */
+.stage{padding:clamp(20px,6vh,70px) 0 10px}
+.q{font-size:clamp(36px,6.4vw,80px);font-weight:900;font-stretch:112%;margin:22px 0 26px;max-width:16ch}
+.timer{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+.vb{position:relative;z-index:0;min-height:86px;border-radius:24px;font:800 26px Archivo,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:0 26px;overflow:hidden;border:1px solid var(--edge);background:var(--glass);transition:transform .25s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.vb small{font:700 15px Inter,sans-serif;color:var(--mute);transition:color .3s;font-variant-numeric:tabular-nums}
+.vb:hover{transform:translateY(-3px)}
+.vb:active{transform:scale(.97)}
+.vb.pour:hover,.vb.pour[aria-pressed=true]{border-color:#fff;box-shadow:0 18px 50px -18px var(--blue)}
+.vb.contre:hover,.vb.contre[aria-pressed=true]{border-color:var(--red);box-shadow:0 18px 50px -18px var(--red)}
+.vb.pour[aria-pressed=true]{background:#f3f4ff;color:#05071a}.vb.pour[aria-pressed=true] small{color:#3a3f66}
+.vb.contre[aria-pressed=true]{background:var(--red)}.vb.contre[aria-pressed=true] small{color:#ffe1e6}
+.vb .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.08);transition:width 1.1s var(--ease);z-index:-1}
+.vb[aria-pressed=true] .fill{background:rgba(0,0,0,.1)}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.subv{margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.subv button{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.subv button[aria-pressed=true]{color:#fff}
+.ctxt{margin-top:30px;max-width:720px}
+.ctxt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:10px 16px;border-radius:99px;background:var(--glass);border:1px solid var(--edge)}
+.ctxt summary::-webkit-details-marker{display:none}
+.ctxt summary:after{content:"+";font-size:18px;line-height:1;transition:transform .3s}
+.ctxt[open] summary:after{transform:rotate(45deg)}
+.ctxt .in{padding:18px 4px 0;color:#d8dbf5;animation:entre .45s var(--ease)}
+.args{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.args div{padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);font-size:15px}
+.args b{display:block;margin-bottom:4px;font-size:13px}
+.args .p b{color:#9fb4ff}.args .c b{color:#ff8a9b}
+@media(max-width:600px){.args,.vote{grid-template-columns:1fr}.vb{min-height:72px;font-size:23px}}
+
+/* carrousel */
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car>*{scroll-snap-align:start;flex:0 0 min(86%,380px)}
+.qc{padding:24px;display:flex;flex-direction:column;gap:16px;transition:transform .35s var(--ease),border-color .35s,opacity .7s var(--ease)}
+.qc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.qc:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c),transparent)}
+.qc .who{display:flex;align-items:center;gap:12px}
+.qc .who small{display:block;color:var(--mute);font-size:13px}
+.qc blockquote{margin:0;font-size:18px;line-height:1.5;font-weight:500}
+.qc blockquote:before{content:"“";display:block;font:900 64px/0.6 Archivo,sans-serif;color:var(--c);margin:10px 0 6px;filter:drop-shadow(0 0 16px var(--c))}
+.qc .src{margin-top:auto}
+.qc .note{font-size:13px;color:var(--mute);font-style:italic}
+.cnav{display:flex;gap:8px}
+.cnav button{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--edge);font-size:18px;transition:transform .2s}
+.cnav button:hover{transform:scale(1.08)}
+
+/* candidats */
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.cand{padding:22px;text-decoration:none;display:grid;gap:14px;transition:transform .35s var(--ease),border-color .35s,opacity .7s var(--ease)}
+.cand:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.cand .glow{position:absolute;width:180px;height:180px;right:-60px;top:-60px;border-radius:50%;background:var(--c);filter:blur(50px);opacity:.35;transition:opacity .4s}
+.cand:hover .glow{opacity:.6}
+.cand h3{font-size:22px}
+.cand .party{color:var(--mute);font-size:14px}
+.big{font:900 42px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.big small{font-size:18px;color:var(--mute)}
+.track{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%,#fff));transition:width 1.2s var(--ease) .2s}
+.in .track i{width:var(--w)}
+
+.prof{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:clamp(10px,4vh,40px) 0 24px}
+.prof h1{font-size:clamp(40px,7vw,84px);font-weight:900;font-stretch:112%}
+.prof .meta{color:var(--mute);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+
+/* extraits */
+.exs{min-height:calc(100vh - 230px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.exq{font:800 clamp(28px,4.6vw,58px)/1.12 Archivo,sans-serif;font-stretch:105%;margin:18px 0 28px;max-width:24ch}
+.exq.long{font-size:clamp(24px,3.4vw,42px);max-width:32ch}
+.exq:before{content:"“";display:block;font:900 clamp(90px,12vw,150px)/.55 Archivo,sans-serif;color:var(--c);margin-bottom:8px;filter:drop-shadow(0 0 30px var(--c))}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);font-size:14px;font-weight:600;color:var(--mute);transition:all .25s}
+.chips button[aria-pressed=true]{background:#f3f4ff;color:#05071a}
+.dots{display:flex;gap:6px;margin-top:22px}
+.dots i{height:4px;flex:1;max-width:36px;border-radius:4px;background:rgba(255,255,255,.15);transition:background .3s}
+.dots i.on{background:var(--c)}
+.kbd{font-size:13px;color:var(--mute);margin-top:18px}
+.kbd kbd{font:600 12px Inter,sans-serif;padding:2px 7px;border-radius:6px;border:1px solid var(--edge);background:var(--glass)}
+
+/* boussole */
+.comp{display:grid;gap:10px}
+.comp .r{display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:16px;align-items:center;padding:14px 18px;border-radius:20px}
+.comp .track{height:10px}
+.comp b.pc{font:800 20px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.comp .r{grid-template-columns:120px minmax(0,1fr) 50px;gap:10px;padding:12px}}
+.empty{padding:40px 24px;text-align:center;color:var(--mute)}
+
+/* jeu */
+.game{max-width:860px;margin:0 auto}
+.gcard{padding:clamp(24px,5vw,48px)}
+.gq{font:800 clamp(22px,3vw,34px)/1.25 Archivo,sans-serif}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.opts button{min-height:62px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);font-weight:700;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;transition:transform .2s var(--ease),background .3s,border-color .3s}
+.opts button:hover:not(:disabled){transform:translateY(-2px);border-color:#fff}
+.opts button.ok{background:rgba(52,211,120,.22);border-color:#34d378;animation:pop .45s var(--ease)}
+.opts button.ko{background:rgba(255,46,77,.22);border-color:var(--red);animation:secoue .45s}
+.opts button:disabled:not(.ok):not(.ko){opacity:.4}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes secoue{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.score{display:flex;gap:24px;color:var(--mute);font-weight:600}
+.score b{font:800 26px Archivo,sans-serif;color:#fff;display:block}
+
+/* archives */
+.arch{display:grid;gap:10px}
+.arch button{display:flex;gap:18px;align-items:center;text-align:left;width:100%;padding:18px 20px;border-radius:22px;transition:transform .3s var(--ease),border-color .3s,opacity .7s var(--ease)}
+.arch button:hover{transform:translateX(6px);border-color:rgba(255,255,255,.3)}
+.arch .d{flex:none;width:54px;text-align:center;font:600 12px Inter,sans-serif;color:var(--mute)}
+.arch .d b{display:block;font:900 30px/1 Archivo,sans-serif;color:#fff}
+.arch .t{font-weight:700;font-size:17px}
+.arch .th{font-size:13px;color:var(--mute)}
+.arch .mv{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute);flex:none}
+.arch .mv.done{color:#6ff0a6}
+
+footer{padding:40px 0 50px;color:var(--mute);font-size:13px}
+footer .wrap{display:grid;gap:8px;max-width:760px;margin:0 auto;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;padding:12px 20px;border-radius:99px;background:#f3f4ff;color:#05071a;font-weight:700;transition:.35s var(--ease);pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.toast{bottom:110px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.stats .glass{padding:14px 16px;border-radius:18px}
+.stats b{display:block;font:800 26px/1.05 Archivo,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats small{font-size:12.5px;color:var(--mute);line-height:1.3;display:block;margin-top:4px}
+.stats .fire b{background:linear-gradient(90deg,#ffb347,#ff2e4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:600px){.stats{gap:8px}.stats .glass{padding:12px}.stats b{font-size:21px}.stats small{font-size:11px}}
+.mx{overflow-x:auto;border-radius:22px;scrollbar-width:thin}
+.mx table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;font-size:14px}
+.mx th,.mx td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--edge)}
+.mx th:first-child,.mx td:first-child{text-align:left;padding-left:18px;}
+@media(max-width:820px){.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:rgba(8,10,32,.94);z-index:1}}
+.mx thead th{font-weight:600;color:var(--mute);font-size:12.5px}
+.mx tbody tr{cursor:pointer;transition:background .2s}
+.mx tbody tr:hover,.mx tbody tr[aria-selected=true]{background:rgba(255,255,255,.05)}
+.mx tbody tr[aria-selected=true] td:first-child{color:#fff;box-shadow:inset 3px 0 0 #f3f4ff}
+.mx td:first-child{font-weight:700}
+.mx i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.mx i.pour{background:#34d378;box-shadow:0 0 12px rgba(52,211,120,.6)}.mx i.contre{background:#ff2e4d;box-shadow:0 0 12px rgba(255,46,77,.6)}.mx i.autre{background:#9aa0c8}.mx i.prop{background:transparent;border:2px solid #9aa0c8;width:10px;height:10px}.mx i.none{background:rgba(255,255,255,.08);width:6px;height:6px}
+@media(max-width:420px){nav a{font-size:9.5px}}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 4px 0}.legend i{margin-right:6px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.cmp .glass{padding:20px;border-radius:22px;display:flex;flex-direction:column;gap:12px}
+.cmp .who{display:flex;align-items:center;gap:10px}
+.cmp .who b{display:block}.cmp .who small{color:var(--mute);font-size:12.5px}
+.cmp blockquote{margin:0;font:600 17px/1.4 Archivo,sans-serif;letter-spacing:-.01em}
+.cmp blockquote:before{content:"« "}.cmp blockquote:after{content:" »"}
+.cmp .prop{font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed var(--edge)}
+.cmp .prop em{display:block;font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:3px}
+.cmp .none{color:var(--mute);font-size:14px}
+.cmp .glass.off{display:none}
+.gp{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:4px 8px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.01em}
+.gp.P{background:rgba(52,211,120,.16);color:#6ff0a6}.gp.C{background:rgba(255,46,77,.18);color:#ff8a9b}.gp.A{background:rgba(255,255,255,.08);color:#c9cce6}.gp.N{background:transparent;color:var(--mute);border:1px dashed var(--edge)}
+.vt{overflow-x:auto;border-radius:22px}
+.vt table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.vt th,.vt td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--edge);vertical-align:middle}
+.vt thead th{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+.vt thead th .av{width:26px;height:26px;font-size:9.5px;display:flex;margin:0 auto 4px}
+.vt th:first-child,.vt td:first-child{text-align:left;padding-left:18px;min-width:230px}
+.vt tbody tr.r{cursor:pointer;transition:background .2s}.vt tbody tr.r:hover,.vt tbody tr.r[aria-expanded=true]{background:rgba(255,255,255,.05)}
+.vt .tt{font-weight:700;line-height:1.3}.vt .mt{font-size:12px;color:var(--mute);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.res{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px}.res.ok{background:rgba(52,211,120,.16);color:#6ff0a6}.res.ko{background:rgba(255,46,77,.18);color:#ff8a9b}
+.vt td.det{text-align:left;padding:4px 18px 22px;cursor:default;background:rgba(255,255,255,.03)}
+.det .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:10px}
+@media(max-width:820px){.det .cols{grid-template-columns:1fr}.vt th:first-child,.vt td:first-child{position:sticky;left:0;background:rgba(8,10,32,.96);z-index:1;min-width:170px}.vt td.det{position:static}.det .cols{position:sticky;left:18px;width:calc(100vw - 80px)}.gb{grid-template-columns:120px minmax(0,1fr) 56px}}
+.det h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.det p{margin:0 0 14px;line-height:1.55;font-size:15px}
+.cons{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(47,91,255,.14),rgba(255,46,77,.1));border:1px solid var(--edge);margin-bottom:14px}
+.cons p{margin:0}
+.tbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06);margin:8px 0 6px}.tbar i{display:block;height:100%}
+.gb{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px;margin:6px 0}.dd .gb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gb b small{color:var(--mute);font-weight:500}.gb.own b{color:#fff}.gb.own small:last-child{color:#fff;font-weight:700}.pty{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px;margin:6px 0}.pty .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.05)}.pty .bar i{display:block;height:100%;transform-origin:left;animation:grow 1.1s var(--ease) both}.pty b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:620px){.pty{grid-template-columns:minmax(0,1fr) 36px;row-gap:4px}.pty b{grid-column:1/-1;white-space:normal}}
+.gb .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.05)}
+.gb .bar i{display:block;height:100%}.gb small{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.gb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.you{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.you button{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);font-weight:700;font-size:14px;color:#fff}
+.you button[aria-pressed=true].p{background:#34d378;color:#05071a;border-color:transparent}.you button[aria-pressed=true].c{background:#ff2e4d;border-color:transparent}
+.mirror{display:grid;gap:8px}
+.th{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.th .glass{padding:20px;border-radius:22px}
+.th h3{margin:0 0 2px;font:800 20px/1.2 Archivo,sans-serif;letter-spacing:-.01em}.th .sub{font-size:13px;color:var(--mute);margin-bottom:12px}
+.th .gb{grid-template-columns:120px minmax(0,1fr) 52px}
+.th .gb .bar i{background:var(--c);box-shadow:0 0 14px var(--c);transform-origin:left;animation:grow 1.1s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.tv{margin-top:26px}
+.tv .card{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:22px;text-decoration:none;color:inherit}
+.tv .chipsg{display:flex;flex-wrap:wrap;gap:6px}
+.tv .chipsg span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 8px 3px 3px;border-radius:99px;background:rgba(255,255,255,.04)}
+.tv .chipsg .av{width:22px;height:22px;font-size:8.5px}
+.tabs{margin-top:6px}.tabs button{font-size:15px}
+.hm td,.hm th{padding:8px 4px}
+.hc{display:inline-flex;align-items:center;justify-content:center;width:44px;height:32px;border-radius:10px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.hc{width:36px;height:28px;font-size:12px}}
+.coal{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-radius:20px}
+.coal .cn{text-align:right}.coal .cn b{display:block;font:800 26px Archivo,sans-serif}.coal .cn small{color:var(--mute);font-size:12px}
+.gtag{font-size:12px;font-weight:700;padding:3px 9px !important;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent) !important;border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.gp.X{background:transparent;color:var(--mute)}
+.how{margin:0 0 14px;border:1px solid var(--edge);border-radius:16px;background:rgba(255,255,255,.03)}
+.how summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+.how summary::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.12);font-size:12px}
+.how[open] summary::before{content:"–"}.how summary::-webkit-details-marker{display:none}
+.how p{margin:0;padding:0 16px 14px;color:var(--mute);line-height:1.6;font-size:14.5px}.how .gp{display:inline-block;min-width:0;padding:1px 7px}
+.hleg{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);max-width:560px;margin:0 0 14px}.hleg b{color:#fff}.hleg i{min-width:80px}.hleg i{flex:1;height:10px;border-radius:99px}
+tr.r:focus-visible{outline:2px solid #fff;outline-offset:-3px}tr.r:focus-visible td:first-child .tt{text-decoration:underline}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.insc{padding:18px 20px;border-radius:22px;display:flex;flex-direction:column;gap:6px}
+.insc small{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.insc b{font:800 21px/1.2 Archivo,sans-serif}.insc p{margin:0;font-size:14.5px;line-height:1.5;color:#d9dcf5}.insc .src{margin-top:auto;font-size:11.5px}
+.wide .gb{grid-template-columns:170px minmax(0,1fr) 52px}@media(max-width:820px){.wide .gb{grid-template-columns:130px minmax(0,1fr) 44px}}
+.map{padding:8px;border-radius:26px;overflow:hidden}.map svg{width:100%;height:auto;display:block}
+.map text{fill:#fff;font:800 14px Archivo,sans-serif}.map text.cn{fill:var(--mute);font:600 12px Inter,system-ui,sans-serif}.wide .gb b{font-size:14px}
+.map .nd{animation:pop .9s var(--ease) both;animation-delay:calc(var(--d)*60ms);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@media(max-width:820px){.map text{font-size:15px}.map text.cn{font-size:12.5px}}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:12px;background:#fff;color:#05071a;font-weight:700;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+.tsz{margin-left:10px;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:800 16px Archivo,sans-serif;cursor:pointer}.tsz small{font-size:11px;margin-left:1px}.tsz[aria-pressed=true]{background:#fff;color:#05071a}
+body.txl #app{zoom:1.15}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:10px;padding:0 16px;height:48px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.05)}
+.search:focus-within{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}.search svg{width:18px;height:18px;color:var(--mute);flex:none}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:500 16px Inter,system-ui,sans-serif}.search input::placeholder{color:#8a8fb5}
+.sel{display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;height:48px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.05);font-size:13px;color:var(--mute)}
+.sel select{background:transparent;border:0;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;padding:8px 6px;cursor:pointer}.sel select option{background:#0b0e2a}
+.sel:focus-within{border-color:#fff}
+.gap{color:#ffd166;font:inherit;font-weight:700}
+.radar{padding:10px;border-radius:26px;margin-top:12px}.radar svg{width:100%;max-width:760px;display:block;margin:0 auto;height:auto}
+.radar text{fill:#dfe2ff;font:600 13px Inter,system-ui,sans-serif}.radar text.sc{fill:var(--mute);font-size:10.5px}
+.radar .rp{animation:pop .8s var(--ease) both;transform-origin:center;transform-box:view-box}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+@media(max-width:820px){.bar .tsz{margin-left:auto}.radar text{font-size:17px}.radar text.sc{font-size:13px}.sel{flex:1 1 40%}}
+.dav{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 85%,#fff),var(--c));color:#fff;font:800 13px Archivo,sans-serif;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}.dav.lg{width:64px;height:64px;font-size:19px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;text-align:left;color:inherit;cursor:pointer;font:inherit;border:1px solid var(--edge);transition:transform .25s var(--ease),border-color .25s}
+.dc,.rk{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.045)}.rk{background:none}
+.dc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.dn{flex:1;min-width:0}.dn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn small{color:var(--mute);font-size:12.5px}
+.dm{display:flex;gap:8px;font:700 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}.dm span{display:flex;flex-direction:column;align-items:flex-end}.dm em{font-style:normal;font-weight:600;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.dd{padding:22px;border-radius:26px;margin:0 0 20px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);outline:none}
+.ddh{display:flex;align-items:center;gap:16px}.ddh h3{margin:0;font:800 26px/1.1 Archivo,sans-serif}.ddh .sub{color:var(--mute);font-size:14px;margin-top:4px}.ddh .btn{margin-left:auto}
+.ddg{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}.dd h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.dd .gb b{font-size:13.5px;font-weight:700}.mb b{white-space:nowrap}
+.mb{display:grid;grid-template-columns:170px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px;margin:8px 0}.mb .bar{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.06)}.mb .bar i{display:block;height:100%;border-radius:99px}.mb em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:2px}.mb b{text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:flex;flex-direction:column;gap:8px;margin:0}.kv span{font-size:14.5px}.kv b{display:block;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dvl{display:flex;flex-direction:column;gap:4px;max-height:520px;overflow:auto;padding-right:6px}.dvl a{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:12px;color:inherit;text-decoration:none;font-size:14px;line-height:1.35}.dvl a:hover,.dvl a:focus-visible{background:rgba(255,255,255,.05)}.dvl .gp{min-width:78px;flex:none;text-align:center}.dvl a.abs{opacity:.55}.reb{color:#ffd166;font-size:12px;white-space:nowrap}
+.hemi{display:block;width:100%;max-width:760px;margin:6px auto 0;overflow:visible}.seat{transform-box:fill-box;transform-origin:center;animation:seatin .55s var(--ease) both;animation-delay:calc(var(--o) * 1.1ms);cursor:pointer;transition:r .15s}.seat:hover{r:5.6;stroke:#fff;stroke-width:1}.seat.vac{stroke:rgba(255,255,255,.25);stroke-width:.8;stroke-dasharray:1.5 1.5;cursor:default}.seat.off{stroke:rgba(255,255,255,.18);stroke-width:.6}@keyframes seatin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.seat{animation:none}}.hc1{font:800 26px Archivo,sans-serif;fill:#fff}.hc2{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}.rbar{position:relative;display:flex;height:4px;border-radius:99px;overflow:hidden;margin-top:8px;max-width:260px;background:rgba(255,255,255,.06)}.rbar i{display:block;height:100%}.rbar em{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.7)}.hme{max-width:360px;margin:0 auto 10px}.hme .seat{animation-delay:calc(var(--o) * .5ms)}.seat.me{r:7;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 6px #fff)}.seat.mate{opacity:.85}
+.hw p.src,.hcard p.src{font-size:12.5px}.hw{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.08)}.hwh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.hwh h3{margin:0;font:800 24px Archivo,sans-serif}.hwh h4{margin:0}.hcard{padding:22px;border-radius:24px;margin-bottom:26px}.hleg2{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--mute)}.hleg2 span{display:inline-flex;align-items:center;gap:6px}.hleg2 i{width:10px;height:10px;border-radius:50%;display:inline-block}.hleg2 b{color:#fff;font-weight:700}@media(max-width:820px){.hw{position:sticky;left:18px;width:calc(100vw - 80px)}.hc1{font-size:22px}}
+.cfw{padding:20px;border-radius:22px;margin:0 0 16px}.cfw h3{margin:0 0 4px;font:800 22px Archivo,sans-serif}.cf{display:flex;flex-direction:column;gap:10px;margin-top:12px}.cfr{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.04)}.cfn{min-width:180px;flex:1}.cfn b{display:block;font-size:15px}.cfn small{color:var(--mute);font-size:12.5px}.cfl{display:flex;flex-wrap:wrap;gap:8px}.cfd{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:left}.cfd:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}.cfd .dav{width:30px;height:30px;font-size:11px}.cfd b{display:block;font-size:13.5px}.cfd small{color:var(--mute);font-size:11.5px}
+.rkw{padding:12px;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.rn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:820px){.rkw{grid-template-columns:1fr}}
+.rks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.rks>div{padding:16px;border-radius:22px}.rks h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.rk{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;border-radius:14px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.rk:hover{background:rgba(255,255,255,.05)}.rk>i{font-style:normal;width:30px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.rk .dav{width:32px;height:32px;font-size:11px}.rn{flex:1;min-width:0}.rn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rn small{color:var(--mute);font-size:12px}.rv2{font:800 16px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.gtab td{white-space:nowrap}.gtab td b{font-size:13px;font-variant-numeric:tabular-nums}.cbar{display:inline-block;width:60px;height:6px;border-radius:99px;background:rgba(255,255,255,.06);margin-right:8px;vertical-align:middle;overflow:hidden}.cbar i{display:block;height:100%}
+.csp{display:grid;grid-template-columns:minmax(0,260px) 1fr 40px 1fr 40px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}.csp .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.05);overflow:hidden}.csp .bar i{display:block;height:100%}.csp small{font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:820px){.ddg,.rks{grid-template-columns:1fr}.mb{grid-template-columns:118px minmax(0,1fr) 52px}.csp{grid-template-columns:1fr 50px 34px 50px 34px;font-size:12px}.ddh h3{font-size:21px}.ddh{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.w,.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<a class="skip" href="#app">Aller au contenu</a>
+<header><div class="wrap bar">
+  <a class="logo" href="#aujourdhui"><span class="dot"></span>Politique<b>+</b></a>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg>Débat</a>
+    <a href="#candidats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Candidats</a>
+    <a href="#extraits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/></svg>Extraits</a>
+    <a href="#boussole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Boussole</a>
+    <a href="#comparer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7h4M5 12h4M5 17h4M15 7h4M15 12h4M15 17h4"/></svg>Comparer</a>
+    <a href="#jeu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/><circle cx="12" cy="12" r="9"/></svg>Jeu</a>
+    <a href="#votes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v4M10 14h4"/></svg>Votes</a>
+  </nav>
+  <button id="tsz" class="tsz" type="button" aria-pressed="false" title="Agrandir le texte" aria-label="Agrandir le texte"><span aria-hidden="true">A<small>A</small></span></button>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"><p style="padding:60px 0;color:var(--mute)">Chargement du débat du jour…</p></main>
+<footer><div class="wrap">
+  <div>Toutes les citations sont reproduites telles que publiées par la source indiquée sous chacune. Les étiquettes « pour / contre / autre piste » sont un résumé éditorial de la citation par rapport à la question du jour.</div>
+  <div>Intentions de vote : <a id="pollsrc" href="#"></a>. Application indépendante, sans lien avec un parti ou un candidat.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="datan.js"></script>
+<script>
+{
+const D = window.PP;
+const C = Object.fromEntries(D.candidates.map(c => [c.id, c]));
+const Q = Object.fromEntries(D.quotes.map(q => [q.id, q]));
+const app = document.getElementById('app');
+const root = document.documentElement;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const av = (c, lg) => `<span class="av${lg?' lg':''}${c.ini.length>2?' s3':''}" style="--c:${c.color}">${esc(c.ini)}</span>`;
+const words = s => esc(s).split(/ +/).map((w, i) => `<span class="w" style="--i:${Math.min(i, 40)}">${w}</span>`).join(' ');
+const STL = {pour:'Pour', contre:'Contre', autre:'Autre piste'};
+const VL = {pour:'Pour', contre:'Contre', neutre:'Sans avis'};
+const aura = (a1, a2, a3) => { root.style.setProperty('--a1', a1); root.style.setProperty('--a2', a2); root.style.setProperty('--a3', a3 || '#5a2bff'); };
+
+/* --- rotation quotidienne --- */
+const EPOCH = new Date(2026, 11, 14);
+const dayIndex = d => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5);
+const debateFor = n => D.debates[((n % D.debates.length) + D.debates.length) % D.debates.length];
+const today = dayIndex(new Date());
+const dateOf = n => new Date(EPOCH.getFullYear(), EPOCH.getMonth(), EPOCH.getDate() + n);
+const fmt = (d, o) => d.toLocaleDateString('fr-FR', o || {weekday:'long', day:'numeric', month:'long'});
+
+/* --- votes : local + partagés --- */
+const LS = 'politiqueplus.votes.v1';
+let mine = {};
+try { mine = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {}
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(mine)); } catch (e) {} };
+let shared = null, db = null, uid = null;
+const tallyFrom = docs => { const t = {}; docs.forEach(d => { const v = (d.data() || {}).v || {}; for (const k in v) { const x = v[k]; if (VL[x]) (t[k] ||= {pour:0,contre:0,neutre:0})[x]++; } }); return t; };
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [dbx, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!dbx || !user) return;
+    uid = await user.id(); if (!uid) return;
+    db = dbx;
+    const me = await db.doc('votes/' + uid).get();
+    if (me.exists) { mine = {...((me.data() || {}).v || {}), ...mine}; saveLocal(); }
+    db.collection('votes').onSnapshot(s => { shared = tallyFrom(s.docs); refreshResults(); }, () => {});
+  } catch (e) {}
+})();
+const LSD = 'politiqueplus.days.v1';
+let days = []; try { days = JSON.parse(localStorage.getItem(LSD) || '[]') || []; } catch (e) {}
+const markDay = () => { if (!days.includes(today)) { days.push(today); try { localStorage.setItem(LSD, JSON.stringify(days.slice(-400))); } catch (e) {} } };
+const streak = () => { let n = 0, d = days.includes(today) ? today : today - 1; while (days.includes(d)) { n++; d--; } return n; };
+const ROUND1 = new Date(2027, 3, 18);
+const daysTo = () => Math.max(0, Math.ceil((ROUND1 - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5));
+let dl = null, dlReady = !window.claude?.use;
+(async () => { try { if (window.claude?.use) { dl = await claude.use('downloads'); dlReady = !!dl; if (dlReady) render(); } } catch (e) {} })();
+const pushVote = async () => { if (db && uid) try { await db.doc('votes/' + uid).set({ v: {...mine} }); } catch (e) {} };
+
+/* --- composants --- */
+function srcLine(q) {
+  const s = D.src[q.s];
+  return `<div class="src"><span>${esc(s.m)} · ${esc(s.d)}</span><a href="${esc(s.u)}" target="_blank" rel="noopener">Source ↗</a>${s.v ? `<a href="${esc(s.v)}" target="_blank" rel="noopener">▶ Vidéo</a>` : ''}${q.id ? `<button data-copy="${esc(q.id)}">Copier</button>${dlReady ? `<button data-img="${esc(q.id)}">En image</button>` : ''}` : ''}</div>`;
+}
+function quoteCard(cid, qid, st, d) {
+  const c = C[cid], q = Q[qid];
+  return `<article class="glass qc rv" style="--c:${c.color};--d:${d||0}">
+    <div class="who">${av(c)}<div><b>${esc(c.name)}</b><small>${esc(c.party)}</small></div>${st ? `<span class="tag ${st}">${STL[st]}</span>` : ''}</div>
+    ${q.note ? `<div class="note">${esc(q.note)}</div>` : ''}
+    <blockquote>${esc(q.t)}</blockquote>${srcLine(q)}</article>`;
+}
+
+/* --- vues --- */
+function viewDebate(n, isToday) {
+  const d = debateFor(n), v = mine[d.id];
+  aura('#2f5bff', '#ff2e4d', '#5a2bff');
+  return `<div class="view">
+  <section class="stage">
+    <div class="eyebrow">${isToday ? '<span class="live"></span><b>Débat du jour</b>' : '<b>Débat du ' + esc(fmt(dateOf(n), {day:'numeric', month:'long'})) + '</b>'}<span>· ${esc(fmt(dateOf(n)))}</span><span class="pill">${esc(d.theme)}</span></div>
+    <h1 class="q">${words(d.q.replace(/ \?$/, ' ?'))}</h1>
+    <div class="vote" role="group" aria-label="Votre vote">
+      ${['pour','contre'].map(k => `<button class="vb ${k}" data-vote="${k}" data-id="${d.id}" aria-pressed="${v===k}"><span class="fill" data-fill="${k}"></span><span>${VL[k]}</span><small data-pc="${k}"></small></button>`).join('')}
+    </div>
+    <div class="subv"><button data-vote="neutre" data-id="${d.id}" aria-pressed="${v==='neutre'}">Sans avis</button><span id="rnote"></span>${isToday ? '<span class="timer" id="timer"></span>' : ''}</div>
+    <details class="ctxt"><summary>Le contexte en 1 minute</summary><div class="in"><p style="margin:0">${esc(d.ctx)}</p>
+      <div class="args"><div class="p"><b>L'argument pour</b>${esc(d.pour)}</div><div class="c"><b>L'argument contre</b>${esc(d.contre)}</div></div></div></details>
+    ${isToday ? statsHtml() : ''}
+  </section>
+  <section>
+    <div class="sh"><div><h2 class="rv">Ce qu'en disent les candidats</h2><p class="rv" style="--d:1">${d.voices.length} prises de parole, chacune avec sa source.</p></div>
+      <div class="cnav"><button data-car="-1" aria-label="Précédent">←</button><button data-car="1" aria-label="Suivant">→</button></div></div>
+    <div class="car" id="car">${d.voices.map(([c, q, st], i) => quoteCard(c, q, st, i)).join('')}</div>
+    <div class="row" style="margin-top:8px">${isToday ? '<a class="btn" href="#archives">Débats précédents</a>' : '<a class="btn solid" href="#aujourdhui">Débat du jour</a>'}<a class="btn" href="#boussole">Ma boussole</a></div>
+  </section>${votesFor(d.theme)}</div>`;
+}
+function statsHtml() {
+  const st = streak(), nv = D.debates.filter(d => mine[d.id]).length;
+  return `<div class="stats" id="stats">
+    <div class="glass" title="Date fixée par le gouvernement ; des consultations sont en cours et elle pourrait être avancée."><b>J-${daysTo()}</b><small>avant le 1er tour (18 avril 2027)</small></div>
+    <div class="glass fire"><b data-st>${st} jour${st > 1 ? 's' : ''}</b><small>de vote d'affilée</small></div>
+    <div class="glass"><b data-nv>${nv}/${D.debates.length}</b><small>débats votés</small></div></div>`;
+}
+function refreshStats() {
+  const a = app.querySelector('[data-st]'), b = app.querySelector('[data-nv]'), st = streak();
+  if (a) a.textContent = st + ' jour' + (st > 1 ? 's' : ''); if (b) b.textContent = D.debates.filter(d => mine[d.id]).length + '/' + D.debates.length;
+}
+function refreshResults() {
+  const btn = app.querySelector('.vb'); if (!btn) return;
+  const id = btn.dataset.id, v = mine[id], note = document.getElementById('rnote');
+  app.querySelectorAll('[data-vote]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vote === v));
+  if (!v) { if (note) note.textContent = ''; return; }
+  const t = shared?.[id];
+  if (!t) { if (note) note.textContent = 'Votre vote est enregistré.'; return; }
+  const n = t.pour + t.contre + t.neutre || 1;
+  ['pour','contre'].forEach(k => {
+    const pc = Math.round(100 * t[k] / n);
+    const f = app.querySelector(`[data-fill=${k}]`); if (f) f.style.width = pc + '%';
+    const s = app.querySelector(`[data-pc=${k}]`); if (s) countUp(s, pc, ' %');
+  });
+  if (note) note.textContent = `${n} participant${n > 1 ? 's' : ''} · vous pouvez changer d'avis jusqu'à minuit.`;
+}
+function countUp(el, to, suf) {
+  const from = parseInt(el.textContent) || 0, t0 = performance.now();
+  const step = now => { const p = Math.min(1, (now - t0) / 900), e = 1 - (1 - p) ** 3; el.textContent = Math.round(from + (to - from) * e) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function vote(id, val, ev) {
+  const prev = mine[id]; mine[id] = val; saveLocal();
+  if (shared) { const t = (shared[id] ||= {pour:0,contre:0,neutre:0}); if (prev && t[prev] > 0) t[prev]--; t[val]++; }
+  const b = ev?.target.closest('.vb');
+  if (b) { const r = b.getBoundingClientRect(), s = document.createElement('span'), z = Math.max(r.width, r.height); s.className = 'ripple'; s.style.cssText = `width:${z}px;height:${z}px;left:${ev.clientX - r.left - z/2}px;top:${ev.clientY - r.top - z/2}px`; b.appendChild(s); setTimeout(() => s.remove(), 700); }
+  markDay(); pushVote(); refreshResults(); refreshStats(); toast('Vote enregistré : ' + VL[val]);
+}
+
+function viewCandidates() {
+  aura('#2f5bff', '#ff2e4d', '#0e9a86');
+  const max = Math.max(...D.candidates.map(c => c.poll));
+  return `<div class="view"><section>
+    <div class="sh"><div><h2>Les 7 candidats</h2><p>Classés selon la moyenne des intentions de vote au premier tour. La liste officielle sera connue après la clôture des parrainages, en mars 2027.</p></div></div>
+    <div class="cands">${D.candidates.map((c, i) => `<a class="glass cand rv" href="#c-${c.id}" style="--c:${c.color};--d:${i}"><span class="glow"></span>
+      <div class="row" style="flex-wrap:nowrap">${av(c, 1)}<div><h3>${esc(c.name)}</h3><div class="party">${esc(c.party)}</div></div></div>
+      <div class="big">${c.poll.toLocaleString('fr-FR')}<small> %</small></div>
+      <div class="track"><i style="--w:${100*c.poll/max}%"></i></div>
+    </a>`).join('')}</div>
+    <p class="src" style="margin-top:16px">Source : <a href="${esc(D.pollSource.url)}" target="_blank" rel="noopener">${esc(D.pollSource.label)}</a></p>
+  </section></div>`;
+}
+function viewProfile(id) {
+  const c = C[id]; if (!c) return viewCandidates();
+  aura(c.color, c.color, '#05071a');
+  const qs = D.quotes.filter(q => q.c === id);
+  return `<div class="view"><section class="prof">${av(c, 1)}<div><h1>${words(c.name)}</h1>
+      <div class="meta">${esc(c.party)} · ${esc(c.role)} · ${esc(c.slogan)}</div>
+      <div class="row" style="margin-top:18px"><span class="pill">${c.poll.toLocaleString('fr-FR')} % d'intentions de vote</span><a class="btn" href="#candidats">← Tous</a><a class="btn solid" href="#extraits-${c.id}">Ses discours</a></div></div></section>
+    ${D.props.some(p => p.c === id) ? `<section><div class="sh"><div><h2 class="rv">Ses propositions</h2><p class="rv">Résumés de la rédaction, pas des citations. Chacun renvoie à sa source.</p></div><a class="btn" href="#comparer">Comparer</a></div>
+      <div class="cmp" style="margin-top:0">${D.props.filter(p => p.c === id).map((p, i) => `<div class="glass rv" style="--c:${c.color};--d:${i % 3}"><span class="pill" style="align-self:flex-start">${esc(p.theme)}</span><div style="font-size:16px;line-height:1.45">${esc(p.t)}</div>${srcLine(p)}</div>`).join('')}</div></section>` : ''}
+    ${(() => { const k = Object.keys(G).find(x => G[x].cand === id); return k ? `<section><div class="sh"><div><h2 class="rv">Les votes de son groupe</h2><p class="rv">${esc(G[k].name)} à l'Assemblée nationale, d'après Datan.</p></div><a class="btn" href="#votes">Tous les votes</a></div>
+      <div class="glass vt rv"><table><tbody>${D.scrutins.map(sc => `<tr class="r" tabindex="0" data-goto="${sc.id}"><td><div class="tt">${esc(sc.title)}</div><div class="mt"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${esc(sc.date)} · ${esc(sc.theme)}</div></td><td style="width:90px"><span class="gp ${gc(sc.g[k][0])}">${GL[sc.g[k][0]]}</span></td></tr>`).join('')}</tbody></table></div></section>` : `<section><p class="src">${esc(D.groupNote)}</p></section>`; })()}
+    <section><div class="sh"><h2 class="rv">Ses mots</h2></div>
+    <div class="grid">${qs.map((q, i) => quoteCard(id, q.id, null, i % 3)).join('')}</div></section></div>`;
+}
+
+let exFilter = 'all', exIdx = -1;
+const exList = () => D.excerpts.filter(e => exFilter === 'all' || e.c === exFilter);
+function viewExcerpts() {
+  const list = exList();
+  if (exIdx < 0 || exIdx >= list.length) exIdx = (today % list.length + list.length) % list.length;
+  const e = list[exIdx], c = C[e.c], s = D.src[e.s];
+  aura(c.color, c.color, '#05071a');
+  return `<div class="view exs" style="--c:${c.color}">
+    <div class="chips" role="group" aria-label="Filtrer par candidat"><button data-exf="all" aria-pressed="${exFilter==='all'}">Tous</button>${D.candidates.map(x => `<button data-exf="${x.id}" aria-pressed="${exFilter===x.id}">${esc(x.short)}</button>`).join('')}</div>
+    <div id="exbox">
+      <div class="eyebrow" style="margin-top:34px"><b>${esc(e.title)}</b><span>· extrait ${exIdx+1} sur ${list.length}</span></div>
+      <blockquote class="exq${e.t.length > 220 ? ' long' : ''}">${words(e.t)}</blockquote>
+      <div class="row" style="justify-content:space-between;gap:18px">
+        <div class="row" style="flex-wrap:nowrap">${av(c, 1)}<div><b style="font-size:19px">${esc(c.name)}</b><div class="src" style="margin-top:4px"><span>${esc(s.m)} · ${esc(s.d)}</span><a href="${esc(s.u)}" target="_blank" rel="noopener">Source ↗</a>${s.v ? `<a href="${esc(s.v)}" target="_blank" rel="noopener">▶ Vidéo</a>` : ''}</div></div></div>
+        <div class="row"><button class="btn" data-exn="-1" aria-label="Précédent">←</button><button class="btn solid" data-exn="rand">Au hasard</button><button class="btn" data-exn="1" aria-label="Suivant">→</button><button class="btn" data-excopy>Partager</button>${dlReady ? '<button class="btn" data-eximg>En image</button>' : ''}</div>
+      </div>
+      <div class="dots">${list.map((_, i) => `<i class="${i === exIdx ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="kbd">Raccourcis : <kbd>Espace</kbd> au hasard · <kbd>←</kbd> <kbd>→</kbd> naviguer · balayez sur mobile</div>
+    </div></div>`;
+}
+
+function viewCompass() {
+  aura('#2f5bff', '#ff2e4d', '#e0a400');
+  const voted = D.debates.filter(d => mine[d.id] === 'pour' || mine[d.id] === 'contre');
+  if (!voted.length) return `<div class="view"><section><div class="sh"><div><h2>Ma boussole</h2><p>Votez « pour » ou « contre » : la boussole compare vos réponses aux positions exprimées par chaque candidat.</p></div></div><div class="glass empty">Aucun vote pour l'instant.<div class="row" style="justify-content:center;margin-top:16px"><a class="btn solid" href="#aujourdhui">Voter sur le débat du jour</a><a class="btn" href="#archives">Voir les archives</a></div></div></section></div>`;
+  const rows = D.candidates.map(c => { let a = 0, t = 0; voted.forEach(d => { const s = d.voices.find(v => v[0] === c.id && v[2] !== 'autre'); if (s) { t++; if (s[2] === mine[d.id]) a++; } }); return { c, pct: t ? Math.round(100 * a / t) : null }; }).sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+  return `<div class="view"><section>
+    <div class="sh"><div><h2>Ma boussole</h2><p>Accord entre vos ${voted.length} vote${voted.length>1?'s':''} et les positions tranchées des candidats. C'est un jeu, pas un test électoral.</p></div><a class="btn solid" href="#archives">Voter sur d'autres débats</a></div>
+    <div class="comp">${rows.map((r, i) => `<div class="glass r rv" style="--c:${r.c.color};--d:${i}"><div class="row" style="flex-wrap:nowrap">${av(r.c)}<b>${esc(r.c.short)}</b></div>
+      <div class="track"><i style="--w:${r.pct ?? 0}%"></i></div><b class="pc">${r.pct === null ? '–' : r.pct + ' %'}</b></div>`).join('')}</div>
+    <p class="src" style="margin-top:14px">« – » : pas de position tranchée référencée sur les débats auxquels vous avez répondu.</p>
+  </section></div>`;
+}
+
+let cmpTheme = null, cmpOn = new Set();
+const themes = () => [...new Set([...D.debates.map(d => d.theme), ...D.props.map(p => p.theme)])];
+function posOf(cid, th) {
+  const v = []; D.debates.filter(d => d.theme === th).forEach(d => d.voices.forEach(x => { if (x[0] === cid) v.push({q: x[1], st: x[2], d}); }));
+  return { v, p: D.props.filter(p => p.c === cid && p.theme === th) };
+}
+function viewCompare() {
+  aura('#2f5bff', '#0e9a86', '#e0457b');
+  const T = themes(); if (!T.includes(cmpTheme)) cmpTheme = debateFor(today).theme;
+  const cell = (cid, th) => { const {v, p} = posOf(cid, th); const s = v.find(x => x.st !== 'autre')?.st || (v.length ? 'autre' : p.length ? 'prop' : 'none'); return `<i class="${s}" title="${esc(C[cid].short)} · ${esc(th)}"></i>`; };
+  const deb = D.debates.find(d => d.theme === cmpTheme);
+  const show = c => !cmpOn.size || cmpOn.has(c.id);
+  return `<div class="view"><section>
+    <div class="sh"><div><h2>Comparer les candidats</h2><p>La carte des positions, thème par thème. Touchez une ligne pour voir le détail, et choisissez les candidats à mettre face à face.</p></div></div>
+    <div class="glass mx rv"><table><thead><tr><th>Thème</th>${D.candidates.map(c => `<th>${esc(c.short)}</th>`).join('')}</tr></thead>
+      <tbody>${T.map(th => `<tr data-th="${esc(th)}" aria-selected="${th === cmpTheme}"><td>${esc(th)}</td>${D.candidates.map(c => `<td>${cell(c.id, th)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="legend"><span><i style="background:#34d378"></i>Pour</span><span><i style="background:#ff2e4d"></i>Contre</span><span><i style="background:#9aa0c8"></i>Autre piste</span><span><i style="border:2px solid #9aa0c8;width:8px;height:8px"></i>Proposition seule</span><span>Sur la question du débat du thème. Positions tranchées : résumé éditorial.</span></div>
+  </section>
+  <section>
+    <div class="sh"><div><h2 class="rv">${esc(cmpTheme)}</h2>${deb ? `<p class="rv">${esc(deb.q)} <a class="btn" style="margin-left:6px;min-height:30px;padding:0 12px;font-size:13px" href="#jour-${(() => { for (let n = today; n > today - D.debates.length; n--) if (debateFor(n).id === deb.id) return n; return today; })()}">Voter</a></p>` : ''}</div></div>
+    <div class="chips" role="group" aria-label="Choisir les candidats"><button data-cmpc="all" aria-pressed="${!cmpOn.size}">Les 7</button>${D.candidates.map(c => `<button data-cmpc="${c.id}" aria-pressed="${cmpOn.has(c.id)}">${esc(c.short)}</button>`).join('')}</div>
+    <div class="cmp">${D.candidates.map((c, i) => { const {v, p} = posOf(c.id, cmpTheme); return `<div class="glass rv${show(c) ? '' : ' off'}" style="--c:${c.color};--d:${i % 3}">
+      <div class="who">${av(c)}<div><b>${esc(c.name)}</b><small>${esc(c.party)}</small></div>${v[0] ? `<span class="tag ${(v.find(x => x.st !== 'autre') || v[0]).st}">${STL[(v.find(x => x.st !== 'autre') || v[0]).st]}</span>` : ''}</div>
+      ${v.map(x => `<blockquote>${esc(Q[x.q].t)}</blockquote>${srcLine(Q[x.q])}`).join('')}
+      ${p.map(x => `<div class="prop"><em>Proposition · résumé</em>${esc(x.t)}</div>${srcLine(x)}`).join('')}
+      ${!v.length && !p.length ? '<div class="none">Pas de prise de position référencée ici pour l’instant.</div>' : ''}</div>`; }).join('')}</div>
+  </section></div>`;
+}
+
+/* --- votes à l'Assemblée --- */
+const G = D.groups, GL = {P:'Pour', C:'Contre', A:'Abst.', N:'Non votant', '-':'n.d.'};
+const gc = p => p === '-' ? 'X' : p;
+const ORD = ['GDR','LFI','ECOS','SOC','LIOT','DEM','EPR','HOR','DR','UDR','RN'];
+let vTab = 'scrutins', lvOpen = null, pxSel = 'RN';
+const CG = Object.keys(G).filter(k => G[k].cand);
+const LSV = 'politiqueplus.scrutins.v1';
+let myS = {}; try { myS = JSON.parse(localStorage.getItem(LSV) || '{}') || {}; } catch (e) {}
+let vTheme = 'all', vAll = false, vOpen = null, vQ = '', vSort = 'date', vRes = 'all', rdSel = ['LFI', 'EPR', 'RN'];
+const MO = {janv:0, 'févr':1, mars:2, avr:3, mai:4, juin:5, juil:6, 'juill':6, 'août':7, sept:8, oct:9, nov:10, 'déc':11};
+const scDate = sc => { const m = sc.date.replace('1er', '1').match(/(\d+)\s+([^\s.]+)\.?\s+(\d{4})/); return m ? new Date(+m[3], MO[m[2]] ?? 0, +m[1]).getTime() : 0; };
+const scCount = sc => sc.tot ? sc.tot : Object.values(sc.g).reduce((a, x) => [a[0] + x[1], a[1] + x[2], a[2] + x[3]], [0, 0, 0]);
+const scGap = sc => { const [p, b, c] = scCount(sc); return b + c === 0 ? Infinity : Math.abs(p - c); };
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const gHead = k => G[k].cand ? `${av(C[G[k].cand])}${esc(C[G[k].cand].short)}<br><span style="opacity:.7">${k}</span>` : `<span style="display:block;height:30px"></span>${k}`;
+function mirror() {
+  const ids = Object.keys(myS); if (!ids.length) return '';
+  const rows = Object.keys(G).map(k => { let a = 0, t = 0; ids.forEach(id => { const sc = D.scrutins.find(x => x.id === id); const p = sc?.g[k]?.[0]; if (p === 'P' || p === 'C') { t++; if ((p === 'P') === (myS[id] === 'P')) a++; } }); return {k, pct: t ? Math.round(100 * a / t) : null, t}; }).filter(r => r.pct !== null).sort((x, y) => y.pct - x.pct);
+  return `<div class="glass" style="padding:20px;border-radius:22px;margin-top:18px"><h3 style="margin:0 0 4px;font:800 20px Archivo,sans-serif">Votre groupe miroir</h3><p class="src" style="margin:0 0 14px">Accord entre vos ${ids.length} réponse${ids.length > 1 ? 's' : ''} et la position majoritaire de chaque groupe.</p><div class="mirror">${rows.map(r => `<div class="gb" style="--c:${G[r.k].color}"><b>${G[r.k].cand ? esc(C[G[r.k].cand].short) + ' · ' : ''}${r.k}</b><span class="bar"><i style="width:${r.pct}%;background:${G[r.k].color}"></i></span><small>${r.pct} %</small></div>`).join('')}</div></div>`;
+}
+function rbar(sc) {
+  const [p, a, c] = scCount(sc), t = p + a + c; if (!t || a + c === 0) return '';
+  return `<div class="rbar" role="img" aria-label="${p} pour, ${a} abstentions, ${c} contre"><i style="width:${100 * p / t}%;background:#34d378"></i><i style="width:${100 * a / t}%;background:#9aa0c8"></i><i style="width:${100 * c / t}%;background:#ff2e4d"></i><em></em></div>`;
+}
+function detail(sc) {
+  const tot = sc.tot, sum = tot ? tot[0] + tot[1] + tot[2] : 0, ks = Object.keys(G).sort((a, b) => (sc.g[b][1] + sc.g[b][2] + sc.g[b][3]) - (sc.g[a][1] + sc.g[a][2] + sc.g[a][3]));
+  return `${hemiVote(sc)}<div class="cols"><div>
+      <h4>Le texte</h4><p>${esc(sc.what)}</p>
+      <div class="cons"><h4>Ce que ça change</h4><p>${esc(sc.cons)}</p></div>
+      ${tot ? `<h4>Résultat</h4><div class="tbar"><i style="width:${100*tot[0]/sum}%;background:#34d378"></i><i style="width:${100*tot[1]/sum}%;background:#9aa0c8"></i><i style="width:${100*tot[2]/sum}%;background:#ff2e4d"></i></div><div class="src">${tot[0]} pour · ${tot[1]} abstentions · ${tot[2]} contre</div>` : ''}
+      <div class="you"><b style="font-size:14px">Et vous ?</b><button class="p" data-sv="P" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='P'}">Pour</button><button class="c" data-sv="C" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='C'}">Contre</button></div>
+      <div class="src" style="margin-top:14px"><span>Datan · scrutin public de l'Assemblée nationale</span><a href="${esc(sc.u)}" target="_blank" rel="noopener">Voir le scrutin ↗</a></div>
+    </div><div><h4>Vote des députés, par groupe</h4>${ks.map(k => { const [p, a, b, c] = sc.g[k], n = a + b + c || 1; return `<div class="gb"><b title="${esc(G[k].name)}">${G[k].cand ? esc(C[G[k].cand].short) + ' · ' : ''}${k}</b><span class="bar"><i style="width:${100*a/n}%;background:#34d378"></i><i style="width:${100*b/n}%;background:#9aa0c8"></i><i style="width:${100*c/n}%;background:#ff2e4d"></i></span><small>${a}·${b}·${c}</small></div>`; }).join('')}<div class="src" style="margin-top:6px">Pour · abstention · contre</div></div></div>`;
+}
+function viewVotes() {
+  aura('#2f5bff', '#34d378', '#ff2e4d');
+  const TH = [...new Set(D.scrutins.map(x => x.theme))];
+  const q = norm(vQ.trim());
+  const list = D.scrutins.filter(x => (vTheme === 'all' || x.theme === vTheme) && (vRes === 'all' || x.res === vRes) && (!q || norm(x.title + ' ' + x.what + ' ' + x.cons + ' ' + x.theme).includes(q)))
+    .sort((a, b) => vSort === 'serre' ? scGap(a) - scGap(b) : vSort === 'old' ? scDate(a) - scDate(b) : scDate(b) - scDate(a));
+  const cols = vAll ? Object.keys(G) : CG;
+  return `<div class="view"><section class="stage" style="padding-bottom:10px">
+    <div class="eyebrow"><b>Assemblée nationale</b><span>· 17e législature</span></div>
+    <h1 class="q" style="font-size:clamp(40px,7vw,88px)">${words('Les actes, pas seulement les mots.')}</h1>
+    <p style="max-width:640px;color:var(--mute);font-size:17px;line-height:1.55;margin:18px 0 0">Comment les groupes des candidats ont voté sur ${D.scrutins.length} textes marquants, et ce que chaque vote a changé. Touchez un vote pour le détail et donnez votre avis.</p>
+  </section>
+  <section style="padding-bottom:0"><div class="chips tabs" role="tablist">${[['scrutins','Les scrutins'],['essentiel','L’essentiel en un coup d’œil'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements']].map(([k, l]) => `<button role="tab" data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
+  ${vTab !== 'scrutins' ? '' : `<section>
+    <div class="chips" role="group" aria-label="Thème"><button data-vth="all" aria-pressed="${vTheme==='all'}">Tous les thèmes</button>${TH.map(t => `<button data-vth="${esc(t)}" aria-pressed="${vTheme===t}">${esc(t)}</button>`).join('')}</div>
+    <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher un vote</span><input id="vq" type="search" placeholder="Rechercher : retraites, ZFE, censure…" value="${esc(vQ)}" autocomplete="off"></label>
+      <label class="sel"><span>Trier</span><select id="vsort"><option value="date" ${vSort==='date'?'selected':''}>Récents</option><option value="old" ${vSort==='old'?'selected':''}>Anciens</option><option value="serre" ${vSort==='serre'?'selected':''}>Plus serrés</option></select></label>
+      <label class="sel"><span>Résultat</span><select id="vres"><option value="all" ${vRes==='all'?'selected':''}>Tous</option><option value="Adopté" ${vRes==='Adopté'?'selected':''}>Adoptés</option><option value="Rejeté" ${vRes==='Rejeté'?'selected':''}>Rejetés</option></select></label></div>
+    <div class="row" style="margin:12px 0 14px;gap:10px;justify-content:space-between"><div class="chips"><button data-vall="0" aria-pressed="${!vAll}">Groupes des candidats</button><button data-vall="1" aria-pressed="${vAll}">Les 11 groupes</button></div><span class="src" role="status" aria-live="polite"><b style="color:#fff">${list.length}</b> vote${list.length > 1 ? 's' : ''} sur ${D.scrutins.length}</span></div>
+    ${how('Comment lire ce tableau ?', 'Chaque ligne est un vote public de l’Assemblée nationale. Chaque colonne est un groupe de députés, avec le candidat qui en est issu. La pastille donne la position de la majorité du groupe : <b class="gp P">Pour</b> <b class="gp C">Contre</b> <b class="gp A">Abst.</b>. Touchez (ou sélectionnez au clavier avec Entrée) une ligne pour voir le texte, ses conséquences et le détail député par député, puis donnez votre propre avis : votre « groupe miroir » apparaît en bas.')}
+    <div class="glass vt rv"><table><thead><tr><th>Scrutin</th>${cols.map(k => `<th title="${esc(G[k].name)}">${gHead(k)}</th>`).join('')}</tr></thead><tbody>
+      ${list.map(sc => `<tr class="r" tabindex="0" data-sc="${sc.id}" aria-expanded="${vOpen===sc.id}"><td><div class="tt">${esc(sc.title)}</div><div class="mt"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${esc(sc.date)} · ${esc(sc.theme)}${vSort === 'serre' && scGap(sc) !== Infinity ? ` · <span class="gap">${scGap(sc)} voix d’écart</span>` : ''}${myS[sc.id] ? ` · <span style="color:#fff">vous : ${GL[myS[sc.id]]}</span>` : ''}</div>${rbar(sc)}</td>${cols.map(k => `<td><span class="gp ${gc(sc.g[k][0])}">${GL[sc.g[k][0]]}</span></td>`).join('')}</tr>
+      ${vOpen === sc.id ? `<tr><td class="det" colspan="${cols.length + 1}">${detail(sc)}</td></tr>` : ''}`).join('') || `<tr><td colspan="${cols.length + 1}" style="padding:30px;text-align:center;color:var(--mute)">Aucun vote ne correspond. Essayez un autre mot ou retirez un filtre.</td></tr>`}
+    </tbody></table></div>
+    <p class="src" style="margin-top:12px;line-height:1.5">${esc(D.groupNote)} La position affichée est celle de la majorité du groupe ; le détail montre les votes individuels.${vSort === 'serre' ? ' L’écart est calculé sur les voix des groupes (hors non-inscrits) quand le total officiel n’est pas repris ici ; les motions de censure, où seuls les « pour » sont comptés, sont placées en fin de liste.' : ''}</p>
+    <div id="mirror">${mirror()}</div>
+  </section>`}
+  ${vTabHtml()}</div>`;
+}
+const gName = k => G[k].cand ? `${C[G[k].cand].short} · ${k}` : k;
+const heat = v => { const t = Math.max(0, Math.min(100, v)) / 100; const r = Math.round(255 + (52 - 255) * t), g = Math.round(46 + (211 - 46) * t), b = Math.round(77 + (120 - 77) * t); return `rgba(${r},${g},${b},${0.18 + 0.55 * Math.abs(t - 0.5) * 2})`; };
+const colHead = k => `<th title="${esc(G[k].name)}">${G[k].cand ? av(C[G[k].cand]) : '<span style="display:block;height:30px"></span>'}${k}</th>`;
+const how = (t, body) => `<details class="how rv"><summary>${t}</summary><p>${body}</p></details>`;
+const hLegend = (a, b) => `<div class="hleg" aria-hidden="true"><span><b>0 %</b> ${a}</span><i style="background:linear-gradient(90deg,${heat(0)},${heat(25)},${heat(50)},${heat(75)},${heat(100)})"></i><span><b>100 %</b> ${b}</span></div>`;
+function mds(keys, sim) {
+  const n = keys.length, D2 = keys.map(a => keys.map(b => a === b ? 0 : Math.pow(100 - sim(a, b), 2)));
+  const rm = D2.map(r => r.reduce((x, y) => x + y, 0) / n), gm = rm.reduce((x, y) => x + y, 0) / n;
+  const B = D2.map((r, i) => r.map((v, j) => -0.5 * (v - rm[i] - rm[j] + gm)));
+  const out = [];
+  for (let e = 0; e < 2; e++) {
+    let v = keys.map((_, i) => Math.sin(i + 1 + e * 7)), lam = 0;
+    for (let it = 0; it < 300; it++) { const w = B.map(r => r.reduce((a, x, j) => a + x * v[j], 0)); lam = Math.hypot(...w); v = w.map(x => x / (lam || 1)); }
+    out.push(v.map(x => x * Math.sqrt(Math.max(lam, 0))));
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) B[i][j] -= lam * v[i] * v[j];
+  }
+  return out;
+}
+const symP = (a, b) => { const P = D.prox; const x = P[a]?.[b], y = P[b]?.[a]; return x != null && y != null ? (x + y) / 2 : (x ?? y ?? 50); };
+function winRates() {
+  return ORD.map(k => { let w = 0, t = 0; D.scrutins.forEach(sc => { const p = sc.g[k]?.[0]; if (!p || p === '-') return; t++; if ((sc.res === 'Adopté' && p === 'P') || (sc.res !== 'Adopté' && p === 'C')) w++; }); return {k, w, t, pct: t ? Math.round(100 * w / t) : 0}; }).sort((a, b) => b.pct - a.pct);
+}
+const same = (a, b) => { let s = 0, t = 0; D.scrutins.forEach(sc => { const x = sc.g[a]?.[0], y = sc.g[b]?.[0]; if (!'PCA'.includes(x || '-') || !'PCA'.includes(y || '-')) return; t++; if (x === y) s++; }); return {s, t}; };
+function viewEssentiel() {
+  const [X, Y] = mds(ORD, symP), flip = X[ORD.indexOf('LFI')] > X[ORD.indexOf('RN')] ? -1 : 1, flipY = Y[ORD.indexOf('EPR')] > 0 ? -1 : 1;
+  const xs = X.map(v => v * flip), ys = Y.map(v => v * flipY), sm = innerWidth < 700, W = sm ? 440 : 760, H = sm ? 560 : 430, pad = sm ? 50 : 70;
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const sx = v => pad + (v - x0) / ((x1 - x0) || 1) * (W - 2 * pad), sy = v => pad + (v - y0) / ((y1 - y0) || 1) * (H - 2 * pad);
+  const pts = ORD.map((k, i) => ({k, x: sx(xs[i]), y: sy(ys[i]), r: (sm ? 7 : 9) + Math.sqrt(D.gstats[k].n) * (sm ? 1.2 : 1.7)}));
+  for (let it = 0; it < 400; it++) for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = a.r + b.r + 44; if (d < m) { const k = (m - d) / 2 / d; a.x -= dx * k; a.y -= dy * k * 1.3; b.x += dx * k; b.y += dy * k * 1.3; } }
+  pts.forEach(p => { p.x = Math.max(p.r + 30, Math.min(W - p.r - 30, p.x)); p.y = Math.max(p.r + 8, Math.min(H - p.r - 40, p.y)); });
+  const pairs = []; ORD.forEach((a, i) => ORD.slice(i + 1).forEach(b => pairs.push({a, b, v: symP(a, b)})));
+  pairs.sort((p, q) => q.v - p.v);
+  const close = pairs[0], far = pairs[pairs.length - 1];
+  const links = pairs.filter(p => p.v >= 70);
+  const S = D.gstats, coh = [...ORD].sort((a, b) => S[b].coh - S[a].coh), part = [...ORD].sort((a, b) => S[b].part - S[a].part);
+  const W8 = winRates(), rl = same('RN', 'LFI'), es = same('EPR', 'SOC');
+  const spread = D.lv.map(t => { const v = ORD.map(k => t.v[k][0]); return {t, d: Math.max(...v) - Math.min(...v)}; }).sort((a, b) => b.d - a.d);
+  const f = (v) => String(v).replace('.', ',');
+  const cards = [
+    ['Le duo le plus soudé', `${gName(close.a)} et ${gName(close.b)}`, `votent pareil dans ${Math.round(close.v)} % des scrutins.`, 'Datan, taux de proximité'],
+    ['Les plus éloignés', `${gName(far.a)} et ${gName(far.b)}`, `ne votent pareil que dans ${Math.round(far.v)} % des scrutins.`, 'Datan, taux de proximité'],
+    ['Le plus discipliné', gName(coh[0]), `cohésion de ${f(S[coh[0]].coh.toFixed(2))} sur 1 : ses députés votent presque toujours d’une seule voix.`, 'Datan'],
+    ['Le plus assidu', gName(part[0]), `participe à ${S[part[0]].part} % des scrutins publics (moyenne : ${D.gavg.part} %).`, 'Datan'],
+    ['Souvent du côté gagnant', gName(W8[0].k), `a voté comme le résultat final dans ${W8[0].w} des ${W8[0].t} scrutins décryptés ici.`, `Calcul Politique+ sur ${D.scrutins.length} scrutins`],
+    ['RN et LFI, si opposés ?', `${rl.s} fois sur ${rl.t}`, `les deux groupes ont pris la même position sur les scrutins décryptés ici (censure Barnier, ZFE, CDHR…).`, `Calcul Politique+ sur ${D.scrutins.length} scrutins`],
+    ['Le sujet le plus clivant', spread[0].t.t, `${spread[0].d} points d’écart entre le groupe le plus favorable et le plus opposé.`, 'Calcul Politique+ sur Leurs Votes'],
+    ['Le sujet le moins clivant', spread[spread.length - 1].t.t, `« seulement » ${spread[spread.length - 1].d} points d’écart entre groupes extrêmes.`, 'Calcul Politique+ sur Leurs Votes'],
+  ];
+  const desc = pts.map(p => `${gName(p.k)}`).join(', ');
+  return `<section><div class="sh"><div><h2>L’Assemblée en un coup d’œil</h2><p>Ce qu’il faut retenir des votes, calculé automatiquement à partir des données Datan et Leurs Votes intégrées à l’app.</p></div></div>
+    ${hemiCompo()}
+    <div class="ins">${cards.map(([h, b, t, s], i) => `<div class="glass rv insc" style="--d:${i % 4}"><small>${h}</small><b>${esc(b)}</b><p>${esc(t)}</p><span class="src">${esc(s)}</span></div>`).join('')}</div>
+    <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">La carte des groupes, dessinée par leurs votes</h3>
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Deux groupes sont d’autant plus proches sur la carte qu’ils votent souvent pareil. Les traits relient les groupes qui votent pareil dans au moins 70 % des scrutins. La taille du cercle suit le nombre de députés.</p>
+    <div class="glass rv map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte des 11 groupes selon leur proximité de vote : ${esc(desc)}. Le duo le plus proche est ${esc(gName(close.a))} et ${esc(gName(close.b))}.">
+      ${links.map(l => { const a = pts.find(p => p.k === l.a), b = pts.find(p => p.k === l.b); return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(255,255,255,${((l.v - 65) / 35 * .5).toFixed(2)})" stroke-width="${(1 + (l.v - 70) / 6).toFixed(1)}"/>`; }).join('')}
+      ${pts.map((p, i) => `<g class="nd" style="--d:${i}"><circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${G[p.k].color}" fill-opacity=".85" stroke="#fff" stroke-opacity=".5"/><text x="${p.x}" y="${p.y + p.r + 16}" text-anchor="middle">${esc(p.k)}</text>${G[p.k].cand ? `<text class="cn" x="${p.x}" y="${p.y + p.r + 31}" text-anchor="middle">${esc(C[G[p.k].cand].short)}</text>` : ''}</g>`).join('')}
+    </svg></div>
+    <p class="src" style="margin-top:10px;line-height:1.5">Positionnement calculé par Politique+ (positionnement multidimensionnel classique) à partir des taux de proximité publiés par Datan. Les axes n’ont pas d’unité : seules les distances comptent, et les cercles trop proches ont été légèrement écartés pour rester lisibles. Ce n’est pas une échelle idéologique officielle.</p>
+    <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Qui gagne les votes ?</h3>
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Part des ${D.scrutins.length} scrutins décryptés où la position du groupe correspond au résultat final (pour un texte adopté, contre un texte rejeté).</p>
+    <div class="glass rv wide" style="padding:20px;border-radius:22px">${W8.map(r => `<div class="gb"><b>${esc(gName(r.k))}</b><span class="bar" role="img" aria-label="${r.pct} %"><i style="width:${r.pct}%;background:${G[r.k].color}"></i></span><small>${r.w}/${r.t}</small></div>`).join('')}</div>
+    <p class="src" style="margin-top:10px">Échantillon de textes marquants choisis par Politique+, pas l’ensemble des scrutins : à lire comme une tendance.</p></section>`;
+}
+const LVS = {energie:'Énergies fossiles', pouvoir:'Pouvoir d’achat', taxation:'Ultra-riches', fraude:'Fraude fiscale', sante:'Santé', femmes:'Droits des femmes', lgbt:'Droits LGBT', viepriv:'Vie privée', climat:'Climat', elevage:'Élevage intensif', voitures:'Voiture thermique'};
+function radar() {
+  const T = D.lv, n = T.length, S = 520, c = S / 2, R = 170;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [c + Math.cos(a) * R * v / 100, c + Math.sin(a) * R * v / 100]; };
+  const ring = v => T.map((_, i) => pt(i, v).join(',')).join(' ');
+  const shapes = rdSel.map(k => `<polygon class="rp" points="${T.map((t, i) => pt(i, t.v[k][0]).join(',')).join(' ')}" fill="${G[k].color}" fill-opacity=".18" stroke="${G[k].color}" stroke-width="2.5"/>${T.map((t, i) => { const [x, y] = pt(i, t.v[k][0]); return `<circle cx="${x}" cy="${y}" r="3.5" fill="${G[k].color}"><title>${esc(gName(k))} · ${esc(t.t)} : ${t.v[k][0]} %</title></circle>`; }).join('')}`).join('');
+  const labels = T.map((t, i) => { const [x, y] = pt(i, 118), anc = Math.abs(x - c) < 20 ? 'middle' : x > c ? 'start' : 'end'; return `<text x="${x}" y="${y + 4}" text-anchor="${anc}">${esc(LVS[t.id] || t.t)}</text>`; }).join('');
+  const desc = rdSel.map(k => `${gName(k)} : ${T.map(t => `${LVS[t.id] || t.t} ${t.v[k][0]} %`).join(', ')}`).join(' ; ');
+  return `<h3 class="rv" style="margin:38px 0 6px;font:800 24px Archivo,sans-serif">L’ADN de vote des groupes</h3>
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Chaque branche est un sujet ; plus la forme s’étend vers l’extérieur, plus le groupe vote dans le sens du sujet. Choisissez jusqu’à 4 groupes à superposer.</p>
+    <div class="chips" role="group" aria-label="Groupes affichés sur le radar">${ORD.map(k => `<button data-rd="${k}" aria-pressed="${rdSel.includes(k)}" style="--c:${G[k].color}"><i class="sw" style="background:${G[k].color}"></i>${esc(gName(k))}</button>`).join('')}</div>
+    <div class="glass rv radar"><svg viewBox="-90 0 ${S + 180} ${S}" role="img" aria-label="Radar des votes. ${esc(desc)}">
+      ${[25, 50, 75, 100].map(v => `<polygon points="${ring(v)}" fill="none" stroke="rgba(255,255,255,${v === 50 ? .22 : .1})" ${v === 50 ? 'stroke-dasharray="4 4"' : ''}/>`).join('')}
+      ${T.map((_, i) => { const [x, y] = pt(i, 100); return `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.08)"/>`; }).join('')}
+      <text class="sc" x="${c + 4}" y="${c - R / 2 - 4}">50 %</text><text class="sc" x="${c + 4}" y="${c - R - 4}">100 %</text>
+      ${shapes}${labels}</svg></div>`;
+}
+const DT = D.datan || {deps: [], gstat: {}, csp: [], cspPop: [], cspG: {head: [], rows: []}, vids: []};
+const DP = DT.deps.map((r, i) => ({i, n: r[0], u: 'https://datan.fr/deputes/' + r[1], d: r[2], g: r[3], age: r[4], ps: r[5], pp: r[6], pa: r[7], nv: r[8], loy: r[9], met: r[10], csp: r[11], com: r[12], v: r[13] || ''}));
+const PXO = DT.pxo || [];
+DP.forEach(p => { const f = (DT.fi || [])[p.i]; if (!f) return; [p.ci, p.since, p.dur, p.nth, p.role, p.parti, p.el, p.tu, p.cands, p.px, p.legis, p.muni] = f;
+  p.elp = p.el ? p.el[3] : null; p.yrs = p.dur ? (parseInt(p.dur) || (/moins/.test(p.dur) ? 0 : null)) : null; p.tuc = p.tu ? p.tu[0] : null;
+  p.mg = p.cands && p.cands.length > 1 && p.el ? Math.round((p.cands[0][1] - p.cands[1][1]) * 10) / 10 : null;
+  if (p.px) { const o = PXO.map((k, j) => ({k, v: p.px[j]})).filter(x => x.v != null && x.k !== p.g && x.k !== 'NI').sort((a, b) => b.v - a.v); p.best = o[0] || null; } });
+const ord = n => n == null ? '' : n === 1 ? '1re' : n + 'e';
+const DEPS = [...new Set(DP.map(p => p.d))].sort((a, b) => { const na = (a.match(/\((\w+)\)/) || [])[1] || 'zz', nb = (b.match(/\((\w+)\)/) || [])[1] || 'zz'; return na.localeCompare(nb, 'fr', {numeric: true}) || a.localeCompare(b, 'fr'); });
+let dDep = '', cQ = '', comLoading = false, comIdx = null;
+const depByCode = code => DP.filter(p => (p.d.match(/\(([^)]+)\)$/) || [])[1] === code);
+function loadCom() {
+  if (comIdx || comLoading) return; comLoading = true;
+  const sc = document.createElement('script'); sc.src = 'communes.js';
+  sc.onload = () => { const C = (window.PP && window.PP.communes) || {}; comIdx = [];
+    Object.entries(C).forEach(([dep, str]) => str.split('|').forEach(e => { const i = e.lastIndexOf(':'); comIdx.push({n: e.slice(0, i), k: norm(e.slice(0, i)).replace(/[\s'’-]+/g, '-'), dep, c: e.slice(i + 1).split(',')}); }));
+    comLoading = false; if (cQ) { const y = scrollY; render(); scrollTo(0, y); const n = document.getElementById('cq'); if (n) { n.focus({preventScroll: true}); n.setSelectionRange(n.value.length, n.value.length); } } };
+  sc.onerror = () => { comLoading = false; comIdx = []; };
+  document.head.appendChild(sc);
+}
+const dCode = d => (d.match(/\(([^)]+)\)$/) || [])[1];
+const cfBtn = (p, sub) => `<button class="cfd" data-dep="${p.i}" style="--c:${gCol(p.g)}">${dav(p)}<span><b>${esc(p.n)}</b><small>${sub}</small></span></button>`;
+function comFinder() {
+  const q = norm(cQ.trim());
+  let res = '';
+  if (q.length >= 2) {
+    if (!comIdx) res = `<p class="src">Chargement de la liste des communes…</p>`;
+    else {
+      const qq = q.replace(/[\s'’-]+/g, '-');
+      const L = [...comIdx.filter(x => x.k.startsWith(qq)), ...comIdx.filter(x => !x.k.startsWith(qq) && x.k.includes(qq))].slice(0, 8);
+      const singles = DEPS.filter(d => norm(d).includes(q) && depByCode(dCode(d)).length === 1);
+      res = L.length || singles.length ? `<div class="cf">${L.map(x => {
+        const deps = x.c.map(c => { const [dc, n] = c.includes('-') ? c.split('-') : [x.dep, c]; const p = depByCode(dc).find(p => p.ci === +n); return p ? cfBtn(p, `${ord(+n)} circ. · ${p.g}`) : `<span class="src">${ord(+n)} circ. : siège vacant ou député non trouvé</span>`; }).join('');
+        const dn = DEPS.find(d => dCode(d) === x.dep) || x.dep;
+        return `<div class="cfr"><div class="cfn"><b>${esc(x.n)}</b><small>${esc(dn)}${x.c.length > 1 ? ` · commune partagée entre ${x.c.length} circonscriptions` : ''}</small></div><div class="cfl">${deps}</div></div>`; }).join('')}
+        ${singles.map(d => { const p = depByCode(dCode(d))[0]; return `<div class="cfr"><div class="cfn"><b>${esc(d)}</b><small>département à une seule circonscription</small></div><div class="cfl">${cfBtn(p, p.g)}</div></div>`; }).join('')}</div>`
+        : `<p class="src">Aucune commune trouvée. Dans un département à une seule circonscription (Creuse, Lozère…), tapez le nom du département.</p>`;
+    }
+  }
+  return `<div class="glass rv cfw"><h3>Qui est mon député ?</h3><p class="src" style="margin:0 0 10px">Tapez le nom de votre commune.</p>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="sr">Votre commune</span><input id="cq" type="search" placeholder="Ex. Bordeaux, Saint-Denis, Vanves…" value="${esc(cQ)}" autocomplete="off"></label>
+    <div aria-live="polite">${res}</div>
+    <p class="src" style="margin:10px 0 0;line-height:1.5">Correspondance communes → circonscriptions : Insee (géographie 2021). Une grande ville peut être partagée entre plusieurs circonscriptions : c’est alors votre bureau de vote qui détermine la vôtre.</p></div>`;
+}
+let dQ = '', dG = 'all', dSort = 'nom', dSel = null, dLimit = 36, cMetric = 'ps';
+const gCol = k => (G[k] && G[k].color) || '#8a8fb5';
+const gLong = k => (G[k] && G[k].name) || (k === 'NI' ? 'Non inscrits' : k);
+const ini = n => n.split(/[\s-]+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const dav = (p, lg) => `<span class="dav${lg ? ' lg' : ''}" style="--c:${gCol(p.g)}" aria-hidden="true">${esc(ini(p.n))}</span>`;
+const avgOf = (arr, k) => { const v = arr.map(x => x[k]).filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+const mbar = (lab, v, avg, col) => v == null ? '' : `<div class="mb"><span>${lab}</span><span class="bar" role="img" aria-label="${lab} : ${v} %"><i style="width:${v}%;background:${col}"></i>${avg != null ? `<em style="left:${avg}%" title="Moyenne : ${avg} %"></em>` : ''}</span><b>${v} %</b></div>`;
+function depVotes(p) {
+  const sc = DT.vids.map((id, j) => ({sc: D.scrutins.find(x => x.id === 'v' + id), v: p.v[j] || '-'})).filter(x => x.sc);
+  const cast = sc.filter(x => 'PCA'.includes(x.v));
+  let diff = 0; cast.forEach(x => { const gp = x.sc.g[p.g]?.[0]; if (gp && 'PCA'.includes(gp) && gp !== x.v) diff++; });
+  const agree = CG.map(k => { let a = 0, t = 0; cast.forEach(x => { const gp = x.sc.g[k]?.[0]; if (gp && 'PCA'.includes(gp)) { t++; if (gp === x.v) a++; } }); return {k, pct: t ? Math.round(100 * a / t) : null, t}; }).filter(x => x.pct != null).sort((a, b) => b.pct - a.pct);
+  return {sc, cast, diff, agree};
+}
+function depParcours(p) {
+  const it = [];
+  if (p.since) it.push(`<span><b>Mandat</b>Depuis ${esc(p.since)}${p.nth ? ` · ${esc(p.nth)} mandat` : ''}${p.dur ? ` · ${esc(p.dur)} à l’Assemblée au total` : ''}</span>`);
+  if (p.legis && p.legis.length) it.push(`<span><b>Législatures</b>${p.legis.map(l => l + 'e').join(', ')}</span>`);
+  if (p.parti) it.push(`<span><b>Parti de rattachement</b>${esc(p.parti)}</span>`);
+  if (p.muni) it.push(`<span><b>Municipales 2026</b>Candidat·e à ${esc(p.muni)}</span>`);
+  return it.length ? `<h4 style="margin-top:18px">Son parcours</h4><p class="kv">${it.join('')}</p><p class="src" style="margin:6px 0 0">Le parti de rattachement est celui qui reçoit l’aide publique liée à ce député ; il peut différer du groupe.</p>` : '';
+}
+function depProx(p) {
+  if (!p.px) return '';
+  const L = PXO.map((k, j) => ({k, v: p.px[j]})).filter(x => x.v != null).sort((a, b) => b.v - a.v);
+  const desc = L.map(x => `${x.k} ${x.v} %`).join(', ');
+  return `<h4 style="margin-top:18px">Avec qui vote-t-il ou elle ?</h4><p class="src" style="margin:0 0 8px">Part de l’ensemble des scrutins de la législature où ce député a voté comme la position majoritaire de chaque groupe (calcul Datan).</p>
+    <div role="img" aria-label="Proximité avec chaque groupe : ${esc(desc)}">${L.map(x => `<div class="gb${x.k === p.g ? ' own' : ''}"><b>${x.k === 'NI' ? 'Non inscrits' : esc(gName(x.k))}${x.k === p.g ? ' <small>(son groupe)</small>' : ''}</b><span class="bar"><i style="width:${x.v}%;background:${gCol(x.k)}"></i></span><small>${x.v} %</small></div>`).join('')}</div>`;
+}
+function depElection(p) {
+  if (!p.el && !p.cands?.length) return `<h4>Son élection</h4><p class="src" style="margin:0 0 4px;line-height:1.5">Datan n’affiche pas de résultat électoral pour ce député${p.since ? `, entré en fonction en ${esc(p.since)}` : ''} : c’est en général un suppléant qui a remplacé l’élu de 2024 (entrée au gouvernement, démission…).</p>`;
+  const e = p.el, part = e && e[1] === 'partielle', tot = p.cands.reduce((a, c) => a + c[1], 0);
+  return `<h4>Son élection</h4>
+    <p class="kv" style="margin-bottom:10px"><span><b>${part ? 'Élection partielle' : 'Législatives ' + (e ? e[1] : '2024')}</b>Élu·e au ${e[0] === '1er' ? '1er' : '2nd'} tour avec ${e[2].toLocaleString('fr-FR')} voix, soit ${e[3]} % des suffrages exprimés${p.mg != null && p.mg < 5 ? ' : <b style="display:inline;color:#ffcf5a;text-transform:none;letter-spacing:0;font-size:inherit">une élection serrée</b>' : ''}</span>${p.tu ? `<span><b>Participation</b>${p.tu[0]} % dans la circonscription (moyenne nationale : ${p.tu[1]} %)</span>` : ''}</p>
+    ${p.cands.length ? `<div role="img" aria-label="Résultats : ${esc(p.cands.map(c => `${c[0]} ${String(c[1]).replace('.', ',')} %`).join(', '))}">${p.cands.map(c => `<div class="gb${c[3] ? ' own' : ''}"><b>${esc(c[0])}${c[3] ? ' <small>élu·e</small>' : ''}</b><span class="bar"><i style="width:${c[1]}%;background:${c[3] ? gCol(p.g) : '#6d7299'}"></i></span><small>${String(c[1]).replace('.', ',')} %</small></div>`).join('')}</div>
+    <p class="src" style="margin:6px 0 0">Résultats du ${e && e[0] === '1er' ? '1er' : '2nd'} tour${e && e[0] === '1er' ? ' (élu·e dès le premier tour, les « autres candidats » sont regroupés)' : ''}. Source : Datan, d’après le ministère de l’Intérieur.</p>` : ''}`;
+}
+function depDetail(p) {
+  const same = DP.filter(x => x.g === p.g), dv = depVotes(p);
+  const lab = {P: 'Pour', C: 'Contre', A: 'Abst.', N: 'Non votant', '-': 'Absent'};
+  return `<div class="glass dd rv" id="dd" tabindex="-1" style="--c:${gCol(p.g)}">
+    <div class="ddh">${dav(p, 1)}<div><h3>${esc(p.n)}</h3><div class="sub">${p.ci ? `${ord(p.ci)} circonscription · ` : ''}${esc(p.d)} · ${esc(gLong(p.g))}${p.role ? ` (${esc(p.role)})` : ''}${p.age ? ` · ${p.age} ans` : ''}</div></div><button class="btn" data-dclose aria-label="Fermer la fiche">Fermer ✕</button></div>
+    <div class="ddg"><div>
+      <h4>Son activité</h4>
+      ${mbar('Votes solennels', p.ps, avgOf(same, 'ps'), gCol(p.g))}${mbar('Votes de sa commission', p.pp, avgOf(same, 'pp'), gCol(p.g))}${mbar('Tous les votes', p.pa, avgOf(same, 'pa'), gCol(p.g))}${mbar('Loyauté envers son groupe', p.loy, avgOf(same, 'loy'), gCol(p.g))}
+      <p class="src" style="margin:8px 0 0">Le trait blanc marque la moyenne de son groupe. Participation calculée par Datan${p.nv ? ` sur ${p.nv.toLocaleString('fr-FR')} scrutins` : ''}.</p>
+      <h4 style="margin-top:18px">Son profil</h4>
+      <p class="kv">${p.met ? `<span><b>Ancien métier</b>${esc(p.met)}</span>` : ''}${p.csp >= 0 ? `<span><b>Catégorie</b>${esc(DT.csp[p.csp])}</span>` : ''}${p.com ? `<span><b>Commission</b>${esc(p.com)}</span>` : ''}</p>
+      ${depParcours(p)}
+      ${dv.agree.length ? `<h4 style="margin-top:18px">Proche de quel candidat ?</h4><p class="src" style="margin:0 0 8px">Accord entre ses votes et la position des groupes des candidats, sur les ${dv.cast.length} scrutins décryptés ici où il ou elle a voté.</p>${dv.agree.map(a => `<div class="gb"><b>${esc(C[G[a.k].cand].short)} · ${a.k}</b><span class="bar"><i style="width:${a.pct}%;background:${G[a.k].color}"></i></span><small>${a.pct} %</small></div>`).join('')}` : ''}
+    </div><div>
+      ${hemiMe(p)}
+      ${depElection(p)}
+      <h4${p.cands ? ' style="margin-top:18px"' : ''}>Ses votes sur nos ${dv.sc.length} scrutins</h4>
+      <p class="src" style="margin:0 0 8px">A voté ${dv.cast.length} fois${dv.cast.length ? `, dont ${dv.diff} fois autrement que la majorité de son groupe` : ''}. Sur une motion de censure, seuls les « pour » sont enregistrés.</p>
+      <div class="dvl">${dv.sc.filter(x => x.v !== '-').concat(dv.sc.filter(x => x.v === '-')).map(x => { const gp = x.sc.g[p.g]?.[0], reb = 'PCA'.includes(x.v) && gp && 'PCA'.includes(gp) && gp !== x.v; return `<a href="#votes-${x.sc.id}" class="${x.v === '-' ? 'abs' : ''}"><span class="gp ${x.v === '-' ? 'X' : x.v}">${lab[x.v]}</span><span>${esc(x.sc.title)}${reb ? ' <b class="reb">≠ son groupe</b>' : ''}</span></a>`; }).join('')}</div>
+      ${depProx(p)}
+    </div></div>
+    <div class="src" style="margin-top:14px"><span>Source : Datan, relevé du ${esc(DT.updated || '')}</span><a href="${esc(p.u)}" target="_blank" rel="noopener">Fiche complète sur Datan ↗</a></div></div>`;
+}
+function viewDeputes() {
+  const q = norm(dQ.trim()), GS = [...ORD, 'NI'];
+  let L = DP.filter(p => (dG === 'all' || p.g === dG) && (!dDep || p.d === dDep) && (!q || norm(p.n + ' ' + p.d + ' ' + (p.met || '') + ' ' + (p.com || '') + ' ' + (p.parti || '') + ' ' + (p.muni || '')).includes(q)));
+  const key = {part: 'ps', tous: 'pa', loy: 'loy', age: 'age', score: 'elp', anc: 'yrs'}[dSort];
+  if (key) L = [...L].sort((a, b) => (b[key] ?? -1) - (a[key] ?? -1));
+  else if (dDep) L = [...L].sort((a, b) => (a.ci || 99) - (b.ci || 99));
+  const sel = dSel != null ? DP[dSel] : null;
+  return `<section><div class="sh"><div><h2>Les ${DP.length} députés</h2><p>Retrouvez votre député par son nom ou sa circonscription (choisissez votre département) : son élection, sa participation, sa loyauté, les groupes avec qui il vote, et son vote sur chacun des ${D.scrutins.length} scrutins décryptés ici. Données Datan.</p></div></div>
+    ${sel ? depDetail(sel) : ''}
+    ${comFinder()}
+    <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher un député</span><input id="dq" type="search" placeholder="Nom, département (ex. 93), métier, parti…" value="${esc(dQ)}" autocomplete="off"></label>
+      <label class="sel"><span>Trier</span><select id="dsort"><option value="nom" ${dSort==='nom'?'selected':''}>Nom</option><option value="part" ${dSort==='part'?'selected':''}>Participation (solennels)</option><option value="tous" ${dSort==='tous'?'selected':''}>Participation (tous)</option><option value="loy" ${dSort==='loy'?'selected':''}>Loyauté</option><option value="age" ${dSort==='age'?'selected':''}>Âge</option><option value="score" ${dSort==='score'?'selected':''}>Score à l’élection</option><option value="anc" ${dSort==='anc'?'selected':''}>Ancienneté</option></select></label>
+      <label class="sel"><span>Département</span><select id="ddep"><option value="">Tous</option>${DEPS.map(d => `<option ${dDep === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></label></div>
+    <div class="chips" role="group" aria-label="Groupe" style="margin:10px 0 14px"><button data-dg="all" aria-pressed="${dG==='all'}">Tous</button>${GS.map(k => `<button data-dg="${k}" aria-pressed="${dG===k}"><i class="sw" style="background:${gCol(k)}"></i>${k}</button>`).join('')}</div>
+    <p class="src" role="status" aria-live="polite"><b style="color:#fff">${L.length}</b> député${L.length > 1 ? 's' : ''}</p>
+    <div class="dgrid">${L.slice(0, dLimit).map(p => `<button class="glass dc" data-dep="${p.i}" aria-label="Voir la fiche de ${esc(p.n)}" style="--c:${gCol(p.g)}">${dav(p)}<span class="dn"><b>${esc(p.n)}</b><small>${p.ci ? ord(p.ci) + ' circ. · ' : ''}${esc(p.d)} · ${p.g}</small></span>
+      <span class="dm"><span title="Participation aux votes solennels"><em>Part.</em>${p.ps ?? '–'}%</span><span title="Loyauté envers son groupe"><em>Loy.</em>${p.loy ?? '–'}%</span>${['age', 'pa', 'elp', 'yrs'].includes(key) ? `<span><em>${{age: 'Âge', pa: 'Tous', elp: 'Élu·e', yrs: 'Anc.'}[key]}</em>${p[key] ?? '–'}${{age: '', pa: '%', elp: '%', yrs: ' an' + (p[key] > 1 ? 's' : '')}[key]}</span>` : ''}</span></button>`).join('')}</div>
+    ${L.length > dLimit ? `<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-dmore>Afficher ${Math.min(60, L.length - dLimit)} de plus</button></div>` : ''}
+    <p class="src" style="margin-top:14px;line-height:1.5">Participation : part des scrutins publics où le député a voté (votes solennels, votes du domaine de sa commission, ou tous les votes). Loyauté : part des votes où il a suivi la position majoritaire de son groupe. Source : Datan, à partir des données ouvertes de l’Assemblée nationale. Les ${DP.length} députés en exercice au ${esc(DT.updated || '')}.</p></section>`;
+}
+const CM = {ps: ['Participation aux votes solennels', '%'], pp: ['Participation aux votes de sa commission', '%'], pa: ['Participation à tous les votes', '%'], loy: ['Loyauté envers son groupe', '%'], age: ['Âge', ' ans'], elp: ['Score à l’élection', '%'], tuc: ['Participation électorale dans la circo', '%'], yrs: ['Ancienneté à l’Assemblée', ' ans']};
+const CMT = {age: ['Les plus âgés', 'Les plus jeunes'], yrs: ['Les plus anciens', 'Les nouveaux venus'], elp: ['Les mieux élus', 'Les plus justes']};
+function clsExtra() {
+  const H = t => `<h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">${t}</h3>`;
+  const duel = DP.filter(p => p.el && p.el[0] === '2nd' && p.el[1] !== 'partielle' && p.mg != null).sort((a, b) => a.mg - b.mg).slice(0, 10);
+  const trans = DP.filter(p => p.best && p.g !== 'NI').sort((a, b) => b.best.v - a.best.v).slice(0, 10);
+  const row = (p, r, val, sub) => `<button class="rk" data-dep="${p.i}"><i>${r}</i><span>${dav(p)}</span><span class="rn"><b>${esc(p.n)}</b><small>${sub}</small></span><b class="rv2">${val}</b></button>`;
+  const GS = [...ORD, 'NI'];
+  const r1 = GS.map(k => { const m = DP.filter(p => p.g === k), e = m.filter(p => p.el && p.el[1] !== 'partielle'), f = e.filter(p => p.el[0] === '1er').length; return {k, n: m.length, e: e.length, f, pct: e.length ? Math.round(100 * f / e.length) : 0}; }).filter(x => x.n);
+  const pc = {}; DP.forEach(p => { const k = p.parti || 'Non renseigné'; pc[k] = (pc[k] || 0) + 1; });
+  const pl = Object.entries(pc).sort((a, b) => b[1] - a[1]), pmax = pl[0] ? pl[0][1] : 1, top = pl.slice(0, 12), rest = pl.slice(12).reduce((a, x) => a + x[1], 0);
+  const nos = DP.filter(p => !p.el && p.since).length;
+  return `${H('Les élections les plus serrées')}
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Écart entre l’élu·e et son adversaire au second tour des législatives 2024 (duels et triangulaires), en points de pourcentage.</p>
+    <div class="glass rv rkw">${duel.map((p, i) => row(p, i + 1, `${String(p.mg).replace('.', ',')} pt`, `${p.g} · ${ord(p.ci)} circ. ${esc(p.d)} · face à ${esc(p.cands[1][0])}`)).join('')}</div>
+    ${H('Les plus « transpartisans »')}
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Députés qui votent le plus souvent comme un autre groupe que le leur, sur l’ensemble des scrutins (taux de proximité Datan).</p>
+    <div class="glass rv rkw">${trans.map((p, i) => row(p, i + 1, `${p.best.v} %`, `${p.g} · vote comme ${p.best.k}`)).join('')}</div>
+    ${H('Élus dès le premier tour')}
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Part des députés de chaque groupe élus au 1er tour en 2024, parmi ceux dont Datan publie le résultat (${nos} suppléants ou remplaçants n’ont pas de résultat propre).</p>
+    <div class="glass rv" style="padding:20px;border-radius:22px">${r1.map(x => `<div class="gb"><b>${x.k === 'NI' ? 'Non inscrits' : esc(gName(x.k))}</b><span class="bar" role="img" aria-label="${x.f} sur ${x.e}"><i style="width:${x.pct}%;background:${gCol(x.k)}"></i></span><small>${x.f}/${x.e}</small></div>`).join('')}</div>
+    ${H('Les partis derrière les groupes')}
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Parti auquel chaque député est rattaché pour le financement public. Un groupe peut réunir plusieurs partis (Ensemble regroupe par exemple Renaissance et ses alliés).</p>
+    <div class="glass rv" style="padding:20px;border-radius:22px">${top.map(([k, n]) => `<div class="pty"><b title="${esc(k)}">${esc(k)}</b><span class="bar"><i style="width:${100 * n / pmax}%;background:#7b8cff"></i></span><small>${n}</small></div>`).join('')}${rest ? `<div class="pty"><b>${pl.length - 12} autres partis (surtout ultramarins et régionalistes)</b><span class="bar"><i style="width:${100 * rest / pmax}%;background:#9aa0c8"></i></span><small>${rest}</small></div>` : ''}</div>`;
+}
+
+/* --- hémicycle : un point par siège, groupes de la gauche à la droite --- */
+const SEATS = 577, HORD = ['GDR', 'LFI', 'ECOS', 'SOC', 'LIOT', 'NI', 'DEM', 'EPR', 'HOR', 'DR', 'UDR', 'RN'];
+const HPOS = (() => {
+  const R = 13, r0 = .38, rows = [...Array(R)].map((_, i) => r0 + (1 - r0) * i / (R - 1)), sr = rows.reduce((a, b) => a + b, 0);
+  let ns = rows.map(r => Math.round(SEATS * r / sr)), d = SEATS - ns.reduce((a, b) => a + b, 0); ns[R - 1] += d;
+  const P = []; rows.forEach((r, i) => { for (let j = 0; j < ns[i]; j++) { const a = Math.PI - j * Math.PI / (ns[i] - 1); P.push({a, r}); } });
+  P.sort((p, q) => q.a - p.a || p.r - q.r);
+  return P.map((p, o) => ({x: 200 + Math.cos(p.a) * 186 * p.r, y: 196 - Math.sin(p.a) * 186 * p.r, a: p.a, o}));
+})();
+const VORD = {P: 0, A: 1, C: 2, N: 3, '-': 4};
+const VCOL = {P: '#34d378', A: '#c9cbe3', C: '#ff2e4d', N: '#5c6185', '-': 'rgba(255,255,255,.12)'};
+const VLAB = {P: 'Pour', A: 'Abstention', C: 'Contre', N: 'Non-votant', '-': 'Absent ou pas encore député'};
+function hemi(seats, o = {}) {
+  const grp = [];
+  seats.forEach((s, i) => { const g = grp[grp.length - 1]; if (s.g && (!g || g.k !== s.g)) grp.push({k: s.g, a0: HPOS[i].a, a1: HPOS[i].a}); else if (g && s.g === g.k) g.a1 = HPOS[i].a; });
+  const arc = (a0, a1, r) => { const p = a => [200 + Math.cos(a) * r, 196 - Math.sin(a) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };
+  const band = o.band === false ? '' : grp.map(g => `<path d="${arc(g.a0 + .006, g.a1 - .006, 194)}" stroke="${gCol(g.k)}" stroke-width="3.2" stroke-linecap="round" fill="none"><title>${esc(g.k === 'NI' ? 'Non inscrits' : gName(g.k))}</title></path>`).join('');
+  return `<svg class="hemi" viewBox="0 -2 400 206" role="img" aria-label="${esc(o.label || 'Hémicycle')}">${band}${seats.map((s, i) => { const p = HPOS[i]; return `<circle class="seat${s.cls ? ' ' + s.cls : ''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.1" fill="${s.c}" style="--o:${p.o}"${s.i != null ? ` data-seat="${s.i}"` : ''}><title>${esc(s.t)}</title></circle>`; }).join('')}${o.center || ''}</svg>`;
+}
+function seatList(order) {
+  const L = [];
+  HORD.forEach(k => DP.filter(p => p.g === k).sort(order || ((a, b) => (a.ci && b.ci ? 0 : 0) || a.n.localeCompare(b.n, 'fr'))).forEach(p => L.push(p)));
+  return L;
+}
+function hemiMe(me) {
+  const L = seatList(), seats = L.map(p => p === me ? {c: '#fff', g: p.g, t: `${p.n} (${p.g})`, cls: 'me'} : {c: p.g === me.g ? gCol(p.g) : 'rgba(255,255,255,.10)', g: p.g, i: p.i, t: `${p.n} (${p.g})`, cls: p.g === me.g ? 'mate' : ''});
+  while (seats.length < SEATS) seats.push({c: 'transparent', t: 'Siège vacant', cls: 'vac'});
+  const n = L.filter(p => p.g === me.g).length;
+  return `<div class="hme">${hemi(seats, {label: `Place schématique de ${me.n} parmi les ${n} députés de son groupe`, center: `<text class="hc1" x="200" y="172" text-anchor="middle">${n}</text><text class="hc2" x="200" y="192" text-anchor="middle">députés ${me.g === 'NI' ? 'non inscrits' : me.g}</text>`})}</div>`;
+}
+function hemiTheme(t) {
+  const L = seatList(), seats = L.map(p => { const v = t.v[p.g]; return v ? {c: heat(v[0]).replace(/[\d.]+\)$/, '0.95)'), g: p.g, i: p.i, t: `${p.n} (${p.g}) : son groupe vote à ${v[0]} % dans le sens du sujet` } : {c: 'rgba(255,255,255,.14)', g: p.g, i: p.i, t: `${p.n} (non-inscrit) : pas de donnée de groupe`}; });
+  while (seats.length < SEATS) seats.push({c: 'transparent', t: 'Siège vacant', cls: 'vac'});
+  const w = L.reduce((a, p) => a + (t.v[p.g] ? t.v[p.g][0] : 0), 0) / L.filter(p => t.v[p.g]).length;
+  return `<div class="hw"><div class="hwh"><h4>Le sujet vu de l’hémicycle</h4><span class="src">Chaque siège prend la couleur du score de son groupe</span></div>
+    ${hemi(seats, {label: `Hémicycle coloré selon le vote des groupes sur le sujet ${t.t}`, center: `<text class="hc1" x="200" y="172" text-anchor="middle">${Math.round(w)} %</text><text class="hc2" x="200" y="192" text-anchor="middle">score moyen des sièges</text>`})}${hLegend('Surtout contre', 'Surtout pour')}</div>`;
+}
+function hemiVote(sc) {
+  const j = DT.vids.indexOf(sc.id.slice(1)); if (j < 0) return '';
+  const vv = p => p.v[j] || '-';
+  const L = seatList((a, b) => VORD[vv(a)] - VORD[vv(b)] || a.n.localeCompare(b.n, 'fr'));
+  const seats = L.map(p => ({c: VCOL[vv(p)], g: p.g, i: p.i, t: `${p.n} (${p.g}) : ${VLAB[vv(p)]}`, cls: vv(p) === '-' ? 'off' : ''}));
+  while (seats.length < SEATS) seats.push({c: 'transparent', t: 'Siège vacant', cls: 'vac'});
+  const n = {P: 0, A: 0, C: 0, N: 0, '-': 0}; L.forEach(p => n[vv(p)]++);
+  const tot = sc.tot, cen = `<text class="hc1" x="200" y="172" text-anchor="middle">${esc(sc.res)}</text><text class="hc2" x="200" y="192" text-anchor="middle">${tot ? `${tot[0]} pour · ${tot[2]} contre` : `${n.P} pour · ${n.C} contre`}</text>`;
+  return `<div class="hw"><div class="hwh"><h4>Le vote dans l’hémicycle</h4><span class="src">Un point = un député actuel · touchez un point pour sa fiche</span></div>
+    ${hemi(seats, {label: `Hémicycle du scrutin : ${n.P} pour, ${n.A} abstentions, ${n.C} contre, ${n.N} non-votants, ${n['-']} absents, parmi les ${L.length} députés actuels`, center: cen})}
+    <div class="hleg2">${['P', 'A', 'C', 'N', '-'].map(k => `<span><i style="background:${VCOL[k]}"></i>${VLAB[k]} <b>${n[k]}</b></span>`).join('')}</div>
+    <p class="src" style="margin:6px 0 0;line-height:1.5">Votes individuels des ${L.length} députés en exercice aujourd’hui (Datan). Les élus partis depuis ne figurent pas : les totaux peuvent donc différer du résultat officiel${tot ? '' : ' et de l’addition par groupe'}. L’arc extérieur indique les groupes, de la gauche (GDR) à la droite (RN).</p></div>`;
+}
+const HM = {
+  g: ['Groupes', p => gCol(p.g), p => gLong(p.g)],
+  ps: ['Participation', p => p.ps, p => `participation aux votes solennels ${p.ps ?? '–'} %`, [60, 100]],
+  loy: ['Loyauté', p => p.loy, p => `loyauté envers son groupe ${p.loy ?? '–'} %`, [80, 100]],
+  age: ['Âge', p => p.age, p => `${p.age ?? '–'} ans`, [25, 80]],
+  elp: ['Score à l’élection', p => p.elp, p => p.elp != null ? `élu·e avec ${p.elp} % des exprimés` : 'pas de résultat propre (suppléant)', [40, 75]],
+  yrs: ['Ancienneté', p => p.yrs, p => p.yrs != null ? `${p.yrs} an${p.yrs > 1 ? 's' : ''} à l’Assemblée` : '–', [0, 20]]
+};
+let hMode = 'g';
+const seqCol = t => { t = Math.max(0, Math.min(1, t)); const A = [[44, 52, 120], [74, 110, 255], [52, 211, 180], [255, 215, 90]]; const x = t * 3, i = Math.min(2, Math.floor(x)), f = x - i, a = A[i], b = A[i + 1]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`; };
+function hemiCompo() {
+  const m = HM[hMode], L = seatList();
+  const seats = L.map(p => { let c; if (hMode === 'g') c = gCol(p.g); else { const v = m[1](p); c = v == null ? 'rgba(255,255,255,.14)' : seqCol((v - m[3][0]) / (m[3][1] - m[3][0])); } return {c, g: p.g, i: p.i, t: `${p.n} (${p.g}, ${p.d}) : ${m[2](p)}`}; });
+  while (seats.length < SEATS) seats.push({c: 'transparent', t: 'Siège vacant', cls: 'vac'});
+  const counts = HORD.map(k => ({k, n: DP.filter(p => p.g === k).length})).filter(x => x.n);
+  const leg = hMode === 'g' ? `<div class="hleg2">${counts.map(x => `<span><i style="background:${gCol(x.k)}"></i>${x.k} <b>${x.n}</b></span>`).join('')}</div>`
+    : `<div class="hleg" aria-hidden="true"><span><b>${m[3][0]}${hMode === 'age' || hMode === 'yrs' ? '' : ' %'}</b> ou moins</span><i style="background:linear-gradient(90deg,${[0, .33, .66, 1].map(seqCol).join(',')})"></i><span><b>${m[3][1]}${hMode === 'age' || hMode === 'yrs' ? '' : ' %'}</b> ou plus</span></div>`;
+  const avg = hMode === 'g' ? '' : avgOf(DP, {ps: 'ps', loy: 'loy', age: 'age', elp: 'elp', yrs: 'yrs'}[hMode]);
+  const cen = `<text class="hc1" x="200" y="172" text-anchor="middle">${hMode === 'g' ? DP.length : avg + (hMode === 'age' || hMode === 'yrs' ? ' ans' : ' %')}</text><text class="hc2" x="200" y="192" text-anchor="middle">${hMode === 'g' ? 'députés en exercice' : 'moyenne de l’Assemblée'}</text>`;
+  return `<div class="glass rv hcard"><div class="hwh"><h3>L’Assemblée, siège par siège</h3><div class="chips" role="group" aria-label="Colorer les sièges par">${Object.entries(HM).map(([k, v]) => `<button data-hm="${k}" aria-pressed="${hMode === k}">${v[0]}</button>`).join('')}</div></div>
+    ${hemi(seats, {label: `Hémicycle de l’Assemblée coloré par ${m[0].toLowerCase()}`, center: cen})}${leg}
+    <p class="src" style="margin:8px 0 0;line-height:1.5">Chaque point est un député, rangé avec son groupe de la gauche (GDR) à la droite (RN) ; les non-inscrits sont au centre. Placement schématique, pas la place réelle dans l’hémicycle. Survolez ou touchez un point pour voir le député. Données Datan.</p></div>`;
+}
+function viewClassements() {
+  const GS = DT.gstat, gk = ORD.filter(k => GS[k]);
+  const L = DP.filter(p => p[cMetric] != null).sort((a, b) => b[cMetric] - a[cMetric]);
+  const top = L.slice(0, 10), bot = L.slice(-10).reverse(), u = CM[cMetric][1];
+  const rowD = (p, r) => `<button class="rk" data-dep="${p.i}">${r}<span>${dav(p)}</span><span class="rn"><b>${esc(p.n)}</b><small>${p.g} · ${esc(p.d)}</small></span><b class="rv2">${p[cMetric]}${u}</b></button>`;
+  const gm = [['ps', 'Participation (solennels)', v => v + ' %', 100], ['pa', 'Participation (tous)', v => v + ' %', 100], ['coh', 'Cohésion', v => String(v.toFixed(2)).replace('.', ','), 1], ['fem', 'Femmes', v => v + ' %', 100], ['age', 'Âge moyen', v => v + ' ans', 70], ['rep', 'Représentativité sociale', v => String(v.toFixed(2)).replace('.', ','), 1]];
+  const avgAsm = avgOf(DP, cMetric);
+  return `<section><div class="sh"><div><h2>Classements</h2><p>Qui vote le plus ? Qui suit toujours son groupe ? Les classements de Datan, pour les ${DP.length} députés et les 11 groupes.</p></div></div>
+    <div class="chips" role="group" aria-label="Classement">${Object.entries(CM).map(([k, v]) => `<button data-cm="${k}" aria-pressed="${cMetric===k}">${v[0]}</button>`).join('')}</div>
+    <p class="src" style="margin:10px 0 0">Moyenne de l’Assemblée : <b style="color:#fff">${avgAsm}${u}</b>. Touchez un député pour ouvrir sa fiche.</p>
+    <div class="rks"><div class="glass rv"><h4>${(CMT[cMetric] || ['Les plus hauts'])[0]}</h4>${top.map((p, i) => rowD(p, `<i>${i + 1}</i>`)).join('')}</div><div class="glass rv"><h4>${(CMT[cMetric] || [, 'Les plus bas'])[1]}</h4>${bot.map((p, i) => rowD(p, `<i>${L.length - i}</i>`)).join('')}</div></div>
+    ${clsExtra()}
+    <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Les groupes, critère par critère</h3>
+    <p class="src rv" style="margin:0 0 12px;line-height:1.5">Plus la barre est longue, plus la valeur est élevée. Cohésion : 1 = tous les députés du groupe votent pareil. Représentativité : 1 = le groupe reflète parfaitement les catégories socioprofessionnelles de la population.</p>
+    <div class="glass vt rv"><table class="gtab"><thead><tr><th>Groupe</th>${gm.map(m => `<th>${m[1]}</th>`).join('')}</tr></thead><tbody>${gk.map(k => `<tr><td><span class="gtag" style="--c:${gCol(k)}">${k}</span> <small class="src">${GS[k].n || ''}${GS[k].n ? ' députés' : ''}</small></td>${gm.map(m => { const v = GS[k][m[0]]; return `<td>${v == null ? '–' : `<span class="cbar"><i style="width:${Math.min(100, 100 * v / m[3])}%;background:${gCol(k)}"></i></span><b>${m[2](v)}</b>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+    <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Qui sont les députés ?</h3>
+    <p class="src rv" style="margin:0 0 12px">Catégorie socioprofessionnelle avant l’élection, comparée à la population française (Insee).</p>
+    <div class="glass rv" style="padding:20px;border-radius:22px">${DT.cspPop.map((r, i) => `<div class="csp"><b>${esc(DT.csp[i])}</b><span class="bar"><i style="width:${r[1]}%;background:#7b8cff"></i></span><small>${r[1]} %</small><span class="bar"><i style="width:${r[2]}%;background:#9aa0c8"></i></span><small>${r[2]} %</small></div>`).join('')}
+      <div class="hleg" style="margin-top:10px"><i style="flex:none;width:14px;height:10px;background:#7b8cff;min-width:0"></i><span>Députés</span><i style="flex:none;width:14px;height:10px;background:#9aa0c8;min-width:0"></i><span>Population</span></div></div>
+    <div class="glass vt hm rv" style="margin-top:14px"><table><thead><tr><th>Catégorie</th>${DT.cspG.head.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${DT.cspG.rows.map(r => `<tr><td><div class="tt" style="font-size:13px">${esc(r[0])}</div></td>${r.slice(1).map(v => { const n = parseInt(v) || 0; return `<td><span class="hc" style="background:rgba(123,140,255,${(0.06 + n / 100).toFixed(2)})">${n}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="src" style="margin-top:12px">Part de chaque catégorie dans chaque groupe, en %. Source : Datan, classements du ${esc(DT.updated || '')}.</p></section>`;
+}
+function vTabHtml() {
+  if (vTab === 'essentiel') return viewEssentiel();
+  if (vTab === 'deputes') return viewDeputes();
+  if (vTab === 'classements') return viewClassements();
+  if (vTab === 'themes') {
+    const avg = Object.fromEntries(ORD.map(k => [k, Math.round(D.lv.reduce((a, t) => a + t.v[k][0], 0) / D.lv.length)]));
+    return `<section><div class="sh"><div><h2>11 sujets passés au crible</h2><p>Sur près de 1 950 votes classés par la rédaction de Bon Pote (outil Leurs Votes), la part des voix de chaque groupe allant dans le sens du sujet. Vert : le groupe vote surtout pour ; rouge : surtout contre. Touchez un sujet pour le détail.</p></div><a class="btn" href="https://www.leurs-votes.fr/" target="_blank" rel="noopener">Leurs Votes ↗</a></div>
+    ${how('Comment lire cette carte de chaleur ?', 'Chaque case indique, pour un groupe et un sujet, le pourcentage de ses voix allant <b>dans le sens</b> du sujet. Plus la case est verte, plus le groupe soutient ; plus elle est rouge, plus il s’y oppose. Les groupes sont rangés de la gauche (GDR) à la droite (RN) de l’hémicycle.')}${hLegend('Surtout contre', 'Surtout pour')}
+    <div class="glass vt hm rv"><table><thead><tr><th>Sujet</th>${ORD.map(colHead).join('')}</tr></thead><tbody>
+      ${D.lv.map(t => `<tr class="r" tabindex="0" data-lv="${t.id}" aria-expanded="${lvOpen===t.id}"><td><div class="tt">${esc(t.t)}</div><div class="mt">${t.n} votes</div></td>${ORD.map(k => `<td><span class="hc" style="background:${heat(t.v[k][0])}">${t.v[k][0]}</span></td>`).join('')}</tr>
+      ${lvOpen === t.id ? `<tr><td class="det" colspan="12">${hemiTheme(t)}<div class="cols"><div><h4>Ce que mesure ce sujet</h4><p>Votes pour ${esc(t.sub)}, en % des voix exprimées par groupe sur ${t.n} amendements et textes (2022-2026).</p>
+        ${t.ph.length ? `<h4>Quelques votes phares</h4>${t.ph.map(x => `<p style="margin:0 0 8px;font-size:14px"><span class="gp ${x[2]==='pour'?'P':'C'}" style="min-width:0;margin-right:6px">${x[2]==='pour'?'Dans le sens':'À contre-sens'}</span>${esc(x[1])} <span class="src">· ${esc(x[0])}</span></p>`).join('')}` : ''}
+        <div class="src" style="margin-top:10px"><span>Bon Pote · Leurs Votes</span><a href="${esc(t.u)}" target="_blank" rel="noopener">Voir le sujet ↗</a></div></div>
+        <div><h4>Pour · abstention · contre</h4>${ORD.map(k => { const [a, b, c] = t.v[k]; return `<div class="gb"><b>${esc(gName(k))}</b><span class="bar"><i style="width:${a}%;background:#34d378"></i><i style="width:${b}%;background:#9aa0c8"></i><i style="width:${c}%;background:#ff2e4d"></i></span><small>${a} %</small></div>`; }).join('')}</div></div></td></tr>` : ''}`).join('')}
+      <tr><td><div class="tt">Moyenne des 11 sujets</div></td>${ORD.map(k => `<td><span class="hc" style="background:${heat(avg[k])};font-weight:800">${avg[k]}</span></td>`).join('')}</tr>
+    </tbody></table></div>
+    <p class="src" style="margin-top:12px;line-height:1.5">Bon Pote est un média écologiste indépendant : chaque vote est classé « dans le sens » ou « à contre-sens » du sujet par sa rédaction, à partir des scrutins publics de l'Assemblée. La moyenne simple donne le même poids à chaque sujet. Relevé du 15 décembre 2026.</p>${radar()}</section>`;
+  }
+  if (vTab === 'alliances') {
+    const P = D.prox, sel = pxSel, rank = Object.entries(P[sel]).sort((a, b) => b[1] - a[1]);
+    return `<section><div class="sh"><div><h2>Qui vote avec qui ?</h2><p>Le taux de proximité mesure la part des scrutins où deux groupes ont pris la même position. Calculé par Datan sur environ 10 400 scrutins publics depuis juillet 2024.</p></div></div>
+    <div class="chips" role="group">${ORD.map(k => `<button data-px="${k}" aria-pressed="${sel===k}">${esc(gName(k))}</button>`).join('')}</div>
+    <div class="glass rv" style="padding:20px;border-radius:22px;margin-top:14px"><h3 style="margin:0 0 12px;font:800 20px Archivo,sans-serif">${esc(G[sel].name)} vote le plus souvent avec…</h3>
+      ${rank.map(([k, v]) => `<div class="gb"><b>${esc(gName(k))}</b><span class="bar"><i style="width:${v}%;background:${G[k].color}"></i></span><small>${v} %</small></div>`).join('')}
+      <div class="src" style="margin-top:10px"><span>Datan${sel === 'EPR' ? ' · ligne reconstituée depuis les pages des autres groupes' : ''}</span><a href="${esc(D.gstats[sel].u)}" target="_blank" rel="noopener">Page du groupe ↗</a></div></div>
+    <h3 class="rv" style="margin:34px 0 10px;font:800 24px Archivo,sans-serif">La carte complète</h3>
+    ${hLegend('Votent rarement pareil', 'Votent souvent pareil')}
+    <div class="glass vt hm rv"><table><thead><tr><th></th>${ORD.map(colHead).join('')}</tr></thead><tbody>
+      ${ORD.map(r => `<tr><td><div class="tt">${esc(gName(r))}</div></td>${ORD.map(c => r === c ? '<td><span class="hc" style="background:rgba(255,255,255,.04)">–</span></td>' : `<td><span class="hc" style="background:${heat(P[r][c])}">${P[r][c]}</span></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <h3 class="rv" style="margin:34px 0 10px;font:800 24px Archivo,sans-serif">Les alliances les plus fréquentes</h3>
+    <div class="mirror">${D.coal.map((c, i) => `<div class="glass rv coal" style="--d:${i % 3}"><div><b>${esc(c.l)}</b><div class="chipsg" style="margin-top:8px">${ORD.filter(k => c.g.includes(k)).map(k => `<span class="gtag" style="--c:${G[k].color}">${k}</span>`).join('')}</div></div><div class="cn"><b>${c.n.toLocaleString('fr-FR')}</b><small>scrutins</small></div></div>`).join('')}</div>
+    <p class="src" style="margin-top:12px">Source : Datan, pages des groupes (relevé du 15 décembre 2026). Une coalition compte les scrutins où exactement ces groupes ont voté dans le même sens.</p></section>`;
+  }
+  if (vTab === 'groupes') {
+    const S = D.gstats, A = D.gavg;
+    return `<section><div class="sh"><div><h2>Les groupes en chiffres</h2><p>Taille, participation aux scrutins publics et cohésion interne (1 = tous les députés votent pareil). Données Datan.</p></div></div>
+    <div class="th">${ORD.map((k, i) => { const x = S[k]; return `<div class="glass rv" style="--d:${i % 3};--c:${G[k].color}"><div class="row" style="flex-wrap:nowrap;gap:10px">${G[k].cand ? av(C[G[k].cand]) : `<span class="av" style="--c:${G[k].color}">${k.slice(0,3)}</span>`}<div><h3 style="font-size:18px">${esc(G[k].name)}</h3><div class="sub" style="margin:0">${x.n} députés · présidé par ${esc(x.pres)}${G[k].cand ? ' · candidat : ' + esc(C[G[k].cand].name) : ''}</div></div></div>
+      <div class="gb" style="margin-top:14px"><b>Participation</b><span class="bar"><i style="width:${x.part * 2}%"></i></span><small>${x.part} %</small></div>
+      <div class="gb"><b>Cohésion</b><span class="bar"><i style="width:${(x.coh - 0.8) * 500}%"></i></span><small>${String(x.coh.toFixed(2)).replace('.', ',')}</small></div>
+      <div class="src" style="margin-top:8px"><span>${x.part > A.part ? 'Participe plus' : x.part < A.part ? 'Participe moins' : 'Participe autant'} que la moyenne (${A.part} %) · ${x.coh >= A.coh ? 'plus soudé' : 'moins soudé'} que la moyenne (0,93)${x.old ? ' · chiffres datant de fin 2025' : ''}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">Datan ↗</a></div></div>`; }).join('')}</div>
+    <p class="src" style="margin-top:12px">La participation paraît faible car beaucoup de scrutins se tiennent en séance peu fréquentée ; elle sert surtout à comparer les groupes entre eux. Les barres de cohésion partent de 0,80.</p></section>`;
+  }
+  return '';
+}
+function votesFor(theme) {
+  const l = D.scrutins.filter(x => x.theme === theme); if (!l.length) return '';
+  return `<section class="tv"><div class="sh"><div><h2 class="rv">Ce que leurs partis ont voté</h2><p class="rv">Les votes de leurs groupes à l'Assemblée sur ce thème.</p></div><a class="btn" href="#votes">Tous les votes</a></div>
+    <div class="grid">${l.map((sc, i) => `<a class="glass card rv" style="--d:${i}" href="#votes-${sc.id}"><div class="mt src"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${esc(sc.date)}</div><b style="font:700 18px/1.3 Archivo,sans-serif">${esc(sc.title)}</b>
+      <div class="chipsg">${CG.map(k => `<span>${av(C[G[k].cand])}<span class="gp ${gc(sc.g[k][0])}" style="min-width:0;padding:2px 7px">${GL[sc.g[k][0]]}</span></span>`).join('')}</div><span class="src">Ce que ça change →</span></a>`).join('')}</div></section>`;
+}
+
+let game = null, score = {ok:0, n:0, streak:0};
+function newRound() { const q = D.quotes[Math.floor(Math.random() * D.quotes.length)]; const o = D.candidates.filter(c => c.id !== q.c).sort(() => Math.random() - .5).slice(0, 3).map(c => c.id); game = { q, opts: [q.c, ...o].sort(() => Math.random() - .5), pick: null }; }
+function viewGame() {
+  if (!game) newRound();
+  const { q, opts, pick } = game;
+  aura(pick ? C[q.c].color : '#5a2bff', '#ff2e4d', '#2f5bff');
+  return `<div class="view game"><section>
+    <div class="sh"><div><h2>Qui a dit ça ?</h2><p>Une vraie citation de la campagne. Retrouvez son auteur.</p></div><div class="score"><span><b>${score.ok}/${score.n}</b>Score</span><span><b>${score.streak}</b>Série</span></div></div>
+    <div class="glass gcard"><div class="gq">« ${pick ? esc(q.t) : words(q.t)} »</div>
+      <div class="opts">${opts.map(id => { const c = C[id], cls = pick ? (id === q.c ? 'ok' : id === pick ? 'ko' : '') : ''; return `<button data-guess="${id}" class="${cls}" ${pick ? 'disabled' : ''}>${av(c)}${esc(c.name)}</button>`; }).join('')}</div>
+      ${pick ? `<div style="margin-top:22px" class="view">${srcLine(q)}<div class="row" style="margin-top:16px"><button class="btn solid" data-next>Citation suivante →</button></div></div>` : ''}
+    </div></section></div>`;
+}
+
+function viewArchive() {
+  aura('#2f5bff', '#ff2e4d', '#5a2bff');
+  const items = Array.from({length: D.debates.length}, (_, i) => today - i);
+  return `<div class="view"><section>
+    <div class="sh"><div><h2>Archives</h2><p>Un nouveau débat chaque jour à minuit. Vous pouvez toujours voter sur les précédents.</p></div></div>
+    <div class="arch">${items.map((n, i) => { const d = debateFor(n), dt = dateOf(n); return `<button class="glass rv" style="--d:${i}" data-open="${n}">
+      <span class="d"><b>${dt.getDate()}</b>${esc(dt.toLocaleDateString('fr-FR', {month:'short'}))}</span>
+      <span><span class="th">${esc(d.theme)}${n === today ? ' · aujourd’hui' : ''}</span><br><span class="t">${esc(d.q)}</span></span>
+      <span class="mv${mine[d.id] ? ' done' : ''}">${mine[d.id] ? '✓ ' + VL[mine[d.id]] : 'Voter →'}</span></button>`; }).join('')}</div>
+  </section></div>`;
+}
+
+/* --- routeur & effets --- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1}) : null;
+function render() {
+  const h = location.hash.slice(1) || 'aujourdhui';
+  let html;
+  if (h.startsWith('c-')) html = viewProfile(h.slice(2));
+  else if (h.startsWith('extraits')) { const f = h.split('-')[1]; if (f && C[f] && exFilter !== f) { exFilter = f; exIdx = 0; } html = viewExcerpts(); }
+  else if (h === 'candidats') html = viewCandidates();
+  else if (h === 'boussole') html = viewCompass();
+  else if (h === 'jeu') html = viewGame();
+  else if (h === 'comparer') html = viewCompare();
+  else if (h.startsWith('votes')) { const id = h.split('-')[1]; if (id && D.scrutins.some(x => x.id === id)) { vOpen = id; vTheme = 'all'; vTab = 'scrutins'; } html = viewVotes(); }
+  else if (h === 'archives') html = viewArchive();
+  else if (h.startsWith('jour-')) { const n = parseInt(h.slice(5), 10); html = viewDebate(isNaN(n) ? today : Math.min(n, today), n === today); }
+  else html = viewDebate(today, true);
+  app.innerHTML = html;
+  app.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  refreshResults(); tick();
+  const base = h.startsWith('c-') ? 'candidats' : h.startsWith('jour') ? 'archives' : h.split('-')[0];
+  document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + base));
+  if (h.startsWith('votes-')) setTimeout(() => app.querySelector(`tr[data-sc="${vOpen}"]`)?.scrollIntoView({block:'center'}), 60);
+}
+function tick() {
+  const el = document.getElementById('timer'); if (!el) return;
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), s = Math.floor((next - now) / 1000);
+  el.textContent = `· prochain débat dans ${Math.floor(s/3600)} h ${String(Math.floor(s%3600/60)).padStart(2,'0')} min`;
+}
+setInterval(tick, 30000);
+window.addEventListener('hashchange', () => { render(); window.scrollTo({top:0, behavior:'instant'}); });
+
+let tt;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+function copy(txt) { navigator.clipboard?.writeText(txt).then(() => toast('Copié, prêt à partager'), () => toast('Copie impossible ici')); }
+function exGo(dir) {
+  const n = exList().length;
+  exIdx = dir === 'rand' ? (exIdx + 1 + Math.floor(Math.random() * Math.max(1, n - 1))) % n : (exIdx + dir + n) % n;
+  render();
+}
+
+app.addEventListener('click', ev => { const st = ev.target.closest('[data-seat]'); if (st) { dSel = +st.dataset.seat; vTab = 'deputes'; if (location.hash !== '#votes') history.replaceState(null, '', '#votes'); render(); scrollTo(0, 0); requestAnimationFrame(() => { const n = document.getElementById('dd'); if (n) { n.scrollIntoView({block: 'start'}); n.focus({preventScroll: true}); } }); return; } if (ev.target.closest('button,a')) return; const lr = ev.target.closest('tr[data-lv]'); if (lr) { lvOpen = lvOpen === lr.dataset.lv ? null : lr.dataset.lv; const y = scrollY; render(); scrollTo(0, y); return; } const sr = ev.target.closest('tr[data-sc]'); if (sr) { vOpen = vOpen === sr.dataset.sc ? null : sr.dataset.sc; const y = scrollY; render(); scrollTo(0, y); return; } const gr = ev.target.closest('tr[data-goto]'); if (gr) { location.hash = 'votes-' + gr.dataset.goto; return; } const r = ev.target.closest('tr[data-th]'); if (!r) return; cmpTheme = r.dataset.th; const y = scrollY; render(); scrollTo(0, y); });
+
+/* --- partage en image (canvas → PNG) --- */
+async function saveImage(text, cid, sk, name) {
+  const c = C[cid], s = D.src[sk], W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  try { await document.fonts.ready; } catch (e) {}
+  x.fillStyle = '#05071a'; x.fillRect(0, 0, W, H);
+  const blob = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col + 'cc'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+  blob(150, 120, 700, c.color); blob(W, H - 100, 650, '#5a2bff'); blob(W - 100, 200, 420, c.color);
+  x.fillStyle = 'rgba(255,255,255,.05)'; x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 2;
+  const rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); };
+  rr(60, 170, W - 120, H - 400, 44); x.fill(); x.stroke();
+  x.fillStyle = '#fff'; x.font = '800 44px Archivo, sans-serif'; x.textBaseline = 'alphabetic'; x.fillText('Politique', 80, 110);
+  const pw = x.measureText('Politique').width; x.fillStyle = c.color; x.fillText('+', 80 + pw + 2, 110);
+  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 26px Inter, sans-serif'; x.textAlign = 'right'; x.fillText('Présidentielle 2027', W - 80, 104); x.textAlign = 'left';
+  x.fillStyle = 'rgba(255,255,255,.18)'; x.font = '800 220px Archivo, sans-serif'; x.fillText('«', 100, 400);
+  let fs = 64, lines; const maxW = W - 240;
+  const wrap = () => { x.font = `700 ${fs}px Archivo, sans-serif`; const out = []; let cur = ''; for (const w of text.split(/\s+/)) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
+  while ((lines = wrap()).length * fs * 1.25 > H - 720 && fs > 30) fs -= 2;
+  x.fillStyle = '#fff'; const top = 360 + Math.max(0, (H - 720 - lines.length * fs * 1.25) / 2);
+  lines.forEach((l, i) => x.fillText(l, 120, top + i * fs * 1.25));
+  const ay = H - 175; x.fillStyle = c.color; x.beginPath(); x.arc(130, ay, 50, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.font = `800 ${c.ini.length > 2 ? 28 : 34}px Archivo, sans-serif`; x.textAlign = 'center'; x.fillText(c.ini, 130, ay + 12); x.textAlign = 'left';
+  x.font = '800 40px Archivo, sans-serif'; x.fillText(c.name, 205, ay - 8);
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '500 26px Inter, sans-serif'; x.fillText(c.party, 205, ay + 32);
+  x.font = '500 22px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.6)';
+  let sl = `Source : ${s.m} · ${s.d}`; while (x.measureText(sl).width > W - 160 && sl.length > 20) sl = sl.slice(0, -2); if (sl !== `Source : ${s.m} · ${s.d}`) sl += '…';
+  x.fillText(sl, 80, H - 50);
+  const data = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const filename = 'politique-plus-' + name + '.png';
+  try {
+    if (dl) { await dl.save({filename, data}); toast('Image enregistrée'); }
+    else { const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Image téléchargée'); }
+  } catch (e) { const code = e?.code; if (code === 'declined') return; if (code === 'rate_limited') return toast('Patientez un instant puis réessayez'); toast('Téléchargement impossible ici'); if (['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable'].includes(code)) { dl = null; dlReady = false; render(); } }
+}
+
+app.addEventListener('pointermove', e => { const g = e.target.closest('.glass'); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+app.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.vote) return vote(b.dataset.id, b.dataset.vote, ev);
+  if (b.dataset.copy) { const q = Q[b.dataset.copy], c = C[q.c], s = D.src[q.s]; return copy(`« ${q.t} » — ${c.name}, ${s.m}, ${s.d}. ${s.u}`); }
+  if (b.hasAttribute('data-excopy')) { const e = exList()[exIdx], c = C[e.c], s = D.src[e.s]; return copy(`« ${e.t} » — ${c.name}, ${s.m}, ${s.d}. ${s.u}`); }
+  if (b.dataset.img) { const q = Q[b.dataset.img]; return saveImage(q.t, q.c, q.s, 'citation-' + q.id); }
+  if (b.hasAttribute('data-eximg')) { const e = exList()[exIdx]; return saveImage(e.t, e.c, e.s, 'extrait-' + e.c + '-' + (exIdx + 1)); }
+  if (b.dataset.cmpc) { const id = b.dataset.cmpc; if (id === 'all') cmpOn.clear(); else cmpOn.has(id) ? cmpOn.delete(id) : cmpOn.add(id); const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.vtab) { vTab = b.dataset.vtab; if (location.hash.startsWith('#votes-')) history.replaceState(null, '', '#votes'); const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.px) { pxSel = b.dataset.px; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.vth) { vTheme = b.dataset.vth; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.hm) { hMode = b.dataset.hm; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.dep) { dSel = +b.dataset.dep; vTab = 'deputes'; if (location.hash.startsWith('#votes-')) history.replaceState(null, '', '#votes'); render(); requestAnimationFrame(() => { const n = document.getElementById('dd'); if (n) { n.scrollIntoView({block: 'start'}); n.focus({preventScroll: true}); } }); return; }
+  if (b.hasAttribute('data-dclose')) { dSel = null; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.hasAttribute('data-dmore')) { dLimit += 60; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.dg) { dG = b.dataset.dg; dLimit = 36; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.cm) { cMetric = b.dataset.cm; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.rd) { const k = b.dataset.rd; rdSel = rdSel.includes(k) ? rdSel.filter(x => x !== k) : [...rdSel, k].slice(-4); const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.vall) { vAll = b.dataset.vall === '1'; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.dataset.sv) { const id = b.dataset.sid; myS[id] = b.dataset.sv; try { localStorage.setItem(LSV, JSON.stringify(myS)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); toast('Réponse enregistrée : ' + GL[b.dataset.sv]); return; }
+  if (b.dataset.car) { const car = document.getElementById('car'); return car.scrollBy({left: +b.dataset.car * car.firstElementChild.offsetWidth * 1.04, behavior:'smooth'}); }
+  if (b.dataset.exf) { exFilter = b.dataset.exf; exIdx = 0; return render(); }
+  if (b.dataset.exn) return exGo(b.dataset.exn === 'rand' ? 'rand' : +b.dataset.exn);
+  if (b.dataset.guess) { if (game.pick) return; game.pick = b.dataset.guess; score.n++; if (game.pick === game.q.c) { score.ok++; score.streak++; toast('Bien vu !'); } else score.streak = 0; return render(); }
+  if (b.hasAttribute('data-next')) { newRound(); return render(); }
+  if (b.dataset.open) location.hash = 'jour-' + b.dataset.open;
+});
+app.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[tabindex]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const id = r.dataset.sc || r.dataset.lv; r.click(); requestAnimationFrame(() => { const n = id && app.querySelector(`tr[data-sc="${id}"],tr[data-lv="${id}"]`); n && n.focus({preventScroll:true}); }); } });
+app.addEventListener('focusin', e => { if (e.target.id === 'cq') loadCom(); });
+app.addEventListener('input', e => { if (e.target.id === 'cq') { cQ = e.target.value; loadCom(); } else if (e.target.id === 'dq') { dQ = e.target.value; dLimit = 36; } else if (e.target.id === 'vq') vQ = e.target.value; else return; const pos = e.target.selectionStart, y = scrollY; render(); scrollTo(0, y); const n = document.getElementById(e.target.id); if (n) { n.focus({preventScroll:true}); n.setSelectionRange(pos, pos); } });
+app.addEventListener('change', e => { if (e.target.id === 'vsort') vSort = e.target.value; else if (e.target.id === 'dsort') dSort = e.target.value; else if (e.target.id === 'ddep') { dDep = e.target.value; dLimit = 36; } else if (e.target.id === 'vres') vRes = e.target.value; else return; const id = e.target.id, y = scrollY; render(); scrollTo(0, y); document.getElementById(id)?.focus({preventScroll:true}); });
+document.getElementById('tsz').addEventListener('click', e => { const b = e.currentTarget, on = !document.body.classList.contains('txl'); document.body.classList.toggle('txl', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Réduire le texte' : 'Agrandir le texte'); try { localStorage.setItem('politiqueplus.big', on ? '1' : ''); } catch (err) {} });
+try { if (localStorage.getItem('politiqueplus.big')) { document.body.classList.add('txl'); document.getElementById('tsz').setAttribute('aria-pressed', 'true'); } } catch (e) {}
+document.addEventListener('keydown', e => {
+  if (!location.hash.startsWith('#extraits') || e.target.closest('input,textarea,button,a,summary')) return;
+  if (e.key === 'ArrowRight') exGo(1); else if (e.key === 'ArrowLeft') exGo(-1); else if (e.key === ' ') { e.preventDefault(); exGo('rand'); }
+});
+let tx = null;
+app.addEventListener('touchstart', e => { tx = location.hash.startsWith('#extraits') && e.target.closest('#exbox') ? e.touches[0].clientX : null; }, {passive:true});
+app.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) exGo(dx < 0 ? 1 : -1); });
+
+const ps = document.getElementById('pollsrc'); ps.textContent = D.pollSource.label; ps.href = D.pollSource.url;
+render();
+}
+</script>
+</body>
+</html>
