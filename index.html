@@ -654,7 +654,7 @@ function viewVotes() {
     <h1 class="q" style="font-size:clamp(40px,7vw,88px)">${words('Les actes, pas seulement les mots.')}</h1>
     <p style="max-width:640px;color:var(--mute);font-size:17px;line-height:1.55;margin:18px 0 0">Comment les groupes des candidats ont voté sur ${D.scrutins.length} textes marquants, et ce que chaque vote a changé. Touchez un vote pour le détail et donnez votre avis.</p>
   </section>
-  <section style="padding-bottom:0"><div class="chips tabs" role="group" aria-label="Rubriques">${[['scrutins','Les scrutins'],['apres','Et après ? Conséquences'],['senat','Sénat'],['europe','Parlement européen'],['essentiel','L’essentiel en un coup d’œil'],['temps','Dans le temps'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements'],...(D.live ? [['semaine','Cette semaine']] : [])].map(([k, l]) => `<button data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
+  <section style="padding-bottom:0"><div class="chips tabs" role="group" aria-label="Rubriques">${[['scrutins','Les scrutins'],['apres','Et après ? Conséquences'],['senat','Sénat'],['senateurs','Les 348 sénateurs'],['europe','Parlement européen'],['essentiel','L’essentiel en un coup d’œil'],['temps','Dans le temps'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements'],...(D.live ? [['semaine','Cette semaine']] : [])].map(([k, l]) => `<button data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
   ${vTab !== 'scrutins' ? '' : `<section>
     <div class="chips" role="group" aria-label="Thème"><button data-vth="all" aria-pressed="${vTheme==='all'}">Tous les thèmes</button>${TH.map(t => `<button data-vth="${esc(t)}" aria-pressed="${vTheme===t}">${esc(t)}</button>`).join('')}</div>
     <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher un vote</span><input id="vq" type="search" placeholder="Rechercher : retraites, ZFE, censure…" value="${esc(vQ)}" autocomplete="off"></label>
@@ -1043,8 +1043,16 @@ function viewChambres() {
   chP ||= ['senat.js', 'europe.js'].reduce((p, s) => p.then(() => new Promise(res => { const sc = document.createElement('script'); sc.src = s; sc.onload = sc.onerror = res; document.head.appendChild(sc); })), Promise.resolve()).then(() => { if (location.hash.startsWith('#votes')) { const y = scrollY; render(); scrollTo(0, y); } });
   return '<section><p class="src" role="status" style="padding:40px 0">Chargement des votes…</p></section>';
 }
+let chS = null;
+function viewSenateurs() {
+  if (window.PPS && window.PPX && PPX.viewSenat) { PPX.setH({esc, av, C, GL, gc, rbar, render, toast, heat, how}); return PPS.view(); }
+  if (!(window.PPX && PPX.viewSenat) && !chP) { const t = vTab; vTab = 'senat'; viewChambres(); vTab = t; }
+  chS ||= chP.then(() => new Promise(res => { const sc = document.createElement('script'); sc.src = 'senateurs.js'; sc.onload = sc.onerror = res; document.head.appendChild(sc); })).then(() => { if (vTab === 'senateurs') { const y = scrollY; render(); scrollTo(0, y); } });
+  return '<section><p class="src" role="status" style="padding:40px 0">Chargement des sénateurs…</p></section>';
+}
 function vTabHtml() {
   if (vTab === 'senat' || vTab === 'europe') return viewChambres();
+  if (vTab === 'senateurs') return viewSenateurs();
   if (vTab === 'apres') return window.PPI ? PPI.view() : '';
   if (vTab === 'temps') return window.PPE ? PPE.view() : '';
   if (vTab === 'semaine' && LV) return viewSemaine();

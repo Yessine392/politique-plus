@@ -107,7 +107,7 @@ window.PP=window.PP||{};window.PP.senat={"updated":"16 décembre 2026","names":[
         <p class="src" style="margin:6px 0 12px">${rows.length} vote${rows.length > 1 ? 's' : ''} sur les ${S.votes.length} scrutins retenus ici. Accord avec la majorité des groupes des candidats :</p>
         ${ag.map(([k, p]) => `<div class="gb"><b>${esc(C[SG[k][2]].short)} · ${k}</b><span class="bar"><i style="width:${p}%;background:${sCol(k)}"></i></span><small>${p} %</small></div>`).join('')}
         <div class="dvl" style="margin-top:12px">${rows.map(([v, p]) => `<a href="${esc(v.u)}" target="_blank" rel="noopener">${X.pill(p)}<span><b>${esc(v.title)}</b><br><small class="src">${esc(v.date)} · ${v.res}</small></span></a>`).join('')}</div>
-        <button class="btn" data-snx="close" style="margin-top:12px">Fermer</button></div>`;
+        <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn solid" data-vtab="senateurs" data-sfi="${i}">Fiche complète →</button><button class="btn" data-snx="close">Fermer</button></div></div>`;
     }
     return `${hits.length ? `<div class="chips" style="flex-wrap:wrap;margin-top:10px">${hits.map(([n, i]) => `<button data-snp="${i}" aria-pressed="${sPick === i}">${esc(n)} <small style="opacity:.6">${S.lastg[i]}</small></button>`).join('')}</div>` : (q.length >= 2 ? '<p class="src">Aucun sénateur trouvé.</p>' : '')}${card}`;
   }
@@ -148,6 +148,7 @@ window.PP=window.PP||{};window.PP.senat={"updated":"16 décembre 2026","names":[
     if (b || (t.closest && t.closest('a'))) return;
     const r = t.closest && t.closest('tr[data-sno]'); if (r) { sOpen = sOpen === r.dataset.sno ? null : r.dataset.sno; X.rerender(); document.querySelector(`tr[data-sno="${r.dataset.sno}"]`)?.focus({preventScroll: true}); }
   });
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sfi]'); if (b) window.PPSpick = +b.dataset.sfi; }, true);
   document.addEventListener('input', e => {
     if (e.target.id === 'snq') { sQ = e.target.value; const pos = e.target.selectionStart; X.rerender(); const n = document.getElementById('snq'); if (n) { n.focus({preventScroll: true}); n.setSelectionRange(pos, pos); } }
     else if (e.target.id === 'snn') { sNQ = e.target.value; sPick = null; upd('snr', sPerson()); }
