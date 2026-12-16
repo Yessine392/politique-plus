@@ -1,0 +1,34 @@
+# Met à jour live.js chaque jour depuis l'open data de l'Assemblée nationale
+# (nouveaux votes marquants, votes des députés, ordre du jour de la semaine).
+# Le commit déclenche le redéploiement Vercel. Lancement manuel : onglet Actions > « Mise à jour Assemblée » > Run workflow.
+name: Mise à jour Assemblée
+on:
+  schedule:
+    - cron: "15 5 * * *"    # 6 h 15 à Paris (hiver)
+    - cron: "30 21 * * 1-5" # 22 h 30 à Paris, après les séances du soir
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: maj-assemblee
+  cancel-in-progress: false
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Générer live.js depuis data.assemblee-nationale.fr
+        run: python3 scripts/maj_an.py
+      - name: Publier si les données ont changé
+        run: |
+          if git diff --quiet -- live.js && git ls-files --error-unmatch live.js >/dev/null 2>&1; then echo "Rien de neuf."; exit 0; fi
+          git config user.name "politique-plus-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live.js
+          git commit -m "Données Assemblée : mise à jour automatique $(date -u +%F)"
+          git pull --rebase --autostash
+          git push

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="artifact-thumbnail" href="thumb.png">
 <title>Politique+</title>
-<meta name="claude:search" content="Politique+ est une application web en français pour suivre la présidentielle 2027 : un débat par jour sur lequel voter, illustré par des citations sourcées des sept principaux candidats. On y trouve aussi des extraits de discours, des fiches candidats, une boussole d'affinités et un jeu « Qui a dit ça ? ». Design sombre et immersif, halos bleu et rouge animés, cartes en verre dépoli et textes qui apparaissent mot à mot.">
+<meta name="claude:search" content="Politique+ est une application web en français pour suivre la présidentielle 2027 : un débat par jour sur lequel voter, illustré par des citations sourcées des sept principaux candidats. On y trouve aussi des extraits de discours, des fiches candidats, une boussole politique de 26 questions qui croise vos réponses avec les citations des candidats et les votes réels des groupes de députés et un jeu « Qui a dit ça ? ». Design sombre et immersif, halos bleu et rouge animés, cartes en verre dépoli et textes qui apparaissent mot à mot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;125,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#05071a;--ink:#f3f4ff;--mute:#a3a8cc;--glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.12);
@@ -48,6 +49,7 @@ nav a[aria-current]:before{content:"";position:absolute;inset:0;border-radius:99
  nav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));margin:0;justify-content:space-between;z-index:40;border-radius:22px;padding:6px}
  nav a{flex:1;flex-direction:column;gap:3px;font-size:10.5px;padding:8px 2px;border-radius:16px}
  nav a[aria-current]:before{border-radius:16px}
+ nav a .nl{display:none} nav a .ns{display:inline} nav a{min-width:0;overflow:hidden;text-overflow:ellipsis}
  nav a svg{display:block}
  body{padding-bottom:96px}
 }
@@ -193,7 +195,7 @@ section{padding:26px 0}
 .score b{font:800 26px Archivo,sans-serif;color:#fff;display:block}
 
 /* archives */
-.arch{display:grid;gap:10px}
+nav a .ns{display:none}@media(max-width:820px){nav a .nl{display:none}nav a .ns{display:inline}}.arch{display:grid;gap:10px}.ab{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.abar{display:flex;height:5px;border-radius:99px;overflow:hidden;margin-top:6px;max-width:320px;background:rgba(255,255,255,.06)}.abar i{display:block;height:100%}.an{font-size:12px;color:var(--mute)}.ah{margin:30px 0 10px;font:800 22px Archivo,sans-serif}.astats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 6px}.astats>div{position:relative;overflow:hidden;padding:16px 18px;border-radius:20px}.astats b{display:block;font:900 32px/1 Archivo,sans-serif}.astats b small{font-size:16px;color:var(--mute);font-weight:700}.astats span{font-size:13px;color:var(--mute)}.astats i{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#34d378,#2f5bff)}@media(max-width:520px){.astats b{font-size:24px}.astats>div{padding:12px}.arch .mv{font-size:11px;max-width:64px;text-align:right}}
 .arch button{display:flex;gap:18px;align-items:center;text-align:left;width:100%;padding:18px 20px;border-radius:22px;transition:transform .3s var(--ease),border-color .3s,opacity .7s var(--ease)}
 .arch button:hover{transform:translateX(6px);border-color:rgba(255,255,255,.3)}
 .arch .d{flex:none;width:54px;text-align:center;font:600 12px Inter,sans-serif;color:var(--mute)}
@@ -226,7 +228,7 @@ footer .wrap{display:grid;gap:8px;max-width:760px;margin:0 auto;text-align:cente
 .mx td:first-child{font-weight:700}
 .mx i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
 .mx i.pour{background:#34d378;box-shadow:0 0 12px rgba(52,211,120,.6)}.mx i.contre{background:#ff2e4d;box-shadow:0 0 12px rgba(255,46,77,.6)}.mx i.autre{background:#9aa0c8}.mx i.prop{background:transparent;border:2px solid #9aa0c8;width:10px;height:10px}.mx i.none{background:rgba(255,255,255,.08);width:6px;height:6px}
-@media(max-width:420px){nav a{font-size:9.5px}}
+@media(max-width:420px){nav a{font-size:9px;letter-spacing:-.25px;padding:8px 0}nav{left:6px;right:6px;padding:5px}}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 4px 0}.legend i{margin-right:6px}
 .cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
@@ -249,6 +251,7 @@ footer .wrap{display:grid;gap:8px;max-width:760px;margin:0 auto;text-align:cente
 .vt th:first-child,.vt td:first-child{text-align:left;padding-left:18px;min-width:230px}
 .vt tbody tr.r{cursor:pointer;transition:background .2s}.vt tbody tr.r:hover,.vt tbody tr.r[aria-expanded=true]{background:rgba(255,255,255,.05)}
 .vt .tt{font-weight:700;line-height:1.3}.vt .mt{font-size:12px;color:var(--mute);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.res.nw{background:rgba(47,91,255,.2);color:#9db4ff;margin-right:6px}.actu h3{font:800 clamp(20px,3vw,28px)/1.2 Archivo,sans-serif;margin:0 0 12px}.actu{padding:22px;border-radius:22px}.agenda{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.agd{padding:16px 18px;border-radius:18px}.agd h4{margin:0 0 8px}.agd h4::first-letter{text-transform:uppercase}.ags{display:flex;gap:16px;font-size:14px;line-height:1.45}.ags b{white-space:nowrap;color:var(--mute);font-weight:700}.ags ul{margin:0 0 8px;padding-left:18px}
 .res{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px}.res.ok{background:rgba(52,211,120,.16);color:#6ff0a6}.res.ko{background:rgba(255,46,77,.18);color:#ff8a9b}
 .vt td.det{text-align:left;padding:4px 18px 22px;cursor:default;background:rgba(255,255,255,.03)}
 .det .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:10px}
@@ -344,6 +347,7 @@ body.txl #app{zoom:1.15}
 @media(max-width:820px){.ddg,.rks{grid-template-columns:1fr}.mb{grid-template-columns:118px minmax(0,1fr) 52px}.csp{grid-template-columns:1fr 50px 34px 50px 34px;font-size:12px}.ddh h3{font-size:21px}.ddh{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.w,.rv{opacity:1;transform:none;filter:none}}
 </style>
+<script src="ux.js"></script>
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
@@ -352,12 +356,14 @@ body.txl #app{zoom:1.15}
   <a class="logo" href="#aujourdhui"><span class="dot"></span>Politique<b>+</b></a>
   <nav id="nav" aria-label="Navigation principale">
     <a href="#aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg>Débat</a>
+    <a href="#archives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg><span class="nl">Historique</span><span class="ns">Archives</span></a>
     <a href="#candidats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Candidats</a>
     <a href="#extraits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/></svg>Extraits</a>
     <a href="#boussole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Boussole</a>
     <a href="#comparer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7h4M5 12h4M5 17h4M15 7h4M15 12h4M15 17h4"/></svg>Comparer</a>
     <a href="#jeu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/><circle cx="12" cy="12" r="9"/></svg>Jeu</a>
     <a href="#votes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v4M10 14h4"/></svg>Votes</a>
+    <a href="#presidentielle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="nl">Présidentielle</span><span class="ns">2027</span></a>
   </nav>
   <button id="tsz" class="tsz" type="button" aria-pressed="false" title="Agrandir le texte" aria-label="Agrandir le texte"><span aria-hidden="true">A<small>A</small></span></button>
 </div></header>
@@ -368,7 +374,9 @@ body.txl #app{zoom:1.15}
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="data.js"></script>
-<script src="datan.js"></script>
+<script src="live.js" onerror="void 0"></script>
+<script src="boussole.js"></script>
+<script src="presidentielle.js"></script>
 <script>
 {
 const D = window.PP;
@@ -410,6 +418,8 @@ const tallyFrom = docs => { const t = {}; docs.forEach(d => { const v = (d.data(
     db.collection('votes').onSnapshot(s => { shared = tallyFrom(s.docs); refreshResults(); }, () => {});
   } catch (e) {}
 })();
+/* résultats des membres (version web, compte.js) */
+window.addEventListener('pp-tally', e => { if (!db && e.detail) { shared = e.detail; refreshResults(); } });
 const LSD = 'politiqueplus.days.v1';
 let days = []; try { days = JSON.parse(localStorage.getItem(LSD) || '[]') || []; } catch (e) {}
 const markDay = () => { if (!days.includes(today)) { days.push(today); try { localStorage.setItem(LSD, JSON.stringify(days.slice(-400))); } catch (e) {} } };
@@ -454,7 +464,7 @@ function viewDebate(n, isToday) {
       <div class="cnav"><button data-car="-1" aria-label="Précédent">←</button><button data-car="1" aria-label="Suivant">→</button></div></div>
     <div class="car" id="car">${d.voices.map(([c, q, st], i) => quoteCard(c, q, st, i)).join('')}</div>
     <div class="row" style="margin-top:8px">${isToday ? '<a class="btn" href="#archives">Débats précédents</a>' : '<a class="btn solid" href="#aujourdhui">Débat du jour</a>'}<a class="btn" href="#boussole">Ma boussole</a></div>
-  </section>${votesFor(d.theme)}</div>`;
+  </section>${votesFor(d.theme)}${isToday ? actuCard() : ''}</div>`;
 }
 function statsHtml() {
   const st = streak(), nv = D.debates.filter(d => mine[d.id]).length;
@@ -518,7 +528,7 @@ function viewProfile(id) {
     ${D.props.some(p => p.c === id) ? `<section><div class="sh"><div><h2 class="rv">Ses propositions</h2><p class="rv">Résumés de la rédaction, pas des citations. Chacun renvoie à sa source.</p></div><a class="btn" href="#comparer">Comparer</a></div>
       <div class="cmp" style="margin-top:0">${D.props.filter(p => p.c === id).map((p, i) => `<div class="glass rv" style="--c:${c.color};--d:${i % 3}"><span class="pill" style="align-self:flex-start">${esc(p.theme)}</span><div style="font-size:16px;line-height:1.45">${esc(p.t)}</div>${srcLine(p)}</div>`).join('')}</div></section>` : ''}
     ${(() => { const k = Object.keys(G).find(x => G[x].cand === id); return k ? `<section><div class="sh"><div><h2 class="rv">Les votes de son groupe</h2><p class="rv">${esc(G[k].name)} à l'Assemblée nationale, d'après Datan.</p></div><a class="btn" href="#votes">Tous les votes</a></div>
-      <div class="glass vt rv"><table><tbody>${D.scrutins.map(sc => `<tr class="r" tabindex="0" data-goto="${sc.id}"><td><div class="tt">${esc(sc.title)}</div><div class="mt"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${esc(sc.date)} · ${esc(sc.theme)}</div></td><td style="width:90px"><span class="gp ${gc(sc.g[k][0])}">${GL[sc.g[k][0]]}</span></td></tr>`).join('')}</tbody></table></div></section>` : `<section><p class="src">${esc(D.groupNote)}</p></section>`; })()}
+      <div class="glass vt rv"><table><tbody>${D.scrutins.map(sc => `<tr class="r" tabindex="0" data-goto="${sc.id}"><td><div class="tt">${esc(sc.title)}</div><div class="mt"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${sc.auto ? '<span class="res nw">Nouveau</span>' : ''}${esc(sc.date)} · ${esc(sc.theme)}</div></td><td style="width:90px"><span class="gp ${gc(sc.g[k][0])}">${GL[sc.g[k][0]]}</span></td></tr>`).join('')}</tbody></table></div></section>` : `<section><p class="src">${esc(D.groupNote)}</p></section>`; })()}
     <section><div class="sh"><h2 class="rv">Ses mots</h2></div>
     <div class="grid">${qs.map((q, i) => quoteCard(id, q.id, null, i % 3)).join('')}</div></section></div>`;
 }
@@ -617,7 +627,7 @@ function detail(sc) {
       <div class="cons"><h4>Ce que ça change</h4><p>${esc(sc.cons)}</p></div>
       ${tot ? `<h4>Résultat</h4><div class="tbar"><i style="width:${100*tot[0]/sum}%;background:#34d378"></i><i style="width:${100*tot[1]/sum}%;background:#9aa0c8"></i><i style="width:${100*tot[2]/sum}%;background:#ff2e4d"></i></div><div class="src">${tot[0]} pour · ${tot[1]} abstentions · ${tot[2]} contre</div>` : ''}
       <div class="you"><b style="font-size:14px">Et vous ?</b><button class="p" data-sv="P" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='P'}">Pour</button><button class="c" data-sv="C" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='C'}">Contre</button></div>
-      <div class="src" style="margin-top:14px"><span>Datan · scrutin public de l'Assemblée nationale</span><a href="${esc(sc.u)}" target="_blank" rel="noopener">Voir le scrutin ↗</a></div>
+      <div class="src" style="margin-top:14px"><span>${esc(sc.srcl || "Datan · scrutin public de l'Assemblée nationale")}</span><a href="${esc(sc.u)}" target="_blank" rel="noopener">Voir le scrutin ↗</a></div>
     </div><div><h4>Vote des députés, par groupe</h4>${ks.map(k => { const [p, a, b, c] = sc.g[k], n = a + b + c || 1; return `<div class="gb"><b title="${esc(G[k].name)}">${G[k].cand ? esc(C[G[k].cand].short) + ' · ' : ''}${k}</b><span class="bar"><i style="width:${100*a/n}%;background:#34d378"></i><i style="width:${100*b/n}%;background:#9aa0c8"></i><i style="width:${100*c/n}%;background:#ff2e4d"></i></span><small>${a}·${b}·${c}</small></div>`; }).join('')}<div class="src" style="margin-top:6px">Pour · abstention · contre</div></div></div>`;
 }
 function viewVotes() {
@@ -632,7 +642,7 @@ function viewVotes() {
     <h1 class="q" style="font-size:clamp(40px,7vw,88px)">${words('Les actes, pas seulement les mots.')}</h1>
     <p style="max-width:640px;color:var(--mute);font-size:17px;line-height:1.55;margin:18px 0 0">Comment les groupes des candidats ont voté sur ${D.scrutins.length} textes marquants, et ce que chaque vote a changé. Touchez un vote pour le détail et donnez votre avis.</p>
   </section>
-  <section style="padding-bottom:0"><div class="chips tabs" role="tablist">${[['scrutins','Les scrutins'],['essentiel','L’essentiel en un coup d’œil'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements']].map(([k, l]) => `<button role="tab" data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
+  <section style="padding-bottom:0"><div class="chips tabs" role="tablist">${[['scrutins','Les scrutins'],['essentiel','L’essentiel en un coup d’œil'],['themes','11 sujets passés au crible'],['alliances','Qui vote avec qui'],['groupes','Les groupes en chiffres'],['deputes','Les 574 députés'],['classements','Classements'],...(D.live ? [['semaine','Cette semaine']] : [])].map(([k, l]) => `<button role="tab" data-vtab="${k}" aria-pressed="${vTab===k}">${l}</button>`).join('')}</div></section>
   ${vTab !== 'scrutins' ? '' : `<section>
     <div class="chips" role="group" aria-label="Thème"><button data-vth="all" aria-pressed="${vTheme==='all'}">Tous les thèmes</button>${TH.map(t => `<button data-vth="${esc(t)}" aria-pressed="${vTheme===t}">${esc(t)}</button>`).join('')}</div>
     <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher un vote</span><input id="vq" type="search" placeholder="Rechercher : retraites, ZFE, censure…" value="${esc(vQ)}" autocomplete="off"></label>
@@ -641,7 +651,7 @@ function viewVotes() {
     <div class="row" style="margin:12px 0 14px;gap:10px;justify-content:space-between"><div class="chips"><button data-vall="0" aria-pressed="${!vAll}">Groupes des candidats</button><button data-vall="1" aria-pressed="${vAll}">Les 11 groupes</button></div><span class="src" role="status" aria-live="polite"><b style="color:#fff">${list.length}</b> vote${list.length > 1 ? 's' : ''} sur ${D.scrutins.length}</span></div>
     ${how('Comment lire ce tableau ?', 'Chaque ligne est un vote public de l’Assemblée nationale. Chaque colonne est un groupe de députés, avec le candidat qui en est issu. La pastille donne la position de la majorité du groupe : <b class="gp P">Pour</b> <b class="gp C">Contre</b> <b class="gp A">Abst.</b>. Touchez (ou sélectionnez au clavier avec Entrée) une ligne pour voir le texte, ses conséquences et le détail député par député, puis donnez votre propre avis : votre « groupe miroir » apparaît en bas.')}
     <div class="glass vt rv"><table><thead><tr><th>Scrutin</th>${cols.map(k => `<th title="${esc(G[k].name)}">${gHead(k)}</th>`).join('')}</tr></thead><tbody>
-      ${list.map(sc => `<tr class="r" tabindex="0" data-sc="${sc.id}" aria-expanded="${vOpen===sc.id}"><td><div class="tt">${esc(sc.title)}</div><div class="mt"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${esc(sc.date)} · ${esc(sc.theme)}${vSort === 'serre' && scGap(sc) !== Infinity ? ` · <span class="gap">${scGap(sc)} voix d’écart</span>` : ''}${myS[sc.id] ? ` · <span style="color:#fff">vous : ${GL[myS[sc.id]]}</span>` : ''}</div>${rbar(sc)}</td>${cols.map(k => `<td><span class="gp ${gc(sc.g[k][0])}">${GL[sc.g[k][0]]}</span></td>`).join('')}</tr>
+      ${list.map(sc => `<tr class="r" tabindex="0" data-sc="${sc.id}" aria-expanded="${vOpen===sc.id}"><td><div class="tt">${esc(sc.title)}</div><div class="mt"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${sc.auto ? '<span class="res nw">Nouveau</span>' : ''}${esc(sc.date)} · ${esc(sc.theme)}${vSort === 'serre' && scGap(sc) !== Infinity ? ` · <span class="gap">${scGap(sc)} voix d’écart</span>` : ''}${myS[sc.id] ? ` · <span style="color:#fff">vous : ${GL[myS[sc.id]]}</span>` : ''}</div>${rbar(sc)}</td>${cols.map(k => `<td><span class="gp ${gc(sc.g[k][0])}">${GL[sc.g[k][0]]}</span></td>`).join('')}</tr>
       ${vOpen === sc.id ? `<tr><td class="det" colspan="${cols.length + 1}">${detail(sc)}</td></tr>` : ''}`).join('') || `<tr><td colspan="${cols.length + 1}" style="padding:30px;text-align:center;color:var(--mute)">Aucun vote ne correspond. Essayez un autre mot ou retirez un filtre.</td></tr>`}
     </tbody></table></div>
     <p class="src" style="margin-top:12px;line-height:1.5">${esc(D.groupNote)} La position affichée est celle de la majorité du groupe ; le détail montre les votes individuels.${vSort === 'serre' ? ' L’écart est calculé sur les voix des groupes (hors non-inscrits) quand le total officiel n’est pas repris ici ; les motions de censure, où seuls les « pour » sont comptés, sont placées en fin de liste.' : ''}</p>
@@ -731,15 +741,26 @@ function radar() {
       <text class="sc" x="${c + 4}" y="${c - R / 2 - 4}">50 %</text><text class="sc" x="${c + 4}" y="${c - R - 4}">100 %</text>
       ${shapes}${labels}</svg></div>`;
 }
-const DT = D.datan || {deps: [], gstat: {}, csp: [], cspPop: [], cspG: {head: [], rows: []}, vids: []};
-const DP = DT.deps.map((r, i) => ({i, n: r[0], u: 'https://datan.fr/deputes/' + r[1], d: r[2], g: r[3], age: r[4], ps: r[5], pp: r[6], pa: r[7], nv: r[8], loy: r[9], met: r[10], csp: r[11], com: r[12], v: r[13] || ''}));
-const PXO = DT.pxo || [];
+const ord = n => n == null ? '' : n === 1 ? '1re' : n + 'e';
+/* Données Datan chargées à la demande (onglet Votes) pour alléger le premier affichage. */
+let DT, DP, PXO, DEPS, datanP = null;
+function initDatan() {
+if (D.liveDatan) D.liveDatan();
+DT = D.datan || {deps: [], gstat: {}, csp: [], cspPop: [], cspG: {head: [], rows: []}, vids: []};
+DP = DT.deps.map((r, i) => ({i, n: r[0], u: 'https://datan.fr/deputes/' + r[1], d: r[2], g: r[3], age: r[4], ps: r[5], pp: r[6], pa: r[7], nv: r[8], loy: r[9], met: r[10], csp: r[11], com: r[12], v: r[13] || ''}));
+PXO = DT.pxo || [];
 DP.forEach(p => { const f = (DT.fi || [])[p.i]; if (!f) return; [p.ci, p.since, p.dur, p.nth, p.role, p.parti, p.el, p.tu, p.cands, p.px, p.legis, p.muni] = f;
   p.elp = p.el ? p.el[3] : null; p.yrs = p.dur ? (parseInt(p.dur) || (/moins/.test(p.dur) ? 0 : null)) : null; p.tuc = p.tu ? p.tu[0] : null;
   p.mg = p.cands && p.cands.length > 1 && p.el ? Math.round((p.cands[0][1] - p.cands[1][1]) * 10) / 10 : null;
   if (p.px) { const o = PXO.map((k, j) => ({k, v: p.px[j]})).filter(x => x.v != null && x.k !== p.g && x.k !== 'NI').sort((a, b) => b.v - a.v); p.best = o[0] || null; } });
-const ord = n => n == null ? '' : n === 1 ? '1re' : n + 'e';
-const DEPS = [...new Set(DP.map(p => p.d))].sort((a, b) => { const na = (a.match(/\((\w+)\)/) || [])[1] || 'zz', nb = (b.match(/\((\w+)\)/) || [])[1] || 'zz'; return na.localeCompare(nb, 'fr', {numeric: true}) || a.localeCompare(b, 'fr'); });
+DEPS = [...new Set(DP.map(p => p.d))].sort((a, b) => { const na = (a.match(/\((\w+)\)/) || [])[1] || 'zz', nb = (b.match(/\((\w+)\)/) || [])[1] || 'zz'; return na.localeCompare(nb, 'fr', {numeric: true}) || a.localeCompare(b, 'fr'); });
+}
+function loadDatan() {
+  return datanP ||= new Promise(res => { const sc = document.createElement('script'); sc.src = 'datan.js';
+    sc.onload = () => { res(); if (location.hash.startsWith('#votes')) { const y = scrollY; render(); scrollTo(0, y); } };
+    sc.onerror = () => { datanP = null; res(); if (location.hash.startsWith('#votes')) app.innerHTML = '<p role="alert" style="padding:60px 0;color:var(--mute)">Impossible de charger les données de l’Assemblée. Vérifie ta connexion puis recharge la page.</p>'; };
+    document.head.appendChild(sc); });
+}
 let dDep = '', cQ = '', comLoading = false, comIdx = null;
 const depByCode = code => DP.filter(p => (p.d.match(/\(([^)]+)\)$/) || [])[1] === code);
 function loadCom() {
@@ -976,7 +997,34 @@ function viewClassements() {
     <div class="glass vt hm rv" style="margin-top:14px"><table><thead><tr><th>Catégorie</th>${DT.cspG.head.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${DT.cspG.rows.map(r => `<tr><td><div class="tt" style="font-size:13px">${esc(r[0])}</div></td>${r.slice(1).map(v => { const n = parseInt(v) || 0; return `<td><span class="hc" style="background:rgba(123,140,255,${(0.06 + n / 100).toFixed(2)})">${n}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="src" style="margin-top:12px">Part de chaque catégorie dans chaque groupe, en %. Source : Datan, classements du ${esc(DT.updated || '')}.</p></section>`;
 }
+/* Mise à jour automatique (live.js, généré chaque jour depuis l'open data de l'Assemblée par scripts/maj_an.py) */
+const LV = D.live;
+const majTxt = () => LV?.maj ? `Mis à jour automatiquement le ${new Date(LV.maj).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})} à ${new Date(LV.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}` : '';
+function actuVote(sc, big) {
+  return `<div class="glass actu rv"><div class="eyebrow" style="margin:0 0 8px"><span class="live"></span><b>Le vote de l’actu</b><span>· ${esc(sc.date)}</span><span class="pill">${esc(sc.theme)}</span></div>
+    <h3>${esc(sc.title)}</h3>${rbar(sc)}
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin:12px 0"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${esc(sc.res)}</span>${CG.map(k => `<span class="src" style="display:inline-flex;gap:6px;align-items:center">${esc(C[G[k].cand].short)} <b class="gp ${gc(sc.g[k]?.[0] || '-')}">${GL[sc.g[k]?.[0] || '-']}</b></span>`).join('')}</div>
+    <div class="you"><b style="font-size:14px">Et vous, auriez-vous voté pour ?</b><button class="p" data-sv="P" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='P'}">Pour</button><button class="c" data-sv="C" data-sid="${sc.id}" aria-pressed="${myS[sc.id]==='C'}">Contre</button></div>
+    <div class="src" style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="#votes-${sc.id}">Détail du vote et hémicycle →</a>${big ? '' : '<a href="#votes-semaine">Cette semaine à l’Assemblée →</a>'}<a href="${esc(sc.u)}" target="_blank" rel="noopener">Source : Assemblée nationale ↗</a></div></div>`;
+}
+function actuCard() {
+  const sc = LV?.une && D.scrutins.find(x => x.id === LV.une); if (!sc) return '';
+  return `<section>${actuVote(sc)}<p class="src" style="margin-top:8px">${majTxt()} · positions majoritaires des groupes des candidats, d’après les données officielles de l’Assemblée nationale.</p></section>`;
+}
+function viewSemaine() {
+  const sc = LV.une && D.scrutins.find(x => x.id === LV.une), fresh = (LV.fresh || []).map(id => D.scrutins.find(x => x.id === id)).filter(Boolean);
+  const ag = LV.agenda || [];
+  return `<section>
+    <p class="src" style="margin:0 0 14px">${majTxt()} depuis <a href="https://data.assemblee-nationale.fr" target="_blank" rel="noopener">data.assemblee-nationale.fr</a> (Licence Ouverte). Les nouveaux votes arrivent seuls ; leur décryptage éditorial vient ensuite.</p>
+    ${sc ? actuVote(sc, true) : ''}
+    <h3 style="font:800 22px Archivo,sans-serif;margin:28px 0 10px">À l’ordre du jour de la séance publique</h3>
+    ${ag.length ? `<div class="agenda">${ag.map(d => `<div class="glass agd rv"><h4>${esc(d.label)}</h4>${d.seances.map(s => `<div class="ags"><b>${esc(s.h.replace(':', ' h '))}</b><ul>${s.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`).join('')}</div>` : '<p class="src">Pas de séance publique inscrite à l’ordre du jour dans les 7 prochains jours (vacances parlementaires ou ordre du jour pas encore publié).</p>'}
+    <h3 style="font:800 22px Archivo,sans-serif;margin:28px 0 10px">Derniers votes arrivés (${fresh.length})</h3>
+    ${fresh.length ? `<div class="glass vt rv"><table><tbody>${fresh.map(x => `<tr class="r" tabindex="0" data-goto="${x.id}"><td><div class="tt">${esc(x.title)}</div><div class="mt"><span class="res ${x.res==='Adopté'?'ok':'ko'}">${x.res}</span>${esc(x.date)} · ${esc(x.theme)}</div>${rbar(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="src">Tous les votes marquants récents sont déjà décryptés dans l’onglet « Les scrutins ».</p>'}
+  </section>`;
+}
 function vTabHtml() {
+  if (vTab === 'semaine' && LV) return viewSemaine();
   if (vTab === 'essentiel') return viewEssentiel();
   if (vTab === 'deputes') return viewDeputes();
   if (vTab === 'classements') return viewClassements();
@@ -1024,7 +1072,7 @@ function vTabHtml() {
 function votesFor(theme) {
   const l = D.scrutins.filter(x => x.theme === theme); if (!l.length) return '';
   return `<section class="tv"><div class="sh"><div><h2 class="rv">Ce que leurs partis ont voté</h2><p class="rv">Les votes de leurs groupes à l'Assemblée sur ce thème.</p></div><a class="btn" href="#votes">Tous les votes</a></div>
-    <div class="grid">${l.map((sc, i) => `<a class="glass card rv" style="--d:${i}" href="#votes-${sc.id}"><div class="mt src"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${esc(sc.date)}</div><b style="font:700 18px/1.3 Archivo,sans-serif">${esc(sc.title)}</b>
+    <div class="grid">${l.map((sc, i) => `<a class="glass card rv" style="--d:${i}" href="#votes-${sc.id}"><div class="mt src"><span class="res ${sc.res==='Adopté'?'ok':'ko'}">${sc.res}</span>${sc.auto ? '<span class="res nw">Nouveau</span>' : ''}${esc(sc.date)}</div><b style="font:700 18px/1.3 Archivo,sans-serif">${esc(sc.title)}</b>
       <div class="chipsg">${CG.map(k => `<span>${av(C[G[k].cand])}<span class="gp ${gc(sc.g[k][0])}" style="min-width:0;padding:2px 7px">${GL[sc.g[k][0]]}</span></span>`).join('')}</div><span class="src">Ce que ça change →</span></a>`).join('')}</div></section>`;
 }
 
@@ -1042,15 +1090,31 @@ function viewGame() {
     </div></section></div>`;
 }
 
+let aTheme = 'all';
+function archRow(n, d, i, lab) {
+  const dt = dateOf(n), t = shared && shared[d.id], tot = t ? t.pour + t.contre + t.neutre : 0;
+  const bar = tot ? `<span class="abar" role="img" aria-label="${Math.round(100 * t.pour / tot)} % pour, ${Math.round(100 * t.contre / tot)} % contre, sur ${tot} votes"><i style="width:${100 * t.pour / tot}%;background:#34d378"></i><i style="width:${100 * t.neutre / tot}%;background:#9aa0c8"></i><i style="width:${100 * t.contre / tot}%;background:#ff2e4d"></i></span><small class="an">${Math.round(100 * t.pour / tot)} % pour · ${tot} vote${tot > 1 ? 's' : ''}</small>` : '';
+  return `<button class="glass rv" style="--d:${i % 6}" data-open="${n}">
+      <span class="d"><b>${dt.getDate()}</b>${esc(dt.toLocaleDateString('fr-FR', {month: 'short'}))}</span>
+      <span class="ab"><span class="th">${esc(d.theme)}${lab ? ' · ' + lab : ''}</span><span class="t">${esc(d.q)}</span>${bar}</span>
+      <span class="mv${mine[d.id] ? ' done' : ''}">${mine[d.id] ? '✓ ' + VL[mine[d.id]] : n > today ? 'Voter en avance →' : 'Voter →'}</span></button>`;
+}
 function viewArchive() {
   aura('#2f5bff', '#ff2e4d', '#5a2bff');
-  const items = Array.from({length: D.debates.length}, (_, i) => today - i);
+  const N = D.debates.length, past = Array.from({length: Math.max(1, today + 1)}, (_, i) => Math.max(0, today) - i);
+  const occ = d => { const k = D.debates.indexOf(d); let n = today - (((today - k) % N) + N) % N; return n >= 0 ? n : n + N; };
+  const TH = [...new Set(D.debates.map(d => d.theme))];
+  const all = D.debates.map(d => ({d, n: occ(d)})).filter(x => aTheme === 'all' || x.d.theme === aTheme).sort((a, b) => b.n - a.n);
+  const done = D.debates.filter(d => mine[d.id]).length, st = streak();
   return `<div class="view"><section>
-    <div class="sh"><div><h2>Archives</h2><p>Un nouveau débat chaque jour à minuit. Vous pouvez toujours voter sur les précédents.</p></div></div>
-    <div class="arch">${items.map((n, i) => { const d = debateFor(n), dt = dateOf(n); return `<button class="glass rv" style="--d:${i}" data-open="${n}">
-      <span class="d"><b>${dt.getDate()}</b>${esc(dt.toLocaleDateString('fr-FR', {month:'short'}))}</span>
-      <span><span class="th">${esc(d.theme)}${n === today ? ' · aujourd’hui' : ''}</span><br><span class="t">${esc(d.q)}</span></span>
-      <span class="mv${mine[d.id] ? ' done' : ''}">${mine[d.id] ? '✓ ' + VL[mine[d.id]] : 'Voter →'}</span></button>`; }).join('')}</div>
+    <div class="sh"><div><h2>Historique des débats</h2><p>Un nouveau débat chaque jour à minuit, depuis le 14 décembre 2026. Vous pouvez toujours voter sur les précédents et revoir les citations des candidats.</p></div><a class="btn solid" href="#aujourdhui">Débat du jour</a></div>
+    <div class="astats"><div class="glass"><b>${done}<small>/${N}</small></b><span>débats votés</span><i style="width:${100 * done / N}%"></i></div><div class="glass"><b>${st}</b><span>jour${st > 1 ? 's' : ''} de suite</span></div><div class="glass"><b>${Math.max(1, today + 1)}</b><span>débat${today > 0 ? 's' : ''} publié${today > 0 ? 's' : ''}</span></div></div>
+    <h3 class="ah rv">Jour par jour</h3>
+    <div class="arch">${past.map((n, i) => archRow(n, debateFor(n), i, n === today ? 'aujourd’hui' : n === today - 1 ? 'hier' : '')).join('')}</div>
+    <h3 class="ah rv">Tous les débats</h3>
+    <p class="src rv" style="margin:0 0 12px">Les ${N} questions du cycle, par thème. Une question revient tous les ${N} jours.</p>
+    <div class="chips" role="group" aria-label="Thème" style="margin-bottom:14px"><button data-ath="all" aria-pressed="${aTheme === 'all'}">Tous</button>${TH.map(t => `<button data-ath="${esc(t)}" aria-pressed="${aTheme === t}">${esc(t)}</button>`).join('')}</div>
+    <div class="arch">${all.map((x, i) => archRow(x.n, x.d, i, x.n > today ? 'publié le ' + dateOf(x.n).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}) : '')).join('')}</div>
   </section></div>`;
 }
 
@@ -1062,12 +1126,13 @@ function render() {
   if (h.startsWith('c-')) html = viewProfile(h.slice(2));
   else if (h.startsWith('extraits')) { const f = h.split('-')[1]; if (f && C[f] && exFilter !== f) { exFilter = f; exIdx = 0; } html = viewExcerpts(); }
   else if (h === 'candidats') html = viewCandidates();
-  else if (h === 'boussole') html = viewCompass();
+  else if (h.startsWith('boussole')) html = window.PPB ? PPB.view(h) : viewCompass();
   else if (h === 'jeu') html = viewGame();
   else if (h === 'comparer') html = viewCompare();
-  else if (h.startsWith('votes')) { const id = h.split('-')[1]; if (id && D.scrutins.some(x => x.id === id)) { vOpen = id; vTheme = 'all'; vTab = 'scrutins'; } html = viewVotes(); }
+  else if (h.startsWith('votes')) { if (!DP && D.datan) initDatan(); if (!DP) { loadDatan(); html = '<div class="view"><p role="status" style="padding:60px 0;color:var(--mute)">Chargement des données de l’Assemblée…</p></div>'; } else { const id = h.split('-')[1]; if (id === 'semaine' && D.live) vTab = 'semaine'; else if (id && D.scrutins.some(x => x.id === id)) { vOpen = id; vTheme = 'all'; vTab = 'scrutins'; } html = viewVotes(); } }
+  else if (h.startsWith('presidentielle') && window.PPpres) html = window.PPpres.view();
   else if (h === 'archives') html = viewArchive();
-  else if (h.startsWith('jour-')) { const n = parseInt(h.slice(5), 10); html = viewDebate(isNaN(n) ? today : Math.min(n, today), n === today); }
+  else if (h.startsWith('jour-')) { const n = parseInt(h.slice(5), 10); html = viewDebate(isNaN(n) ? today : Math.max(0, Math.min(n, today + D.debates.length)), n === today); }
   else html = viewDebate(today, true);
   app.innerHTML = html;
   app.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
@@ -1124,6 +1189,7 @@ async function saveImage(text, cid, sk, name) {
   x.fillText(sl, 80, H - 50);
   const data = await new Promise(r => cv.toBlob(r, 'image/png'));
   const filename = 'politique-plus-' + name + '.png';
+  if (window.PPShare && matchMedia('(pointer: coarse)').matches && navigator.canShare) return window.PPShare(data, filename, text + ' — ' + c.name + ' (via Politique+)');
   try {
     if (dl) { await dl.save({filename, data}); toast('Image enregistrée'); }
     else { const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Image téléchargée'); }
@@ -1156,6 +1222,7 @@ app.addEventListener('click', ev => {
   if (b.dataset.exn) return exGo(b.dataset.exn === 'rand' ? 'rand' : +b.dataset.exn);
   if (b.dataset.guess) { if (game.pick) return; game.pick = b.dataset.guess; score.n++; if (game.pick === game.q.c) { score.ok++; score.streak++; toast('Bien vu !'); } else score.streak = 0; return render(); }
   if (b.hasAttribute('data-next')) { newRound(); return render(); }
+  if (b.dataset.ath) { aTheme = b.dataset.ath; const y = scrollY; render(); scrollTo(0, y); return; }
   if (b.dataset.open) location.hash = 'jour-' + b.dataset.open;
 });
 app.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[tabindex]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const id = r.dataset.sc || r.dataset.lv; r.click(); requestAnimationFrame(() => { const n = id && app.querySelector(`tr[data-sc="${id}"],tr[data-lv="${id}"]`); n && n.focus({preventScroll:true}); }); } });
@@ -1173,8 +1240,11 @@ app.addEventListener('touchstart', e => { tx = location.hash.startsWith('#extrai
 app.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) exGo(dx < 0 ? 1 : -1); });
 
 const ps = document.getElementById('pollsrc'); ps.textContent = D.pollSource.label; ps.href = D.pollSource.url;
+window.PPX = {get mine() { return mine; }, get shared() { return shared; }, debateFor, today, dateOf, VL, C, dl: () => dl};
 render();
+if (!navigator.connection?.saveData) setTimeout(() => (window.requestIdleCallback || (f => f()))(() => loadDatan()), 2500);
 }
 </script>
+<script src="compte.js"></script>
 </body>
 </html>

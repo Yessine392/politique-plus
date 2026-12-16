@@ -1,0 +1,23 @@
+{
+  "name": "Politique+ — un débat par jour",
+  "short_name": "Politique+",
+  "description": "Un débat politique par jour : vote, compare avec les citations sourcées des candidats à la présidentielle 2027 et avec les votes réels de l’Assemblée.",
+  "lang": "fr",
+  "start_url": "./#aujourdhui",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05071a",
+  "theme_color": "#05071a",
+  "categories": ["news", "politics", "education"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Débat du jour", "url": "./#aujourdhui", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Votes à l’Assemblée", "url": "./#votes", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Ma boussole", "url": "./#boussole", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}
