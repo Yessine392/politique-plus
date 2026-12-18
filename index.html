@@ -372,6 +372,8 @@ body.txl #app{zoom:1.15}
 <script src="data.js"></script>
 <script src="debats.js"></script>
 <script src="live.js" onerror="void 0"></script>
+<script src="jour-data.js" onerror="void 0"></script>
+<script src="jour.js"></script>
 <script src="boussole.js"></script>
 <script src="presidentielle.js"></script>
 <script src="candidats.js"></script>
@@ -398,9 +400,10 @@ const aura = (a1, a2, a3) => { root.style.setProperty('--a1', a1); root.style.se
 /* --- rotation quotidienne --- */
 const EPOCH = new Date(2026, 11, 14);
 const dayIndex = d => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5);
-const debateFor = n => D.debates[((n % D.debates.length) + D.debates.length) % D.debates.length];
-const today = dayIndex(new Date());
 const dateOf = n => new Date(EPOCH.getFullYear(), EPOCH.getMonth(), EPOCH.getDate() + n);
+/* question datée (Pol, rédaction ou vote de l'Assemblée : jour-data.js) sinon rotation du catalogue */
+const debateFor = n => window.PPjour?.get(dateOf(n)) || D.debates[((n % D.debates.length) + D.debates.length) % D.debates.length];
+const today = dayIndex(new Date());
 const fmt = (d, o) => d.toLocaleDateString('fr-FR', o || {weekday:'long', day:'numeric', month:'long'});
 
 /* --- votes : local + partagés --- */
@@ -453,22 +456,24 @@ function viewDebate(n, isToday) {
   aura('#2f5bff', '#ff2e4d', '#5a2bff');
   return `<div class="view">
   <section class="stage">
-    <div class="eyebrow">${isToday ? '<span class="live"></span><b>Débat du jour</b>' : '<b>Débat du ' + esc(fmt(dateOf(n), {day:'numeric', month:'long'})) + '</b>'}<span>· ${esc(fmt(dateOf(n)))}</span><span class="pill">${esc(d.theme)}</span></div>
+    <div class="eyebrow">${isToday ? '<span class="live"></span><b>Débat du jour</b>' : '<b>Débat du ' + esc(fmt(dateOf(n), {day:'numeric', month:'long'})) + '</b>'}<span>· ${esc(fmt(dateOf(n)))}</span><span class="pill">${esc(d.theme)}</span>${window.PPjour ? PPjour.badge(d) : ''}</div>
     <h1 class="q">${words(d.q.replace(/ \?$/, ' ?'))}</h1>
     <div class="vote" role="group" aria-label="Votre vote">
       ${['pour','contre'].map(k => `<button class="vb ${k}" data-vote="${k}" data-id="${d.id}" aria-pressed="${v===k}"><span class="fill" data-fill="${k}"></span><span>${VL[k]}</span><small data-pc="${k}"></small></button>`).join('')}
     </div>
     <div class="subv"><button data-vote="neutre" data-id="${d.id}" aria-pressed="${v==='neutre'}">Sans avis</button><span id="rnote"></span>${isToday ? '<span class="timer" id="timer"></span>' : ''}</div>
     <details class="ctxt"><summary>Le contexte en 1 minute</summary><div class="in"><p style="margin:0">${esc(d.ctx)}</p>
-      <div class="args"><div class="p"><b>L'argument pour</b>${esc(d.pour)}</div><div class="c"><b>L'argument contre</b>${esc(d.contre)}</div></div></div></details>
+      ${d.pour || d.contre ? `<div class="args"><div class="p"><b>L'argument pour</b>${esc(d.pour)}</div><div class="c"><b>L'argument contre</b>${esc(d.contre)}</div></div>` : ''}</div></details>
     ${window.PPdeb ? PPdeb(d) : ''}
+    ${window.PPjour ? PPjour.block(d, v) : ''}
     ${isToday ? statsHtml() : ''}
+    ${isToday && window.PPjour ? PPjour.hier(window.PPX) : ''}
   </section>
-  <section>
-    <div class="sh"><div><h2 class="rv">Ce qu'en disent les candidats</h2><p class="rv" style="--d:1">${d.voices.length} prises de parole, chacune avec sa source.</p></div>
+  ${d.voices.length ? `<section>
+    <div class="sh"><div><h2 class="rv">Ce qu'en disent les candidats</h2><p class="rv" style="--d:1">${d.voices.length} prise${d.voices.length > 1 ? 's' : ''} de parole, chacune avec sa source.</p></div>
       <div class="cnav"><button data-car="-1" aria-label="Précédent">←</button><button data-car="1" aria-label="Suivant">→</button></div></div>
     <div class="car" id="car">${d.voices.map(([c, q, st], i) => quoteCard(c, q, st, i)).join('')}</div>
-  </section>${nextSteps(d, n, isToday)}${votesFor(d.theme)}${isToday ? actuCard() : ''}</div>`;
+  </section>` : ''}${nextSteps(d, n, isToday)}${votesFor(d.theme)}${isToday ? actuCard() : ''}</div>`;
 }
 function refreshNext() { const ns = app.querySelector('section.ns'); if (!ns) return; const k = +ns.dataset.n; ns.outerHTML = nextSteps(debateFor(k), k, ns.dataset.today === '1'); app.querySelectorAll('section.ns .rv').forEach(e => e.classList.add('in')); }
 /* --- parcours : la suite après le débat (débat à rattraper, boussole, comparateur, votes) --- */
@@ -500,6 +505,7 @@ function refreshResults() {
   const btn = app.querySelector('.vb'); if (!btn) return;
   const id = btn.dataset.id, v = mine[id], note = document.getElementById('rnote');
   app.querySelectorAll('[data-vote]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vote === v));
+  if (window.PPjour && app.querySelector('[data-pj-an]')) { const dj = debateFor(+(app.querySelector('section.ns')?.dataset.n ?? today)); if (dj.id === id) PPjour.refresh(dj, v); }
   if (!v) { if (note) note.textContent = ''; return; }
   const t = shared?.[id];
   if (!t) { if (note) note.textContent = 'Votre vote est enregistré.'; return; }
@@ -1183,6 +1189,7 @@ function render() {
   else if (h.startsWith('votes')) { if (!DP && D.datan) initDatan(); if (!DP) { loadDatan(); html = '<div class="view"><p role="status" style="padding:60px 0;color:var(--mute)">Chargement des données de l’Assemblée…</p></div>'; } else { const id = h.split('-')[1]; if (id === 'semaine' && D.live) vTab = 'semaine'; else if (VTABS.includes(id)) vTab = id; else if (id && D.scrutins.some(x => x.id === id)) { vOpen = id; vTheme = 'all'; vTab = 'scrutins'; } html = viewVotes(); } }
   else if (h.startsWith('presidentielle') && window.PPpres) html = window.PPpres.view();
   else if (h === 'archives') html = viewArchive();
+  else if (h === 'question-pol' && window.PPjour) html = PPjour.saisie();
   else if (h.startsWith('jour-')) { const n = parseInt(h.slice(5), 10); html = viewDebate(isNaN(n) ? today : Math.max(0, Math.min(n, today + D.debates.length)), n === today); }
   else html = viewDebate(today, true);
   const same = h === lastH; lastH = h;
