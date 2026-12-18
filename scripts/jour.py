@@ -133,6 +133,7 @@ def clean_title(t):
     t = re.sub(r"\s*\(n[°o]s?[^)]*\)", "", t)
     t = re.sub(r",\s*(?:adopté|modifié|rejeté)e?s?\s+(?:par|en)\b[^,]*(,|$)", lambda m: "" if m.group(1) == "" else "", t)
     t = re.sub(r",\s*en (?:première|deuxième|2e|nouvelle) lecture\s*,", "", t)
+    t = re.sub(r",?\s*après engagement de la procédure accélérée\s*,?", " ", t).replace("  ", " ")
     t = re.sub(r",?\s+en (première|deuxième|nouvelle) lecture$|,?\s+en lecture définitive$", "", t)
     return t.strip().rstrip(".")
 
@@ -147,6 +148,8 @@ def agenda_title(p):
         return None
     x = re.sub(r"^(du |de la )", lambda g: {"du ": "le ", "de la ": "la "}[g.group(1)], m.group(1))
     x = clean_title(x)
+    if re.search(r"autorisant (l[’']approbation|la ratification)", x, re.I):  # accords internationaux : peu débattus
+        return None
     if len(x.split()) < 6:  # « Projet de loi organique » seul : l'intitulé n'est pas dans l'ordre du jour
         return None
     return x[0].upper() + x[1:]
