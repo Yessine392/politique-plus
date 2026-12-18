@@ -203,7 +203,7 @@ def build_votes(zf, known, groups, actors, dep_names):
 
 AVENIR_JOURS = 28  # horizon des votes importants annoncés (questions du jour anticipées, scripts/jour.py)
 VOTE_RE = re.compile(r"(vote solennel|vote par scrutin public|explications de vote|vote sur la motion de censure|vote sur l'ensemble)", re.I)
-DISC_RE = re.compile(r"^(discussion|suite de la discussion)\b.*\bprojet de loi\b", re.I)
+DISC_RE = re.compile(r"^(?:éventuellement, )?(discussion|lecture des conclusions)\b.*\b(projet|proposition) de loi\b", re.I)  # pas « Suite de la discussion »
 
 
 def build_agenda(zf):

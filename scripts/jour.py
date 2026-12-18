@@ -131,7 +131,8 @@ def make_auto(target, live, used):
 # --- anticipation : les votes importants annoncés à l'ordre du jour (live.avenir, écrit par maj_an.py) ---
 def clean_title(t):
     t = re.sub(r"\s*\(n[°o]s?[^)]*\)", "", t)
-    t = re.sub(r",\s*(adopté|modifié|rejeté)e?s? (par|en) .*$", "", t)
+    t = re.sub(r",\s*(?:adopté|modifié|rejeté)e?s?\s+(?:par|en)\b[^,]*(,|$)", lambda m: "" if m.group(1) == "" else "", t)
+    t = re.sub(r",\s*en (?:première|deuxième|2e|nouvelle) lecture\s*,", "", t)
     t = re.sub(r",?\s+en (première|deuxième|nouvelle) lecture$|,?\s+en lecture définitive$", "", t)
     return t.strip().rstrip(".")
 
@@ -146,6 +147,8 @@ def agenda_title(p):
         return None
     x = re.sub(r"^(du |de la )", lambda g: {"du ": "le ", "de la ": "la "}[g.group(1)], m.group(1))
     x = clean_title(x)
+    if len(x.split()) < 6:  # « Projet de loi organique » seul : l'intitulé n'est pas dans l'ordre du jour
+        return None
     return x[0].upper() + x[1:]
 
 
@@ -213,15 +216,20 @@ def main():
         bydate = {}
         for p in avenir:
             bydate.setdefault(p["iso"], []).append(p)
+        asked = {(d.get("pend") or {}).get("t") for e in allj.values() for d in e.values()}
         for iso, pts in sorted(bydate.items()):
             if iso < today or (iso == today and now.hour >= 10) or iso in allj:
                 continue
+            pts = [p for p in pts if p["k"] != "disc" or agenda_title(p) not in asked]
             d = make_upcoming(iso, pts)
             if d:
+                asked.add(d["pend"]["t"])
+            if d and d["pend"]["t"]:
                 with open(os.path.join(JDIR, iso + ".json"), "w", encoding="utf-8") as f:
                     json.dump(d, f, ensure_ascii=False, indent=1)
                     f.write("\n")
                 print("Question anticipée", iso, ":", d["q"])
+                print("   d'après l'ordre du jour :", d["pend"]["t"])
         # Vote reporté ou retiré de l'ordre du jour : on retire la question anticipée encore à venir
         for iso, e in list(allj.items()):
             b = e.get("base") or {}
