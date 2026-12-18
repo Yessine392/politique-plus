@@ -132,6 +132,7 @@ def make_auto(target, live, used):
 def clean_title(t):
     t = re.sub(r"\s*\(n[°o]s?[^)]*\)", "", t)
     t = re.sub(r",\s*(adopté|modifié|rejeté)e?s? (par|en) .*$", "", t)
+    t = re.sub(r",?\s+en (première|deuxième|nouvelle) lecture$|,?\s+en lecture définitive$", "", t)
     return t.strip().rstrip(".")
 
 
