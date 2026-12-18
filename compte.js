@@ -3,8 +3,8 @@
    Fonctionne sur la version web ; dans l'aperçu Claude, le réseau externe est bloqué. */
 {
 const NEON = {
-  auth: '__NEON_AUTH_URL__',
-  data: '__NEON_DATA_URL__'
+  auth: 'https://ep-nameless-silence-bhpm2n5f.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth',
+  data: 'https://ep-nameless-silence-bhpm2n5f.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1'
 };
 const KEYS = { votes: 'politiqueplus.votes.v1', jours: 'politiqueplus.days.v1', scrutins: 'politiqueplus.scrutins.v1', big: 'politiqueplus.big' };
 const FLAG = 'politiqueplus.compte';
