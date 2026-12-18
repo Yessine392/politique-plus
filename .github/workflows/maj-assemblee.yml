@@ -7,6 +7,9 @@ on:
     - cron: "15 5 * * *"    # 6 h 15 à Paris (hiver)
     - cron: "30 21 * * 1-5" # 22 h 30 à Paris, après les séances du soir
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["jour/**"]  # question du jour saisie (Pol ou rédaction) : recompiler jour-data.js
 permissions:
   contents: write
 concurrency:
@@ -22,13 +25,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Générer live.js depuis data.assemblee-nationale.fr
+        if: github.event_name != 'push'
         run: python3 scripts/maj_an.py
+      - name: Question du jour (jour/*.json → jour-data.js, question automatique si besoin)
+        run: python3 scripts/jour.py
       - name: Publier si les données ont changé
         run: |
-          if git diff --quiet -- live.js && git ls-files --error-unmatch live.js >/dev/null 2>&1; then echo "Rien de neuf."; exit 0; fi
+          if [ -z "$(git status --porcelain -- live.js jour jour-data.js)" ]; then echo "Rien de neuf."; exit 0; fi
           git config user.name "politique-plus-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live.js
-          git commit -m "Données Assemblée : mise à jour automatique $(date -u +%F)"
+          git add live.js jour jour-data.js
+          git commit -m "Données Assemblée et question du jour : mise à jour automatique $(date -u +%F)"
           git pull --rebase --autostash
           git push
