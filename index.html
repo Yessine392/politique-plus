@@ -467,7 +467,7 @@ function viewDebate(n, isToday) {
     ${window.PPdeb ? PPdeb(d) : ''}
     ${window.PPjour ? PPjour.block(d, v) : ''}
     ${isToday ? statsHtml() : ''}
-    ${isToday && window.PPjour ? PPjour.hier(window.PPX) : ''}
+    ${isToday && window.PPjour ? PPjour.hier(window.PPX) + PPjour.avenir(window.PPX) : ''}
   </section>
   ${d.voices.length ? `<section>
     <div class="sh"><div><h2 class="rv">Ce qu'en disent les candidats</h2><p class="rv" style="--d:1">${d.voices.length} prise${d.voices.length > 1 ? 's' : ''} de parole, chacune avec sa source.</p></div>

@@ -19,6 +19,12 @@ import re
 import sys
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from maj_an import theme_of  # mêmes thèmes que les votes de l'Assemblée
+except Exception:  # pragma: no cover
+    theme_of = lambda t: "Assemblée"
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JDIR = os.path.join(ROOT, "jour")
 OUT = os.path.join(ROOT, "jour-data.js")
@@ -122,6 +128,75 @@ def make_auto(target, live, used):
             "q": "Fallait-il, selon vous, censurer le gouvernement ?", "ctx": ctx, "an": ids, "voices": []}
 
 
+# --- anticipation : les votes importants annoncés à l'ordre du jour (live.avenir, écrit par maj_an.py) ---
+def clean_title(t):
+    t = re.sub(r"\s*\(n[°o]s?[^)]*\)", "", t)
+    t = re.sub(r",\s*(adopté|modifié|rejeté)e?s? (par|en) .*$", "", t)
+    return t.strip().rstrip(".")
+
+
+def agenda_title(p):
+    t = p["t"]
+    if p["k"] == "censure":
+        return "motion de censure"
+    m = re.search(r"\bsur (?:l'ensemble (?:de |du |des )?)?((?:le |la |les |du |de la )?(?:projet|proposition)s? de (?:loi|résolution).*)", t, re.I) \
+        or re.search(r"\b((?:projet|proposition) de (?:loi|résolution).*)", t, re.I)
+    if not m:
+        return None
+    x = re.sub(r"^(du |de la )", lambda g: {"du ": "le ", "de la ": "la "}[g.group(1)], m.group(1))
+    x = clean_title(x)
+    return x[0].upper() + x[1:]
+
+
+def words(t):
+    return {w for w in re.findall(r"[a-zà-ÿœ]{4,}", t.lower()) if w not in ("projet", "proposition", "visant", "relatif", "relative", "lecture", "texte", "commission", "mixte", "paritaire", "première", "deuxième", "nouvelle")}
+
+
+def make_upcoming(iso, pts):
+    order = {"censure": 0, "vote": 1, "disc": 2}
+    pts = sorted([p for p in pts if p["k"] == "censure" or agenda_title(p)], key=lambda p: (order[p["k"]], p["h"]))
+    if not pts:
+        return None
+    p = pts[0]
+    jour = fr_date(iso)
+    if p["k"] == "censure":
+        n = sum(1 for x in pts if x["k"] == "censure")
+        return {"id": "j" + iso.replace("-", ""), "origin": "agenda", "theme": "Institutions",
+                "q": "Faut-il, selon vous, censurer le gouvernement ?",
+                "ctx": (f"Le {jour}, l'Assemblée vote sur {n} motion{'s' if n > 1 else ''} de censure. Si l'une d'elles réunit la majorité absolue des députés "
+                        "(289 voix si l'Assemblée est au complet), le gouvernement est renversé. Votez avant les députés : leur vote s'affichera ici dès qu'il sera connu."),
+                "pend": {"k": "censure", "iso": iso, "h": p["h"], "t": p["t"]}, "voices": []}
+    t = agenda_title(p)
+    ctx = (f"Le {jour}" + (f" à partir de {int(p['h'][:2])} h" + (p['h'][3:] if p['h'][3:] != '00' else '') if p["h"] else "") + ", l'Assemblée nationale "
+           + ("vote sur " if p["k"] == "vote" else "examine ") + t[0].lower() + t[1:] + ". "
+           + ("C'est un vote solennel : chaque député est appelé à se prononcer. " if re.search(r"solennel", p["t"], re.I) else "")
+           + "Votez avant les députés : leur vote s'affichera ici dès qu'il sera connu.")
+    th = theme_of(t)
+    return {"id": "j" + iso.replace("-", ""), "origin": "agenda", "theme": th if th and th != "Autres textes" else "Assemblée", "q": question(t), "ctx": ctx,
+            "pend": {"k": p["k"], "iso": iso, "h": p["h"], "t": t}, "voices": []}
+
+
+def link_pending(d, live):
+    """Une fois le vote annoncé passé, rattache le scrutin réel (révélé après le vote de l'utilisateur)."""
+    pe = d.get("pend")
+    if not pe or d.get("an") or not live:
+        return False
+    hi = (dt.date.fromisoformat(pe["iso"]) + dt.timedelta(days=3)).isoformat()
+    cand = [v for v in live.get("scrutins", []) if pe["iso"] <= v["iso"] <= hi]
+    if pe["k"] == "censure":
+        day = [v for v in cand if "censure" in v["type"]]
+        day = [v for v in day if v["iso"] == min(x["iso"] for x in day)] if day else []
+        ids = [v["id"] for v in day]
+    else:
+        w = words(pe["t"])
+        best = max(((len(w & words(full_title(v))) / max(1, len(w)), "solennel" in v["type"], v) for v in cand if "censure" not in v["type"]), key=lambda x: (x[0], x[1]), default=None)
+        ids = [best[2]["id"]] if best and best[0] >= 0.6 else []
+    if ids:
+        d["an"] = ids
+        return True
+    return False
+
+
 def main():
     os.makedirs(JDIR, exist_ok=True)
     allj = read_all()
@@ -130,7 +205,39 @@ def main():
     # pour ne pas remplacer une question sur laquelle des gens ont déjà voté.
     targets = ([now.date().isoformat()] if now.hour < 10 else []) + ([(now.date() + dt.timedelta(days=1)).isoformat()] if now.hour >= 18 else [])
     live = load_live()
+    today = now.date().isoformat()
     if live and "--no-auto" not in sys.argv:
+        # 1. Anticiper : une question pour chaque jour où un vote important est annoncé (jamais pour aujourd'hui après 10 h)
+        avenir = live.get("avenir") or []
+        bydate = {}
+        for p in avenir:
+            bydate.setdefault(p["iso"], []).append(p)
+        for iso, pts in sorted(bydate.items()):
+            if iso < today or (iso == today and now.hour >= 10) or iso in allj:
+                continue
+            d = make_upcoming(iso, pts)
+            if d:
+                with open(os.path.join(JDIR, iso + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(d, f, ensure_ascii=False, indent=1)
+                    f.write("\n")
+                print("Question anticipée", iso, ":", d["q"])
+        # Vote reporté ou retiré de l'ordre du jour : on retire la question anticipée encore à venir
+        for iso, e in list(allj.items()):
+            b = e.get("base") or {}
+            if b.get("origin") == "agenda" and iso > today and iso not in bydate and avenir:
+                os.remove(os.path.join(JDIR, iso + ".json"))
+                print("Question anticipée retirée (plus à l'ordre du jour)", iso)
+        allj = read_all()
+        # 2. Rattacher les votes annoncés qui ont eu lieu
+        for iso, e in allj.items():
+            for kind, d in e.items():
+                if link_pending(d, live):
+                    name = iso + (".pol" if kind == "pol" else "") + ".json"
+                    dd = {k: v for k, v in d.items() if k != "date"}
+                    with open(os.path.join(JDIR, name), "w", encoding="utf-8") as f:
+                        json.dump(dd, f, ensure_ascii=False, indent=1)
+                        f.write("\n")
+                    print("Vote rattaché", iso, d["an"])
         used = {i for e in allj.values() for d in e.values() for i in (d.get("an") or [])}
         for t in targets:
             if t in allj:

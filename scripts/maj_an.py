@@ -201,9 +201,14 @@ def build_votes(zf, known, groups, actors, dep_names):
     return out[:MAX_VOTES]
 
 
+AVENIR_JOURS = 28  # horizon des votes importants annoncés (questions du jour anticipées, scripts/jour.py)
+VOTE_RE = re.compile(r"(vote solennel|vote par scrutin public|explications de vote|vote sur la motion de censure|vote sur l'ensemble)", re.I)
+DISC_RE = re.compile(r"^(discussion|suite de la discussion)\b.*\bprojet de loi\b", re.I)
+
+
 def build_agenda(zf):
     today = dt.date.today()
-    end = today + dt.timedelta(days=7)
+    end = today + dt.timedelta(days=AVENIR_JOURS)
     days = {}
     for n, d in iter_json(zf):
         r = d.get("reunion")
@@ -228,11 +233,19 @@ def build_agenda(zf):
         if not pts:
             continue
         days.setdefault(day.isoformat(), []).append({"h": ts[11:16], "pts": pts})
-    out = []
+    out, avenir, seen = [], [], set()
     for k in sorted(days):
         day = dt.date.fromisoformat(k)
-        out.append({"iso": k, "label": f"{JOURS[day.weekday()]} {fr_date(day)}", "seances": sorted(days[k], key=lambda x: x["h"])})
-    return out
+        seances = sorted(days[k], key=lambda x: x["h"])
+        if day <= today + dt.timedelta(days=7):
+            out.append({"iso": k, "label": f"{JOURS[day.weekday()]} {fr_date(day)}", "seances": seances})
+        for s in seances:
+            for t in s["pts"]:
+                kind = "censure" if re.search(r"motion de censure", t, re.I) else "vote" if VOTE_RE.search(t) else "disc" if DISC_RE.search(t) else None
+                if kind and (k, t) not in seen:
+                    seen.add((k, t))
+                    avenir.append({"iso": k, "h": s["h"], "t": t, "k": kind})
+    return out, avenir
 
 
 MERGE_JS = r"""
@@ -275,15 +288,15 @@ def main():
     matched = max((sum(c != "-" for c in v["dv"]) for v in votes), default=0)
     log(f"{len(votes)} votes marquants nouveaux (max {matched} députés appariés sur un vote)")
     try:
-        agenda = build_agenda(fetch("Agenda.json.zip", a.local))
+        agenda, avenir = build_agenda(fetch("Agenda.json.zip", a.local))
     except Exception as e:  # l'agenda ne doit pas bloquer les votes
         log("Agenda indisponible :", e)
-        agenda = []
-    log(f"{len(agenda)} jours de séance à venir")
+        agenda, avenir = [], []
+    log(f"{len(agenda)} jours de séance cette semaine, {len(avenir)} votes ou textes importants annoncés sur {AVENIR_JOURS} jours")
 
     # « Le vote de l'actu » : le vote marquant le plus récent, en préférant un vote sur l'ensemble d'un texte ou solennel
     une = next((v["id"] for v in votes if "solennel" in v["type"] or not v["title"].startswith("Motion")), votes[0]["id"] if votes else None)
-    data = {"leg": LEG, "scrutins": votes, "agenda": agenda, "une": une,
+    data = {"leg": LEG, "scrutins": votes, "agenda": agenda, "avenir": avenir, "une": une,
             "src": "data.assemblee-nationale.fr (Licence Ouverte)"}
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     h = hashlib.sha1(body.encode()).hexdigest()[:12]

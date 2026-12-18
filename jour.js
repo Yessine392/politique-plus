@@ -38,6 +38,11 @@
 .pj-hier .pj-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);flex:1 1 220px}
 .pj-hier .pj-bar i{display:block}
 .pj-hier small{color:var(--mute)}
+.pj-avr{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--edge);text-decoration:none;color:inherit}
+.pj-avr .pj-k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;min-width:96px}
+.pj-avr .pj-hq{flex:1 1 300px;font-weight:600}
+.pj-avr .pj-go{color:var(--mute);font-size:14px}
+.pj-avr:hover .pj-hq{text-decoration:underline}
 .pj-form{max-width:720px;display:grid;gap:14px;padding:22px}
 .pj-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .pj-form input,.pj-form textarea,.pj-form select{font:inherit;font-weight:400;padding:11px 14px;border-radius:14px;border:1px solid var(--edge);background:rgba(0,0,0,.25);color:inherit}
@@ -55,6 +60,7 @@
   function badge(d) {
     if (!d || !d.jour) return '';
     if (d.origin === 'pol') return `<a class="pj-orig" href="${esc(d.polUrl || 'https://www.pol-app.fr/')}" target="_blank" rel="noopener" title="Question du jour posée le même jour sur l'application Pol"><i></i>Même question que Pol ↗</a>`;
+    if (d.origin === 'agenda') { const dt = new Date(d.jour + 'T12:00'); return `<span class="pj-orig an" title="Question préparée à l'avance d'après l'ordre du jour officiel de l'Assemblée nationale"><i></i>${(d.an || []).length ? 'Voté à l’Assemblée' : 'Vote à l’Assemblée le ' + esc(dt.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}))}</span>`; }
     if (d.origin === 'auto') return `<span class="pj-orig an" title="Question générée automatiquement à partir du dernier vote marquant de l'Assemblée nationale (open data)"><i></i>D'après un vote de l'Assemblée</span>`;
     return `<span class="pj-orig an"><i></i>Question d'actu</span>`;
   }
@@ -85,6 +91,10 @@
     return rows.map(r => r.html).join('') + (v === 'neutre' ? '' : `<p class="pj-me">${ag.length ? `Sur ce vote, vous êtes sur la même ligne que le groupe de <b>${esc(ag.join(', '))}</b>.` : `Aucun groupe de candidat n'a voté comme vous.`}</p>`);
   }
   function block(d, v) {
+    if (d && d.pend && !(d.an || []).length) {
+      const pe = d.pend, dt = new Date(pe.iso + 'T12:00');
+      return `<section class="glass pj-an"><h3>Et à l'Assemblée ?</h3><p class="sub">${pe.k === 'censure' ? 'Vote sur la censure' : pe.k === 'vote' ? 'Vote des députés' : 'Examen du texte'} prévu le ${esc(dt.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}))}${pe.h ? ' à partir de ' + esc(pe.h.replace(':', ' h ').replace(' h 00', ' h')) : ''}, d'après l'ordre du jour officiel.</p><div class="pj-lock"><span aria-hidden="true">⏳</span><span>Vous votez <b>avant les députés</b> : leur vote et celui des groupes des candidats s'afficheront ici dès qu'ils seront connus.</span></div></section>`;
+    }
     if (!d || !(d.an || []).length || !anRows(d, v).length) return '';
     const cens = (d.an || []).every(id => /censure/i.test(scr(id)?.title || ''));
     return `<section class="glass pj-an" data-pj-an="${esc(d.id)}"><h3>Et à l'Assemblée ?</h3><p class="sub">${cens ? 'Les motions de censure liées à cette question, et ce qu’en ont fait les groupes des candidats.' : 'Le vote des députés sur ce texte, et la position des groupes des candidats.'} Source : Assemblée nationale.</p><div data-pj-in>${anInner(d, v)}</div></section>`;
@@ -102,6 +112,16 @@
     const pc = k => tot ? Math.round(100 * t[k] / tot) : 0;
     const bar = tot ? `<span class="pj-bar" role="img" aria-label="${pc('pour')} % pour, ${pc('contre')} % contre"><i style="width:${100 * t.pour / tot}%;background:#34d378"></i><i style="width:${100 * t.neutre / tot}%;background:#9aa0c8"></i><i style="width:${100 * t.contre / tot}%;background:#ff2e4d"></i></span><small>${pc('pour')} % pour · ${pc('contre')} % contre · ${tot} votant${tot > 1 ? 's' : ''}</small>` : '<small>Les résultats de la communauté s’affichent avec un compte ou dans l’app Claude.</small>';
     return `<a class="glass pj-hier" href="#jour-${n}"><span class="pj-k">Résultat d'hier</span><span class="pj-hq">${esc(d.q)}</span>${bar}<small>${mv ? 'Vous : <b>' + VL[mv] + '</b>' : 'Vous n’avez pas voté · rattraper →'}</small></a>`;
+  }
+
+  /* Les prochains votes annoncés : questions déjà prêtes, à voter en avance */
+  function avenir(X) {
+    if (!X) return '';
+    const t0 = X.dateOf(X.today), list = Object.keys(P.jour || {}).filter(k => k > iso(t0)).sort().slice(0, 5)
+      .map(k => ({k, d: P.jour[k], n: X.today + Math.round((new Date(k + 'T12:00') - new Date(iso(t0) + 'T12:00')) / 864e5)}));
+    if (!list.length) return '';
+    return `<section class="glass pj-an pj-av"><h3>Les prochains débats</h3><p class="sub">Préparés d'après l'ordre du jour de l'Assemblée : votez en avance, avant les députés.</p>
+      ${list.map(({k, d, n}) => `<a class="pj-avr" href="#jour-${n}"><span class="pj-k">${esc(new Date(k + 'T12:00').toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}))}</span><span class="pj-hq">${esc(d.q)}</span><span class="pj-go">${X.mine[d.id] ? '✓ ' + VL[X.mine[d.id]] : 'Voter →'}</span></a>`).join('')}</section>`;
   }
 
   /* Saisie de la question de Pol (pour la personne qui tient le dépôt) */
@@ -149,5 +169,5 @@
   });
   new MutationObserver(() => { if (document.getElementById('pjf') && !document.getElementById('pjj').textContent) saisieBuild(); }).observe(document.documentElement, {childList: true, subtree: true});
 
-  window.PPjour = {iso, get: dt => (P.jour || {})[iso(dt)], badge, block, refresh, hier, saisie};
+  window.PPjour = {iso, get: dt => (P.jour || {})[iso(dt)], badge, block, refresh, hier, avenir, saisie};
 })();
