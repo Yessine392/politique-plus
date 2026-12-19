@@ -483,7 +483,7 @@ function asmHtml(id, f) {
     </div>
     <p class="src" style="margin:12px 0">Sur les ${rows.length} scrutins suivis : ${same} votes identiques à la majorité de son groupe, ${diff} différents, ${abs} absences ou non-votes. Source : <a href="https://datan.fr/deputes/${e(r[1])}" target="_blank" rel="noopener">fiche Datan ↗</a></p>
     <div class="glass vt"><table><thead><tr><th>Scrutin</th><th style="width:96px">Son vote</th><th style="width:96px">Son groupe</th></tr></thead><tbody>${(voted.length ? voted : rows).map(x => `<tr class="r" tabindex="0" data-goto="${x.sc.id}"><td><div class="tt">${e(x.sc.title)}</div><div class="mt">${e(x.sc.date)} · ${e(x.sc.theme)}</div></td><td><span class="cf-vb ${cls(x.v)}">${L[x.v] || x.v}</span></td><td><span class="cf-vb ${cls(x.gv)}">${L[x.gv] || '–'}</span></td></tr>`).join('')}</tbody></table></div>
-    ${voted.length < rows.length ? `<p class="src" style="margin-top:8px">Seuls les scrutins où ${id === 'lepen' ? 'elle' : 'il'} a pris part au vote sont listés. Touchez une ligne pour le détail du scrutin.</p>` : ''}`;
+    ${voted.length < rows.length ? `<p class="src" style="margin-top:8px">Seuls les scrutins où ${id === 'lepen' ? 'elle' : 'il'} a pris part au vote sont listés. Touche une ligne pour le détail du scrutin.</p>` : ''}`;
 }
 const TABS = [['parcours', 'Parcours'], ['programme', 'Programme'], ['citations', 'Citations'], ['evol', 'Évolutions'], ['videos', 'Vidéos'], ['assemblee', 'À l\'Assemblée']];
 function panel(id, t) {
@@ -539,32 +539,32 @@ const css = `
 .cf-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .cf-facts .glass{padding:14px 16px;border-radius:18px;display:flex;flex-direction:column;gap:3px}
 .cf-facts small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.cf-facts b{font:800 21px/1.2 Archivo,sans-serif}.cf-facts b.sm{font-family:inherit;font-weight:600;font-size:14.5px;line-height:1.35}
+.cf-facts b{font:800 21px/1.2 Poppins,sans-serif}.cf-facts b.sm{font-family:inherit;font-weight:600;font-size:14.5px;line-height:1.35}
 .cf-facts span{color:var(--mute);font-size:13px}
 .cf-tabs{margin-bottom:16px}.cf-tabs button[aria-pressed=true]{background:var(--c);color:#fff;border-color:transparent}
 .cf a.cf-s{color:var(--mute);text-decoration:underline;text-underline-offset:2px}.cf a.cf-s:hover{color:#fff}
 .cf-tl{list-style:none;margin:0;padding:0 0 0 6px;border-left:2px solid color-mix(in srgb,var(--c) 70%,transparent)}
 .cf-tl li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:0 0 18px 16px;position:relative}
 .cf-tl li::before{content:"";position:absolute;left:-8px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
-.cf-y{font:800 16px/1.4 Archivo,sans-serif;color:#fff}.cf-tl p{margin:0 0 4px;line-height:1.5}
+.cf-y{font:800 16px/1.4 Poppins,sans-serif;color:#fff}.cf-tl p{margin:0 0 4px;line-height:1.5}
 .cf-ptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .cf-ptools .chips{flex:1 1 420px;min-width:0}
 .cf-cmp{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
 .cf-cmp select{min-height:38px;border-radius:99px;padding:0 12px;background:var(--glass);border:1px solid var(--edge);color:#fff;font:inherit}
 .cf-cmp select option{background:#0b0e2a}
 .cf-themes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cf-themes.two{grid-template-columns:1fr}
-.cf-th{padding:18px 20px;border-radius:22px}.cf-th h4{margin:0 0 8px;font:800 17px Archivo,sans-serif;color:#fff}
+.cf-th{padding:18px 20px;border-radius:22px}.cf-th h4{margin:0 0 8px;font:800 17px Poppins,sans-serif;color:#fff}
 .cf-th ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:10px}.cf-th li{line-height:1.5}.cf-th li .src{font-size:12px;margin-top:2px}
 .cf-th li.cf-none{color:var(--mute);list-style:none;margin-left:-18px;font-style:italic}
 .cf-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cf-2>div>b{display:block;margin-bottom:6px}
-.cf-h{margin:6px 0 10px;font:800 18px Archivo,sans-serif}
+.cf-h{margin:6px 0 10px;font:800 18px Poppins,sans-serif}
 .cf-qs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
 .cf-q{margin:0;padding:20px;border-radius:22px;display:flex;flex-direction:column;gap:12px;border-left:3px solid var(--c)}
 .cf-q blockquote{margin:0;font-weight:500;font-size:17px;line-height:1.5;color:#fff}.cf-x blockquote{font-size:15.5px}
 .cf-xt{font-weight:700;color:var(--c);filter:brightness(1.5)}
 .cf-q figcaption{display:flex;flex-direction:column;gap:6px;margin-top:auto;font-size:13px;color:var(--mute)}
 .cf-cp{border:1px solid var(--edge);background:var(--glass);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}
-.cf-ev{padding:18px 20px;border-radius:22px;margin-bottom:12px}.cf-evh{display:flex;justify-content:space-between;gap:10px;align-items:center}.cf-evh h4{margin:0;font:800 18px Archivo,sans-serif}
+.cf-ev{padding:18px 20px;border-radius:22px;margin-bottom:12px}.cf-evh{display:flex;justify-content:space-between;gap:10px;align-items:center}.cf-evh h4{margin:0;font:800 18px Poppins,sans-serif}
 .cf-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
 .cf-steps li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--edge);position:relative}
 .cf-steps li.now{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
@@ -575,7 +575,7 @@ const css = `
 .cf-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:16px}
 .cf-v b{display:block;line-height:1.35}.cf-v small{color:var(--mute);font-size:12.5px}
 .cf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cf-kpis .glass{padding:14px 16px;border-radius:18px;display:flex;flex-direction:column;gap:4px}
-.cf-kpis b{font:800 24px Archivo,sans-serif}.cf-kpis small{color:var(--mute);font-size:12.5px}
+.cf-kpis b{font:800 24px Poppins,sans-serif}.cf-kpis small{color:var(--mute);font-size:12.5px}
 .cf-asm{padding:20px;border-radius:22px}.cf-asm p{margin:0 0 8px;line-height:1.5}
 .cf-vb{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.08)}
 .cf-vb.p{background:rgba(46,204,113,.2);color:#7cf0a8}.cf-vb.c{background:rgba(255,77,94,.2);color:#ff9aa5}.cf-vb.a{background:rgba(255,196,0,.18);color:#ffd866}.cf-vb.n{color:var(--mute)}

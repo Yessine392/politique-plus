@@ -76,7 +76,7 @@
         const x = s.g[g], k = cens ? (x[1] > 0 ? 'P' : '-') : (x[0] || '-'), c = C(candOf(g));
         const [lab, cl] = cens ? (k === 'P' ? ['A voté la censure', 'p'] : ['Ne l’a pas votée', 'n']) : POS[k] || POS['-'];
         const agree = v && v !== 'neutre' && ((v === 'pour' && k === 'P') || (v === 'contre' && (k === 'C' || (cens && k === '-'))));
-        return {g, c, k, html: `<div style="--c:${esc(P.groups[g].color)}"${agree ? ' class="me" title="Même position que vous"' : ''}><b>${esc(c ? c.short || c.name : g)}</b><span>${esc(g)} · <span class="${cl}">${lab}</span></span></div>`, agree};
+        return {g, c, k, html: `<div style="--c:${esc(P.groups[g].color)}"${agree ? ' class="me" title="Même position que toi"' : ''}><b>${esc(c ? c.short || c.name : g)}</b><span>${esc(g)} · <span class="${cl}">${lab}</span></span></div>`, agree};
       });
       rows.push({s, gs, html: `<div class="pj-sc"><div class="t">${esc(s.title)}</div>
         <div class="m">${esc(s.date)} · <span class="${/adopt/i.test(s.res) ? 'ok' : 'ko'}">${esc(s.res)}</span>${tot.length ? ` · ${tot[0]} pour${cens ? '' : `, ${tot[1]} contre, ${tot[2]} abstentions`}` : ''} · <a href="#votes-${esc(s.id)}">détail et hémicycle</a> · <a href="${esc(s.u || 'https://www.assemblee-nationale.fr')}" target="_blank" rel="noopener">source ↗</a></div>
@@ -86,14 +86,14 @@
   }
   function anInner(d, v) {
     const rows = anRows(d, v); if (!rows.length) return '';
-    if (!v) return `<div class="pj-lock" aria-live="polite"><span aria-hidden="true">🔒</span><span><b>Votez d'abord</b> : le vote des députés et des partis des candidats s'affiche ensuite, pour ne pas influencer votre choix.</span></div>`;
+    if (!v) return `<div class="pj-lock" aria-live="polite"><span aria-hidden="true">🔒</span><span><b>Vote d'abord</b> : le vote des députés et des partis des candidats s'affiche ensuite, pour ne pas influencer ton choix.</span></div>`;
     const ag = [...new Set(rows.flatMap(r => r.gs.filter(x => x.agree).map(x => x.c ? x.c.short || x.c.name : x.g)))];
-    return rows.map(r => r.html).join('') + (v === 'neutre' ? '' : `<p class="pj-me">${ag.length ? `Sur ce vote, vous êtes sur la même ligne que le groupe de <b>${esc(ag.join(', '))}</b>.` : `Aucun groupe de candidat n'a voté comme vous.`}</p>`);
+    return rows.map(r => r.html).join('') + (v === 'neutre' ? '' : `<p class="pj-me">${ag.length ? `Sur ce vote, tu es sur la même ligne que le groupe de <b>${esc(ag.join(', '))}</b>.` : `Aucun groupe de candidat n'a voté comme toi.`}</p>`);
   }
   function block(d, v) {
     if (d && d.pend && !(d.an || []).length) {
       const pe = d.pend, dt = new Date(pe.iso + 'T12:00');
-      return `<section class="glass pj-an"><h3>Et à l'Assemblée ?</h3><p class="sub">${pe.k === 'censure' ? 'Vote sur la censure' : pe.k === 'vote' ? 'Vote des députés' : 'Examen du texte'} prévu le ${esc(dt.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}))}${pe.h ? ' à partir de ' + esc(pe.h.replace(':', ' h ').replace(' h 00', ' h')) : ''}, d'après l'ordre du jour officiel.</p><div class="pj-lock"><span aria-hidden="true">⏳</span><span>Vous votez <b>avant les députés</b> : leur vote et celui des groupes des candidats s'afficheront ici dès qu'ils seront connus.</span></div></section>`;
+      return `<section class="glass pj-an"><h3>Et à l'Assemblée ?</h3><p class="sub">${pe.k === 'censure' ? 'Vote sur la censure' : pe.k === 'vote' ? 'Vote des députés' : 'Examen du texte'} prévu le ${esc(dt.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}))}${pe.h ? ' à partir de ' + esc(pe.h.replace(':', ' h ').replace(' h 00', ' h')) : ''}, d'après l'ordre du jour officiel.</p><div class="pj-lock"><span aria-hidden="true">⏳</span><span>Tu votes <b>avant les députés</b> : leur vote et celui des groupes des candidats s'afficheront ici dès qu'ils seront connus.</span></div></section>`;
     }
     if (!d || !(d.an || []).length || !anRows(d, v).length) return '';
     const cens = (d.an || []).every(id => /censure/i.test(scr(id)?.title || ''));
@@ -110,8 +110,8 @@
     const d = X.debateFor(n), t = X.shared?.[d.id], mv = X.mine[d.id];
     const tot = t ? t.pour + t.contre + t.neutre : 0;
     const pc = k => tot ? Math.round(100 * t[k] / tot) : 0;
-    const bar = tot ? `<span class="pj-bar" role="img" aria-label="${pc('pour')} % pour, ${pc('contre')} % contre"><i style="width:${100 * t.pour / tot}%;background:#34d378"></i><i style="width:${100 * t.neutre / tot}%;background:#9aa0c8"></i><i style="width:${100 * t.contre / tot}%;background:#ff2e4d"></i></span><small>${pc('pour')} % pour · ${pc('contre')} % contre · ${tot} votant${tot > 1 ? 's' : ''}</small>` : '<small>Les résultats de la communauté s’affichent avec un compte ou dans l’app Claude.</small>';
-    return `<a class="glass pj-hier" href="#jour-${n}"><span class="pj-k">Résultat d'hier</span><span class="pj-hq">${esc(d.q)}</span>${bar}<small>${mv ? 'Vous : <b>' + VL[mv] + '</b>' : 'Vous n’avez pas voté · rattraper →'}</small></a>`;
+    const bar = tot ? `<span class="pj-bar" role="img" aria-label="${pc('pour')} % pour, ${pc('contre')} % contre"><i style="width:${100 * t.pour / tot}%;background:#3C3CEF"></i><i style="width:${100 * t.neutre / tot}%;background:#9aa0c8"></i><i style="width:${100 * t.contre / tot}%;background:#E0281E"></i></span><small>${pc('pour')} % pour · ${pc('contre')} % contre · ${tot} votant${tot > 1 ? 's' : ''}</small>` : '<small>Les résultats de tous les votants s’affichent quand tu es connecté.</small>';
+    return `<a class="glass pj-hier" href="#jour-${n}"><span class="pj-k">Résultat d'hier</span><span class="pj-hq">${esc(d.q)}</span>${bar}<small>${mv ? 'Toi : <b>' + VL[mv] + '</b>' : 'Tu n’as pas voté · rattraper →'}</small></a>`;
   }
 
   /* Les prochains votes annoncés : questions déjà prêtes, à voter en avance */

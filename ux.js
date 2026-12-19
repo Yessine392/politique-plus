@@ -17,12 +17,12 @@ if (!has('link[rel=apple-touch-icon]')) add('link', {rel: 'apple-touch-icon', hr
 [['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-status-bar-style', 'black-translucent'], ['apple-mobile-web-app-title', 'Politique+']]
   .forEach(([n, c]) => { if (!has(`meta[name="${n}"]`)) add('meta', {name: n, content: c}); });
 if (!has('meta[name=description]')) add('meta', {name: 'description', content: 'Un débat politique par jour : vote, compare avec les citations sourcées des candidats à la présidentielle 2027 et avec les votes réels de l’Assemblée.'});
-const themeMeta = head.querySelector('meta[name=theme-color]') || add('meta', {name: 'theme-color', content: '#05071a'});
+const themeMeta = head.querySelector('meta[name=theme-color]') || add('meta', {name: 'theme-color', content: '#121212'});
 
 /* ---------- thème clair : dérivé automatiquement de la feuille sombre ----------
    Les couleurs neutres (blancs, gris bleutés, fonds sombres) sont inversées en luminosité vers une palette encre/papier ;
    les couleurs franches (partis, pour/contre, accents) sont conservées. :where() garde la spécificité d'origine. */
-const INK = [13, 16, 48], PAPER = [246, 247, 252];
+const INK = [17, 17, 17], PAPER = [253, 244, 223]; // encre et papier de la refonte
 const PROP = /^(color|background-color|background-image|border-(top|right|bottom|left)-color|box-shadow|fill|stroke|outline-color|text-shadow|caret-color|text-decoration-color|--)/;
 function conv(r, g, b) {
   if (Math.max(r, g, b) - Math.min(r, g, b) > 70) return null;
@@ -65,17 +65,17 @@ function walk(rules, out) {
   }
 }
 const EXTRA = `
-html.light{color-scheme:light;--mute:#4a4e6c}
+html.light{color-scheme:light;--mute:#4a4a4a}
 html.light .aura i{opacity:.2!important;filter:blur(110px)}
 html.light .aura:after{opacity:.35}
-html.light [fill="#fff"],html.light [fill="white"],html.light [fill="#f3f4ff"]{fill:#0d1030}
-html.light [stroke="#fff"]{stroke:#0d1030}
-html.light [stroke^="rgba(255,255,255"]{stroke:rgba(13,16,48,.18)}
-html.light [fill^="rgba(255,255,255"]{fill:rgba(13,16,48,.1)}
+html.light [fill="#fff"],html.light [fill="white"],html.light [fill="#f3f4ff"]{fill:#111}
+html.light [stroke="#fff"]{stroke:#111}
+html.light [stroke^="rgba(255,255,255"]{stroke:rgba(17,17,17,.18)}
+html.light [fill^="rgba(255,255,255"]{fill:rgba(17,17,17,.1)}
 html.light .seat,html.light .hemi circle{stroke:none}
 html.light .av,html.light .dav{color:#fff}
 html.light b[style="color:#fff"],html.light span[style="color:#fff"]{color:var(--ink)!important}
-html.light [style="background:rgba(255,255,255,.04)"]{background:rgba(13,16,48,.04)!important}
+html.light [style="background:rgba(255,255,255,.04)"]{background:rgba(17,17,17,.04)!important}
 `;
 let lightEl = null;
 function buildLight() {
@@ -93,7 +93,7 @@ function applyTheme(t, save) {
   theme = t;
   if (t === 'light') buildLight();
   root.classList.toggle('light', t === 'light');
-  themeMeta.setAttribute('content', t === 'light' ? '#f6f7fc' : '#05071a');
+  themeMeta.setAttribute('content', t === 'light' ? '#FDF4DF' : '#121212');
   if (save) set(KT, t);
   const b = document.getElementById('thm');
   if (b) { const l = t === 'light'; b.setAttribute('aria-pressed', l); b.setAttribute('aria-label', l ? 'Passer en mode sombre' : 'Passer en mode clair'); b.title = b.getAttribute('aria-label'); b.innerHTML = l ? ICON_MOON : ICON_SUN; }
@@ -119,11 +119,11 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .uxfoot button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:13px}
 #onb{border:0;padding:0;background:none;color:var(--ink);max-width:min(480px,calc(100vw - 24px));width:100%;overflow:visible}
 #onb::backdrop{background:rgba(3,4,16,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-html.light #onb::backdrop{background:rgba(13,16,48,.25)}
+html.light #onb::backdrop{background:rgba(17,17,17,.25)}
 #onb .ob{position:relative;padding:30px 28px 22px;border-radius:30px;border:1px solid var(--edge);background:linear-gradient(160deg,color-mix(in srgb,var(--bg) 88%,#2f5bff),var(--bg) 55%,color-mix(in srgb,var(--bg) 85%,#ff2e4d));box-shadow:0 40px 120px -30px rgba(0,0,0,.6);animation:obin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes obin{from{opacity:0;transform:translateY(24px) scale(.97)}}
 #onb .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:var(--glass);border:1px solid var(--edge);margin-bottom:16px}
-#onb h2{font:800 27px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+#onb h2{font:800 27px/1.1 Poppins,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
 #onb p{margin:0;color:var(--mute);font-size:16px;line-height:1.55}
 #onb .dots{display:flex;gap:6px;margin:22px 0 18px}#onb .dots i{height:6px;width:6px;border-radius:9px;background:var(--edge);transition:width .3s}#onb .dots i.on{width:22px;background:var(--ink)}
 #onb .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -186,6 +186,15 @@ function openOnboarding() {
   if (!ob.showModal) return;
   lastFocus = document.activeElement; step = 0; obRender(); if (!ob.open) ob.showModal(); ob.querySelector('.go').focus();
 }
+function welcome() {
+  if (document.getElementById('pp-hi')) return;
+  const b = document.createElement('div'); b.id = 'pp-hi'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Bienvenue');
+  b.innerHTML = '<p><b>Nouveau ?</b> Une question par jour : vote en un clic, puis compare avec les candidats et les députés.</p><button type="button" data-hi="how">Comment ça marche</button><button type="button" data-hi="x" aria-label="Fermer le message de bienvenue">✕</button>';
+  const done = () => { set(KO, '1'); b.remove(); };
+  b.addEventListener('click', e => { const a = e.target.closest('[data-hi]')?.dataset.hi; if (!a) return; done(); if (a === 'how') openOnboarding(); });
+  document.body.appendChild(b);
+  document.getElementById('app')?.addEventListener('click', e => { if (e.target.closest('[data-vote]')) done(); });
+}
 function closeOnboarding() { if (ob?.open) ob.close(); set(KO, '1'); }
 
 /* ---------- partage du vote en image ---------- */
@@ -200,17 +209,17 @@ async function voteImage() {
   x.fillStyle = '#05071a'; x.fillRect(0, 0, W, H);
   const blob = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col + 'bb'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
   blob(120, 100, 720, '#2f5bff'); blob(W, H - 80, 700, '#ff2e4d'); blob(W * .3, H, 520, '#5a2bff');
-  x.fillStyle = '#fff'; x.font = '900 46px Archivo, sans-serif'; x.fillText('Politique', 80, 112); const pw = x.measureText('Politique').width; x.fillStyle = '#ff2e4d'; x.fillText('+', 82 + pw, 112);
+  x.fillStyle = '#fff'; x.font = '900 46px Poppins, sans-serif'; x.fillText('Politique', 80, 112); const pw = x.measureText('Politique').width; x.fillStyle = '#ff2e4d'; x.fillText('+', 82 + pw, 112);
   x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 26px Inter, sans-serif'; x.textAlign = 'right';
   x.fillText('Débat du ' + P.dateOf(P.today).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}), W - 80, 106); x.textAlign = 'left';
   x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '700 24px Inter, sans-serif'; x.fillText((d.theme || '').toUpperCase(), 80, 250);
   let fs = 76, lines; const q = d.q;
-  do { x.font = `800 ${fs}px Archivo, sans-serif`; lines = wrapLines(x, q, W - 160); fs -= 3; } while (lines.length * fs * 1.15 > 430 && fs > 38);
+  do { x.font = `800 ${fs}px Poppins, sans-serif`; lines = wrapLines(x, q, W - 160); fs -= 3; } while (lines.length * fs * 1.15 > 430 && fs > 38);
   fs += 3; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, 80, 330 + i * fs * 1.12));
   const y0 = 330 + lines.length * fs * 1.12 + 70;
   const col = v === 'pour' ? '#34d378' : v === 'contre' ? '#ff2e4d' : '#a3a8cc';
   x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '600 30px Inter, sans-serif'; x.fillText('Mon vote', 80, y0);
-  x.font = '900 120px Archivo, sans-serif'; x.fillStyle = col; x.fillText(P.VL[v].toUpperCase(), 76, y0 + 120);
+  x.font = '900 120px Poppins, sans-serif'; x.fillStyle = col; x.fillText(P.VL[v].toUpperCase(), 76, y0 + 120);
   const t = P.shared && P.shared[d.id];
   if (t) {
     const n = t.pour + t.contre + t.neutre || 1, pp = Math.round(100 * t.pour / n), pc = Math.round(100 * t.contre / n), by = y0 + 200, bw = W - 160;
@@ -220,7 +229,7 @@ async function voteImage() {
     x.font = '700 30px Inter, sans-serif'; x.fillStyle = '#fff'; x.fillText(`Pour ${pp} %`, 80, by + 72); x.textAlign = 'right'; x.fillText(`Contre ${pc} %`, W - 80, by + 72); x.textAlign = 'left';
     x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '500 24px Inter, sans-serif'; x.fillText(`${n} participant${n > 1 ? 's' : ''} sur Politique+`, 80, by + 112);
   }
-  x.fillStyle = '#fff'; x.font = '800 44px Archivo, sans-serif'; x.fillText('Et toi, tu votes quoi ?', 80, H - 120);
+  x.fillStyle = '#fff'; x.font = '800 44px Poppins, sans-serif'; x.fillText('Et toi, tu votes quoi ?', 80, H - 120);
   const host = /claude|localhost|^$/.test(location.hostname) ? '' : location.hostname;
   x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '500 26px Inter, sans-serif'; x.fillText(host ? host : 'Un débat par jour, des citations sourcées', 80, H - 70);
   const data = await new Promise(r => cv.toBlob(r, 'image/png'));
@@ -272,8 +281,12 @@ function ready() {
     addEventListener('hashchange', () => { nav = true; });
     new MutationObserver(() => {
       syncShare(app);
+      // chaque vue a un titre de niveau 1 (lecteurs d'écran) : à défaut de <h1>, le premier <h2> en tient lieu
+      if (!app.querySelector('h1, [aria-level="1"]')) { const h2 = app.querySelector('h2'); if (h2) { h2.setAttribute('role', 'heading'); h2.setAttribute('aria-level', '1'); } }
       const h = app.querySelector('h1, h2');
       const label = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+      const pz = location.hash.startsWith('#presidentielle') ? app.querySelector('[data-pz-tab][aria-pressed="true"],[data-pz-tab][aria-selected="true"]')?.textContent.trim() : '';
+      if (pz) { document.title = pz + ' · Présidentielle 2027 · Politique+'; } else
       document.title = label ? (label.length > 70 ? label.slice(0, 68) + '…' : label) + ' · Politique+' : 'Politique+';
       if (nav && h) { nav = false; if (!app.contains(document.activeElement) || document.activeElement === app) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); } }
     }).observe(app, {childList: true});
@@ -282,7 +295,8 @@ function ready() {
   }
   if (!get(KO) && !forced) {
     let voted = false; try { voted = Object.keys(JSON.parse(localStorage.getItem('politiqueplus.votes.v1') || '{}')).length > 0; } catch (e) {}
-    if (voted) set(KO, '1'); else setTimeout(openOnboarding, 900);
+    // plus de fenêtre qui bloque le vote : un bandeau d'une ligne, seulement sur l'accueil (pas sur un lien partagé)
+    if (voted) set(KO, '1'); else if (/^#?(aujourdhui)?$/.test(location.hash)) setTimeout(welcome, 600);
   }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();

@@ -54,7 +54,7 @@ window.PP=window.PP||{};window.PP.europe={"updated":"16 décembre 2026","meps":[
     if (ePick != null) {
       const i = ePick, m = E.meps[i], rows = E.votes.map(v => [v, ...ePos(v, i)]).filter(r => r[1] !== '-');
       const ag = FCAND.map(k => { let s = 0, t = 0; rows.forEach(([v, p]) => { const mj = fMaj(v, k); if (!mj || mj === 'N' || p === 'N') return; t++; if (mj === p) s++; }); return [k, t ? Math.round(100 * s / t) : null]; }).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
-      card = `<div class="glass" style="padding:20px;border-radius:22px;margin-top:12px" id="euc"><div class="hwh"><h3 style="margin:0;font:800 22px Archivo,sans-serif">${esc(m[0])}</h3><span class="gtag" style="--c:${fCol(m[1])}">${esc(fName(m[1]))} · ${esc(eName(m[2]))}</span></div>
+      card = `<div class="glass" style="padding:20px;border-radius:22px;margin-top:12px" id="euc"><div class="hwh"><h3 style="margin:0;font:800 22px Poppins,sans-serif">${esc(m[0])}</h3><span class="gtag" style="--c:${fCol(m[1])}">${esc(fName(m[1]))} · ${esc(eName(m[2]))}</span></div>
         <p class="src" style="margin:6px 0 12px">Présent sur ${rows.length} des ${E.votes.length} votes retenus. Accord avec la majorité des délégations des candidats :</p>
         ${ag.map(([k, p]) => `<div class="gb"><b>${esc(fLab(k))}</b><span class="bar"><i style="width:${p}%;background:${fCol(k)}"></i></span><small>${p} %</small></div>`).join('')}
         <div class="dvl" style="margin-top:12px">${rows.map(([v, p]) => `<a href="${esc(v.u)}" target="_blank" rel="noopener">${X.pill(p)}<span><b>${esc(v.title)}</b><br><small class="src">${esc(X.fdate(v.ts))} · ${v.res}</small></span></a>`).join('')}</div>
@@ -79,10 +79,10 @@ window.PP=window.PP||{};window.PP.europe={"updated":"16 décembre 2026","meps":[
       </tbody></table></div>
       <p class="src" style="margin-top:12px;line-height:1.5">Source : HowTheyVote.eu, qui reprend les résultats officiels des votes par appel nominal du Parlement européen ; résumés traduits des communiqués et fiches du Parlement. Relevé du ${esc(E.updated)}. La barre sous chaque titre montre le résultat de l’ensemble du Parlement (720 élus).</p>
       <div id="eum">${X.mirror(eMy, E.votes, FO.filter(k => k !== 'DIV'), fMaj, fLab, fCol)}</div>
-      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Qui vote avec qui à Strasbourg ?</h3>
+      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Poppins,sans-serif">Qui vote avec qui à Strasbourg ?</h3>
       <p class="src rv" style="margin:0 0 12px;line-height:1.5">Part des ${E.votes.length} votes retenus où deux partis français ont adopté la même position majoritaire (calcul Politique+). Vert : souvent d’accord ; rouge : rarement.</p>
       ${X.matrix(['LFI', 'ECO', 'PS', 'PP', 'REN', 'MODEM', 'HOR', 'LR', 'IDL', 'RN'], E.votes, fMaj, fLab, fCol)}
-      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Suivre un eurodéputé</h3>
+      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Poppins,sans-serif">Suivre un eurodéputé</h3>
       <p class="src rv" style="margin:0 0 4px">Tapez un nom (par exemple Glucksmann, Bardella, Aubry) ou touchez un point de l’hémicycle.</p>
       <div class="tools">${X.searchBox('eun', 'Nom d’un eurodéputé français', eNQ)}</div><div id="eur">${ePerson()}</div>
     </section>`;

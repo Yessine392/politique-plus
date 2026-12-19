@@ -95,7 +95,7 @@ function parse(h) {
 }
 
 function picker(sel) {
-  return `<div class="dz-pick glass"><div class="dz-pt"><b>Choisissez 2 ou 3 candidats</b><small>${sel.length} / 3 sélectionnés</small></div>
+  return `<div class="dz-pick glass"><div class="dz-pt"><b>Choisis 2 ou 3 candidats</b><small>${sel.length} / 3 sélectionnés</small></div>
     <div class="dz-pc" role="group" aria-label="Candidats à comparer">${D.candidates.map(c => { const on = sel.includes(c.id), dis = !on && sel.length >= 3; return `<button data-dz="tog" data-c="${c.id}" aria-pressed="${on}"${dis ? ' aria-disabled="true"' : ''} style="--c:${col(c.id)}">${av(c)}<span>${esc(c.short)}</span></button>`; }).join('')}</div>
     <div class="dz-pa"><button class="btn" data-dz="share">Partager ce face-à-face</button><a class="btn" href="#comparer">Carte par thème</a></div></div>`;
 }
@@ -152,11 +152,11 @@ function compass(sel) {
   const f = st.bx, shown = rows.filter(r => f === 'all' || (f === 'diff' ? r.gap != null && r.gap >= 2 : f === 'same' ? r.gap != null && r.gap < 1 : true));
   const myRes = hasMe ? B.results(me, myBx().w || {}) : null;
   return `<div class="dz-agree">${ps.map(({a, b, r}) => `<div class="glass"><div class="dz-ring" style="--p:${r ? r.pct : 0};--ca:${col(a)};--cb:${col(b)}"><b>${r ? r.pct + ' %' : '–'}</b></div><div><b>${esc(nm(a))} et ${esc(nm(b))}</b><small>${r ? `d'accord en moyenne sur ${r.n} des ${B.QS.length} questions de la boussole où les deux ont une position` : 'Pas assez de positions communes'}</small></div></div>`).join('')}
-    ${myRes ? `<div class="glass dz-me"><b>Et vous ?</b>${sel.map(id => { const x = myRes.cands.find(r => r.c.id === id); return `<span style="--c:${col(id)}"><i></i>${esc(nm(id))} <b>${x?.pct != null ? x.pct + ' %' : '–'}</b></span>`; }).join('')}<small>Accord avec vos réponses à la <a href="#boussole">boussole</a>.</small></div>` : `<div class="glass dz-me"><b>Et vous ?</b><small>Répondez à la <a href="#boussole">boussole</a> pour vous placer sur chaque ligne ci-dessous.</small></div>`}
+    ${myRes ? `<div class="glass dz-me"><b>Et toi ?</b>${sel.map(id => { const x = myRes.cands.find(r => r.c.id === id); return `<span style="--c:${col(id)}"><i></i>${esc(nm(id))} <b>${x?.pct != null ? x.pct + ' %' : '–'}</b></span>`; }).join('')}<small>Accord avec tes réponses à la <a href="#boussole">boussole</a>.</small></div>` : `<div class="glass dz-me"><b>Et toi ?</b><small>Réponds à la <a href="#boussole">boussole</a> pour te placer sur chaque ligne ci-dessous.</small></div>`}
   </div>
   <div class="chips dz-f" role="group" aria-label="Filtrer les questions">${[['all', 'Toutes'], ['diff', 'Où ils s’opposent'], ['same', 'Où ils s’accordent']].map(([k, l]) => `<button data-dz="bx" data-v="${k}" aria-pressed="${f === k}">${l} (${rows.filter(r => k === 'all' || (k === 'diff' ? r.gap != null && r.gap >= 2 : r.gap != null && r.gap < 1)).length})</button>`).join('')}</div>
   <div class="dz-qs">${shown.map(({q, vs}) => `<details class="glass dz-q"><summary><div class="dz-qt"><small>${esc(q.th)}</small><span>${esc(q.t)}</span></div>
-      <div class="dz-scale" aria-hidden="true"><span class="dz-ax"></span>${vs.map((p, i) => p?.v != null ? `<span class="dz-dot" style="left:${pos(p.v)};--c:${col(sel[i])};--o:${i};--h:${(sel.length - 1) / 2}">${esc(C[sel[i]].ini)}</span>` : '').join('')}${me[q.id] != null ? `<span class="dz-you" style="left:${pos(me[q.id])}">Vous</span>` : ''}<span class="dz-l">D'accord</span><span class="dz-r">Contre</span></div>
+      <div class="dz-scale" aria-hidden="true"><span class="dz-ax"></span>${vs.map((p, i) => p?.v != null ? `<span class="dz-dot" style="left:${pos(p.v)};--c:${col(sel[i])};--o:${i};--h:${(sel.length - 1) / 2}">${esc(C[sel[i]].ini)}</span>` : '').join('')}${me[q.id] != null ? `<span class="dz-you" style="left:${pos(me[q.id])}">Toi</span>` : ''}<span class="dz-l">D'accord</span><span class="dz-r">Contre</span></div>
       <span class="sr">${sel.map((id, i) => `${nm(id)} : ${vs[i]?.v != null ? lab(vs[i].v) : 'non référencé'}`).join(' ; ')}</span></summary>
       <div class="dz-qb" ${colsStyle(sel.length)}>${sel.map((id, i) => { const p = vs[i]; const qt = p?.qt; return `<div style="--c:${col(id)}"><b>${esc(nm(id))}</b> <span class="dz-tag">${p?.v != null ? (p.k === 'grp' ? '≈ ' : '') + lab(p.v) : p?.k === 'autre' ? 'Autre piste' : '–'}</span>${qt ? `<q>${esc(qt.t.length > 240 ? qt.t.slice(0, 237) + '…' : qt.t)}</q>` : p?.k === 'prog' && p.p ? `<p>${esc(p.p.t)}</p>` : ''}<div class="src">${basis(p)}</div></div>`; }).join('')}</div></details>`).join('') || '<p class="src">Aucune question dans ce filtre.</p>'}</div>
   <p class="src" style="margin-top:10px">Position retenue : citation tranchée, sinon programme, sinon vote de son groupe à l'Assemblée (marqué ≈). Méthode détaillée dans la <a href="#boussole">boussole</a>. Le pourcentage d'accord compare deux positions sur une échelle de 5 crans.</p>`;
@@ -176,7 +176,7 @@ function assembly(sel) {
   <div class="glass dz-tbl"><table><thead><tr><th>Scrutin</th>${withG.map(id => `<th style="--c:${col(id)}">${esc(nm(id))}<small>${esc(GOF[id])}</small></th>`).join('')}</tr></thead>
     <tbody>${lim.map(sc => `<tr><td><a href="#votes-${esc(sc.id)}">${esc(sc.title)}</a><small>${esc(sc.date)} · ${esc(sc.theme)} · <span class="${sc.res === 'Adopté' ? 'ok' : 'ko'}">${esc(sc.res)}</span></small></td>${withG.map(id => { const x = sc.g?.[GOF[id]]; const p = x?.[0] || '-'; return `<td><span class="dz-v ${p}">${GL[p] || p}</span>${x && x[1] + x[2] + x[3] ? `<small>${x[1]}·${x[2]}·${x[3]}</small>` : ''}</td>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${withG.length + 1}" class="src">Aucun scrutin dans ce filtre.</td></tr>`}</tbody></table></div>
   ${list.length > 10 ? `<button class="btn dz-all" data-dz="scall">${st.scAll ? 'Réduire' : `Voir les ${list.length} scrutins`}</button>` : ''}
-  <p class="src" style="margin-top:10px">Position majoritaire de chaque groupe et décompte pour · abstention · contre, d'après <a href="https://datan.fr/votes/decryptes" target="_blank" rel="noopener">Datan</a>. Touchez un scrutin pour le détail et l'hémicycle.</p>
+  <p class="src" style="margin-top:10px">Position majoritaire de chaque groupe et décompte pour · abstention · contre, d'après <a href="https://datan.fr/votes/decryptes" target="_blank" rel="noopener">Datan</a>. Touche un scrutin pour le détail et l'hémicycle.</p>
   ${LV.length ? `<h3 class="dz-h3">Sur les grands sujets (Leurs Votes)</h3><div class="dz-lv">${LV.map(l => `<div class="glass"><a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b></a><small>${esc(l.sub || '')} · ${l.n} votes</small>${withG.map(id => { const x = l.v?.[GOF[id]]; return x ? `<div class="dz-lvr" style="--c:${col(id)}"><span>${esc(nm(id))}</span><span class="dz-bar"><i style="width:${x[0]}%"></i></span><b>${x[0]} %</b></div>` : ''; }).join('')}</div>`).join('')}</div>
   <p class="src" style="margin-top:10px">Part des votes favorables du groupe sur l'ensemble des scrutins du sujet, d'après <a href="https://www.leurs-votes.fr/" target="_blank" rel="noopener">Leurs Votes</a>.</p>` : ''}`;
 }
@@ -219,7 +219,7 @@ function view(h) {
     ${heads(sel)}
     ${sec('bref', 'En bref', '', cards(sel))}
     ${sec('t2', 'Si c’était le second tour', 'Les sondages qui ont testé ces duels.', second(sel))}
-    ${sec('bx', 'Accords et désaccords', 'Leurs positions sur les questions de la boussole. Touchez une question pour voir d’où vient chaque position.', compass(sel))}
+    ${sec('bx', 'Accords et désaccords', 'Leurs positions sur les questions de la boussole. Touche une question pour voir d’où vient chaque position.', compass(sel))}
     ${sec('an', 'Ce que leurs groupes votent', 'Les votes de leurs partis à l’Assemblée nationale.', assembly(sel))}
     ${sec('deb', 'Sur les débats du jour', 'Ce qu’ils ont dit sur les mêmes questions.', debates(sel))}
     ${sec('prog', 'Programmes, thème par thème', '', programmes(sel))}
@@ -263,7 +263,7 @@ document.addEventListener('click', ev => {
 function teaser() {
   const sel = (st.sel || []).filter(x => C[x]).slice(0, 3); const s = sel.length >= 2 ? sel : ['lepen', 'melenchon'];
   const sugg = [['lepen', 'melenchon'], ['lepen', 'lisnard'], ['philippe', 'glucksmann'], ['attal', 'philippe', 'retailleau']];
-  return `<a class="glass dz-teaser" href="#comparer-${s.join('-')}"><span class="dz-tav">${s.map(id => av(C[id])).join('')}</span><span><b>Face-à-face</b><small>Choisissez 2 ou 3 candidats et comparez tout, côte à côte : sondages, accords, votes, citations, programmes.</small></span><span class="dz-go">Comparer →</span></a>
+  return `<a class="glass dz-teaser" href="#comparer-${s.join('-')}"><span class="dz-tav">${s.map(id => av(C[id])).join('')}</span><span><b>Face-à-face</b><small>Choisis 2 ou 3 candidats et compare tout, côte à côte : sondages, accords, votes, citations, programmes.</small></span><span class="dz-go">Comparer →</span></a>
   <div class="dz-sugg">${sugg.map(p => `<a href="#comparer-${p.join('-')}">${p.map(nm).join(' / ')}</a>`).join('')}</div>`;
 }
 
@@ -285,9 +285,9 @@ const css = `
 .dz-sec{scroll-margin-top:120px}
 .dz-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .dz-card{padding:18px;border-radius:22px;display:flex;flex-direction:column;gap:14px;border-top:3px solid var(--c)}
-.dz-who{display:flex;gap:12px;align-items:center}.dz-who b{display:block;font:800 19px/1.15 Archivo,sans-serif}.dz-who small{color:var(--mute);font-size:13px}
+.dz-who{display:flex;gap:12px;align-items:center}.dz-who b{display:block;font:800 19px/1.15 Poppins,sans-serif}.dz-who small{color:var(--mute);font-size:13px}
 .dz-poll{display:grid;gap:6px}.dz-poll small{color:var(--mute);font-size:12.5px}
-.dz-big{font:800 38px/1 Archivo,sans-serif;color:var(--c)}.dz-big small{font-size:18px;color:var(--c)}
+.dz-big{font:800 38px/1 Poppins,sans-serif;color:var(--c)}.dz-big small{font-size:18px;color:var(--c)}
 .dz-dl{font-size:12.5px;font-weight:700;margin-left:8px}.dz-dl.up{color:#6ff0a6}.dz-dl.dn{color:#ff8a9b}
 .dz-bar{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.dz-bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
 .dz-facts{margin:0;display:grid;gap:8px}.dz-facts div{display:grid;gap:1px}.dz-facts dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.dz-facts dd{margin:0;font-size:14px}
@@ -303,7 +303,7 @@ const css = `
 .dz-agree>.glass{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px}
 .dz-agree small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
 .dz-ring{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ca) 0 calc(var(--p)*1%/2),var(--cb) 0 calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
-.dz-ring b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--bg,#0a0d24);font:800 14px Archivo,sans-serif}
+.dz-ring b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--bg,#0a0d24);font:800 14px Poppins,sans-serif}
 .dz-me{flex-wrap:wrap;gap:8px 14px!important}.dz-me>b{width:100%}.dz-me span{display:inline-flex;align-items:center;gap:6px;font-size:14px}.dz-me span i{width:10px;height:10px;border-radius:50%;background:var(--c)}.dz-me small{width:100%}
 .dz-f{margin:0 0 12px}
 .dz-qs{display:grid;gap:8px}
@@ -313,7 +313,7 @@ const css = `
 .dz-qt small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}.dz-qt span{font-size:14.5px;line-height:1.35}
 .dz-scale{position:relative;height:60px;margin:0 62px 0 66px}
 .dz-ax{position:absolute;left:0;right:0;top:28px;height:4px;border-radius:4px;background:linear-gradient(90deg,#34d378,#a3a8cc 50%,#ff4d6a);opacity:.55}
-.dz-dot{position:absolute;top:30px;transform:translate(-50%,-50%) translateY(calc((var(--o) - var(--h)) * 19px));width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 8.5px Archivo,sans-serif;color:#fff;background:var(--c);border:2px solid rgba(5,7,26,.85);box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+.dz-dot{position:absolute;top:30px;transform:translate(-50%,-50%) translateY(calc((var(--o) - var(--h)) * 19px));width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 8.5px Poppins,sans-serif;color:#fff;background:var(--c);border:2px solid rgba(5,7,26,.85);box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
 .dz-you{position:absolute;top:0;transform:translateX(-50%);font-size:10px;font-weight:800;color:#05071a;background:#f3f4ff;border-radius:6px;padding:0 5px;line-height:15px}
 .dz-l,.dz-r{position:absolute;top:22px;font-size:11px;color:var(--mute)}.dz-l{right:calc(100% + 16px)}.dz-r{left:calc(100% + 16px)}
 .dz-qb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;padding:4px 16px 16px;border-top:1px solid var(--edge);padding-top:12px}
@@ -333,14 +333,14 @@ const css = `
 .dz-v{display:inline-block;min-width:58px;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);color:var(--mute)}
 .dz-v.P{background:rgba(52,211,120,.18);color:#6ff0a6}.dz-v.C{background:rgba(255,46,77,.2);color:#ff8a9b}.dz-v.A{background:rgba(163,168,204,.18);color:#c9cdef}
 .dz-all{margin-top:10px;min-height:40px;font-size:14px}
-.dz-h3{font:800 20px Archivo,sans-serif;margin:26px 0 12px}
+.dz-h3{font:800 20px Poppins,sans-serif;margin:26px 0 12px}
 .dz-lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .dz-lv>.glass{padding:14px 16px;border-radius:18px;display:grid;gap:6px}
 .dz-lv a{color:inherit;text-decoration:none}.dz-lv small{color:var(--mute);font-size:12px}
 .dz-lvr{display:grid;grid-template-columns:70px 1fr 42px;gap:8px;align-items:center;font-size:13px}.dz-lvr b{text-align:right}
 .dz-debs{display:grid;gap:12px}
 .dz-deb{padding:18px;border-radius:22px;display:grid;gap:14px}
-.dz-deb header small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}.dz-deb header b{font:800 18px/1.3 Archivo,sans-serif}
+.dz-deb header small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}.dz-deb header b{font:800 18px/1.3 Poppins,sans-serif}
 .dz-vc{display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--c);padding-left:12px}
 .dz-vh{display:flex;align-items:center;gap:8px}.dz-vc .tag{margin-left:0}
 .dz-vc blockquote{margin:0;font-size:14px;line-height:1.5;color:#e6e8ff}
@@ -349,7 +349,7 @@ const css = `
 .dz .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .dz-teaser{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:22px;text-decoration:none;color:inherit;margin-bottom:10px;transition:transform .2s}
 .dz-teaser:hover{transform:translateY(-2px)}
-.dz-teaser b{display:block;font:800 19px Archivo,sans-serif}.dz-teaser small{color:var(--mute);font-size:13.5px}
+.dz-teaser b{display:block;font:800 19px Poppins,sans-serif}.dz-teaser small{color:var(--mute);font-size:13.5px}
 .dz-tav{display:flex;flex:none}.dz-tav .av+.av{margin-left:-12px}
 .dz-go{margin-left:auto;flex:none;font-weight:700;white-space:nowrap}
 .dz-sugg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px}.dz-sugg a{font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--edge);color:var(--mute);text-decoration:none}.dz-sugg a:hover{color:#fff}

@@ -260,7 +260,7 @@
 .ppa .ppa-note{color:var(--mute);font-size:13px;margin:10px 0 0;max-width:820px}
 .ppa-sec{padding:28px 0 6px;border-top:1px solid var(--edge);margin-top:22px;max-width:100%;overflow-x:clip}
 .ppa-sec h3{font-size:clamp(22px,3vw,30px)}
-.ppa .ppa-h4{font:800 17px/1.2 Archivo,Inter,sans-serif;margin:24px 0 8px}
+.ppa .ppa-h4{font:800 17px/1.2 Poppins,Inter,sans-serif;margin:24px 0 8px}
 .ppa .chips{flex-wrap:wrap;margin:6px 0 12px}.ppa .chips button{min-height:34px;font-size:13.5px}
 .ppa-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25);vertical-align:middle}
 .ppa-stack{display:flex;height:22px;border-radius:99px;overflow:hidden;gap:2px;margin:14px 0}
@@ -290,7 +290,7 @@
 .ppa-heat thead th{font-size:11.5px;font-weight:600;vertical-align:bottom}.ppa-vh{display:inline-flex;flex-direction:column;align-items:center;gap:3px}.ppa-vh .ppa-dot{margin:0}
 .ppa-heat td{min-width:38px;font-weight:700}.ppa-heat td.ppa-self{color:var(--mute);font-weight:400}.ppa-heat td.ppa-na{color:var(--mute)}
 .ppa-ins{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ppa-ins li{padding:14px 16px;border-radius:20px;display:grid;gap:4px;font-size:14px}.ppa-ins b{font:800 22px/1.1 Archivo,Inter,sans-serif}.ppa-ins span{color:var(--mute)}
+.ppa-ins li{padding:14px 16px;border-radius:20px;display:grid;gap:4px;font-size:14px}.ppa-ins b{font:800 22px/1.1 Poppins,Inter,sans-serif}.ppa-ins span{color:var(--mute)}
 .ppa-ch svg{display:block;width:100%;height:auto;margin-top:8px}
 .ppa-ch .ppa-mb{fill:rgba(47,91,255,.55)}.ppa-ch .ppa-ma{fill:#34d378}.ppa-ax{fill:var(--mute);font-size:10px}
 .ppa-leg{display:flex;gap:16px;font-size:12.5px;color:var(--mute);margin:6px 0 0}.ppa-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
@@ -299,7 +299,7 @@
 .ppa-tsel button{flex:none;max-width:230px;text-align:left;padding:9px 12px;border-radius:16px;border:1px solid var(--edge);background:var(--glass);font-size:13px;font-weight:600;line-height:1.25;scroll-snap-align:start;color:var(--ink)}
 .ppa-tsel button small{display:block;color:var(--mute);font-weight:500;font-size:11.5px;margin-top:3px}
 .ppa-tsel button[aria-pressed=true]{border-color:var(--blue);background:rgba(47,91,255,.18)}
-.ppa-tbox{padding:16px 18px;border-radius:20px;margin-top:4px}.ppa-tbox h4{font:800 19px/1.2 Archivo,Inter,sans-serif;margin:0 0 10px}
+.ppa-tbox{padding:16px 18px;border-radius:20px;margin-top:4px}.ppa-tbox h4{font:800 19px/1.2 Poppins,Inter,sans-serif;margin:0 0 10px}
 .ppa-kv{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}.ppa-kv b{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
 .ppa-kl{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
 .ppa-card{padding:14px 16px;border-radius:18px}

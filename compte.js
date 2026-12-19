@@ -24,7 +24,7 @@ let client = null, user = null, syncing = false, lastSync = null, pending = null
 const css = document.createElement('style');
 css.textContent = `
 .acb{margin-left:10px;flex:none;height:44px;min-width:44px;padding:0 14px 0 6px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);display:flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif}
-.acb .ai{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--red));font:800 14px Archivo,sans-serif;color:#fff}
+.acb .ai{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--red));font:800 14px Poppins,sans-serif;color:#fff}
 .acb .ai svg{width:18px;height:18px}
 .acb.on{border-color:rgba(255,255,255,.35)}
 @media(max-width:820px){.acb .al{display:none}.acb{padding:0 6px}}
@@ -47,7 +47,7 @@ css.textContent = `
 .acd .ok{color:#7fe3b0;font-size:14px;margin-top:12px}
 .acs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
 .acs div{padding:14px 10px;border-radius:16px;background:rgba(255,255,255,.05);text-align:center}
-.acs b{display:block;font:800 28px/1 Archivo,sans-serif}
+.acs b{display:block;font:800 28px/1 Poppins,sans-serif}
 .acs span{font-size:12px;color:var(--mute)}
 .acr{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .acr button{flex:1 1 140px;min-height:46px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);font-weight:600}

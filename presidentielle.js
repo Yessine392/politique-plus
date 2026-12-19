@@ -35,6 +35,15 @@ function win(end, len, pool = S1) {
 }
 const CUR = win(LAST, 120), PREV = win(LAST - 120, 120);
 const NCUR = S1.filter(s => s.t > LAST - 120).length;
+/* une seule moyenne sur tout le site : les fiches candidats reprennent celle de cet onglet */
+(() => {
+  let n = 0;
+  (D.candidates || []).forEach(c => { const o = CUR[c.ini]; if (o && o.n >= 3) { c.poll = Math.round(o.m * 10) / 10; n++; } });
+  if (n === (D.candidates || []).length && n) {
+    D.candidates.sort((a, b) => b.poll - a.poll);
+    D.pollSource = {label: `Moyenne de ${NCUR} sondages de premier tour (120 jours) au ${new Date(LASTS + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short', year: 'numeric'})}`, url: MV};
+  }
+})();
 
 /* ---------- état ---------- */
 let tab = 'sondages', range = '12m', sel = new Set(MAIN), year = 2022, camp = 'tous';
@@ -276,7 +285,7 @@ function srcs(list, txt) {
 
 function view() {
   const h = location.hash.slice(1).split('-')[1];
-  if (h && TABS.some(t => t[0] === h)) tab = h;
+  tab = h && TABS.some(t => t[0] === h) ? h : 'sondages'; // l'adresse fait foi (bouton Retour du navigateur)
   const j = day('2027-04-18') - today;
   const body = {sondages: vSondages, second: vSecond, calendrier: vCalendrier, parrainages: vParrainages, campagne: vCampagne, historique: vHistorique}[tab]();
   return `<div class="view pz"><section>
@@ -290,7 +299,7 @@ function rerender() { const app = document.getElementById('app'); if (!app || !l
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pz-tab],[data-pz-range],[data-pz-sel],[data-pz-year],[data-pz-camp]'); if (!b) return;
   const d = b.dataset;
-  if (d.pzTab) { tab = d.pzTab; history.replaceState(null, '', '#presidentielle' + (tab === 'sondages' ? '' : '-' + tab)); }
+  if (d.pzTab) { tab = d.pzTab; const nh = '#presidentielle' + (tab === 'sondages' ? '' : '-' + tab); if (location.hash !== nh) history.pushState(null, '', nh); }
   if (d.pzRange) range = d.pzRange;
   if (d.pzSel) { sel.has(d.pzSel) ? sel.delete(d.pzSel) : sel.add(d.pzSel); }
   if (d.pzYear) year = +d.pzYear;
@@ -318,7 +327,7 @@ const css = `
 .pz-tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);font-weight:700;font-size:14px;color:var(--mute)}
 .pz-tabs button[aria-selected=true]{background:#f3f4ff;color:#05071a}
 .pz-grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
-.pz-card{padding:20px 22px;border-radius:24px}.pz-card h3,.pz-h{font:800 19px Archivo,Inter,sans-serif;margin:0 0 8px}.pz-h{margin:20px 0 10px}
+.pz-card{padding:20px 22px;border-radius:24px}.pz-card h3,.pz-h{font:800 19px Poppins,Inter,sans-serif;margin:0 0 8px}.pz-h{margin:20px 0 10px}
 .pz-mute{color:var(--mute);font-size:14px;margin:0 0 12px}.pz-note,.pz-src{color:var(--mute);font-size:12.5px;margin:12px 0 0}.pz-src{margin:18px 2px 0}
 .pz-note a,.pz-src a,.pz-cal small a,.pz-ev small a,.pz-t a{color:#cfd3ff}
 .pz-lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
@@ -328,7 +337,7 @@ const css = `
 .pz-an i,.pz-leg i,.pz-tip i{flex:none;width:10px;height:10px;border-radius:50%;display:inline-block}
 .pz-ab{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.05)}
 .pz-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.pz-rg{position:absolute;top:5px;height:2px;opacity:.55}
-.pz-ar b{font:800 15px Archivo,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pz-ar b{font:800 15px Poppins,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pz-ar>small{font-size:12px;font-variant-numeric:tabular-nums;color:var(--mute)}.pz-ar small.up{color:#6ff0a6}.pz-ar small.dn{color:#ff8a9b}
 .pz-plotw{position:relative;margin-top:10px}.pz-plot{width:100%;height:auto;display:block;touch-action:pan-y}
 .pz-grid{stroke:rgba(255,255,255,.08)}.pz-grid.v{stroke:rgba(255,255,255,.04)}
@@ -344,14 +353,14 @@ const css = `
 .pz-t th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:6px;white-space:nowrap;border-bottom:1px solid var(--edge)}
 .pz-t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap;font-variant-numeric:tabular-nums}.pz-t td small{display:block;color:var(--mute);font-size:11.5px}
 .pz-duels{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.pz-duel{padding:16px 18px;border-radius:22px}.pz-dh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font:800 16px Archivo,sans-serif;margin-bottom:10px}.pz-dh .pz-mute{font:500 13px Inter,sans-serif;margin:0}
+.pz-duel{padding:16px 18px;border-radius:22px}.pz-dh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font:800 16px Poppins,sans-serif;margin-bottom:10px}.pz-dh .pz-mute{font:500 13px Inter,sans-serif;margin:0}
 .pz-split{position:relative;display:flex;height:30px;border-radius:10px;overflow:hidden;margin-bottom:8px}
 .pz-split span{display:flex;align-items:center;padding:0 9px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden}.pz-split span+span{justify-content:flex-end}
 .pz-split>i{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px dashed rgba(255,255,255,.8)}.pz-split.big{height:44px;margin:6px 0 10px}.pz-split.big span{font-size:16px}
 .pz-spark{width:100%;height:70px;display:block}.pz-fifty{stroke:rgba(255,255,255,.35);stroke-dasharray:4 4}
 .pz-last{font-size:12.5px;color:var(--mute);margin:6px 0 0}.pz-duel .pz-mute{font-size:12.5px;margin:0 0 4px}
 .pz-hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:20px 22px;border-radius:24px;margin-bottom:16px}
-.pz-hero>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pz-big{font:900 48px/1 Archivo,sans-serif}.pz-hero span{color:var(--mute)}
+.pz-hero>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pz-big{font:900 48px/1 Poppins,sans-serif}.pz-hero span{color:var(--mute)}
 .pz-warn{flex:1 1 320px;font-size:13.5px;padding:10px 14px;border-radius:14px;background:rgba(255,190,60,.1);border:1px solid rgba(255,190,60,.3);color:#ffd88a}p.pz-warn{margin:14px 0 0}
 .pz-cal,.pz-ev{list-style:none;margin:0;padding:0 0 0 6px;display:grid;gap:0}
 .pz-cal li,.pz-ev li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:14px;padding:0 0 18px 22px;border-left:2px solid rgba(255,255,255,.1)}

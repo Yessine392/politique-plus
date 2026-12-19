@@ -5,19 +5,19 @@
    Votes et Présidentielle ont déjà leurs onglets). */
 (() => {
 const GROUPS = [
-  {k: 'debat', t: 'Débattre', d: 'Une question par jour, votre avis, votre boussole.', l: [
+  {k: 'debat', t: 'Débattre', d: 'Une question par jour, ton avis, ta boussole.', l: [
     ['aujourdhui', 'Le débat du jour'], ['archives', 'Tous les débats'], ['boussole', 'Ma boussole'], ['jeu', 'Jeu : qui a dit ça ?']]},
   {k: 'candidats', t: 'Les candidats', d: 'Ce qu’ils disent, ce qu’ils promettent.', l: [
-    ['candidats', 'Les 7 candidats'], ['extraits', 'Discours et citations'], ['videos', 'Vidéos'], ['promesses', 'Promesses face aux votes'], ['comparer', 'Comparer']]},
+    ['candidats', 'Les 7 candidats'], ['extraits', 'Citations'], ['videos', 'Vidéos'], ['promesses', 'Promesses face aux votes'], ['comparer', 'Comparer']]},
   {k: 'votes', t: 'Les votes', d: 'Ce que leurs partis votent au Parlement.', l: [
-    ['votes-scrutins', 'Les scrutins de l’Assemblée'], ['votes-essentiel', 'L’hémicycle en un coup d’œil'], ['votes-deputes', 'Les 574 députés'], ['votes-senat', 'Sénat'], ['votes-europe', 'Parlement européen'], ['votes-temps', 'Dans le temps'], ['votes-amendements', 'Amendements'], ['votes-apres', 'Et après ? Les conséquences']]},
+    ['votes-scrutins', 'Les scrutins'], ['votes-essentiel', 'L’essentiel en un coup d’œil'], ['votes-deputes', 'Les 574 députés'], ['votes-amendements', 'Amendements'], ['votes-temps', 'Dans le temps'], ['votes-apres', 'Et après ? Conséquences'], ['votes-themes', '11 sujets passés au crible'], ['votes-alliances', 'Qui vote avec qui'], ['votes-groupes', 'Les groupes en chiffres'], ['votes-classements', 'Classements'], ['votes-senat', 'Sénat'], ['votes-senateurs', 'Les 348 sénateurs'], ['votes-europe', 'Parlement européen']]},
   {k: 'presidentielle', t: 'Présidentielle 2027', d: 'Sondages, calendrier, parrainages.', l: [
     ['presidentielle-sondages', 'Sondages'], ['presidentielle-second', 'Second tour'], ['presidentielle-calendrier', 'Calendrier'], ['presidentielle-parrainages', 'Parrainages'], ['presidentielle-campagne', 'La campagne'], ['presidentielle-historique', 'Élections passées']]}
 ];
 // raccourcis affichés sous la barre
 const SUB = {
   debat: [['aujourdhui', 'Aujourd’hui', h => h === 'aujourdhui' || h === ''], ['archives', 'Tous les débats', h => h === 'archives' || h.startsWith('jour-')], ['boussole', 'Ma boussole', h => h.startsWith('boussole')], ['jeu', 'Qui a dit ça ?', h => h === 'jeu']],
-  candidats: [['candidats', 'Les 7 candidats', h => h === 'candidats' || h.startsWith('c-')], ['extraits', 'Discours', h => h.startsWith('extraits')], ['videos', 'Vidéos', h => h.startsWith('videos')], ['promesses', 'Promesses', h => h.startsWith('promesses')], ['comparer', 'Comparer', h => h.startsWith('comparer')]]
+  candidats: [['candidats', 'Les 7 candidats', h => h === 'candidats' || h.startsWith('c-')], ['extraits', 'Citations', h => h.startsWith('extraits')], ['videos', 'Vidéos', h => h.startsWith('videos')], ['promesses', 'Promesses', h => h.startsWith('promesses')], ['comparer', 'Comparer', h => h.startsWith('comparer')]]
 };
 const group = h => /^(c-|candidats|extraits|videos|promesses|comparer)/.test(h) ? 'candidats' : h.startsWith('votes') ? 'votes' : h.startsWith('presidentielle') ? 'presidentielle' : 'debat';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -41,7 +41,7 @@ css.textContent = `
 .mega{position:fixed;z-index:45;top:74px;left:50%;width:min(1000px,calc(100vw - 32px));transform:translate(-50%,-8px);opacity:0;visibility:hidden;transition:opacity .22s,transform .22s var(--ease),visibility 0s .22s;padding:22px;border-radius:26px;background:#0b0e2a;border:1px solid var(--edge);box-shadow:0 30px 80px rgba(0,0,0,.55);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain}
 .mega.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .22s,transform .22s var(--ease)}
 .mega .mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
-.mega h3{margin:0 0 2px;font:800 17px Archivo,sans-serif}
+.mega h3{margin:0 0 2px;font:800 17px Poppins,sans-serif}
 .mega h3 a{color:inherit;text-decoration:none}
 .mega p{min-height:2.8em;margin:0 0 10px;font-size:12.5px;color:var(--mute);line-height:1.4}
 .mega ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -64,7 +64,7 @@ css.textContent = `
   .mega .mg{grid-template-columns:1fr 1fr;gap:16px 14px}
   .mega p{min-height:0}
   .mega .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .mega .mhead b{font:800 20px Archivo,sans-serif}
+  .mega .mhead b{font:800 20px Poppins,sans-serif}
   .mega .mhead button{width:44px;height:44px;border-radius:50%;font-size:22px;color:var(--mute);background:rgba(255,255,255,.06);border:0}
   .mega:before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.2)}
 }
@@ -111,6 +111,8 @@ mega.addEventListener('click', e => {
   if (a) { close(); if (a.getAttribute('href') === location.hash) { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); } }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && mega.classList.contains('on')) close(true); });
+// le focus quitte le menu (Tab après le dernier lien) : on le referme
+mega.addEventListener('focusout', e => { if (e.relatedTarget && !mega.contains(e.relatedTarget) && e.relatedTarget !== more) close(); });
 // le compte s'ouvre par-dessus : on ferme le menu
 document.addEventListener('click', e => { if (e.target.closest('.acb')) close(); }, true);
 

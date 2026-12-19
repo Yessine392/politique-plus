@@ -357,7 +357,7 @@
 
   /* ---------- styles ---------- */
   const css = `.ppi-card{margin:14px 0;padding:16px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--edge)}
-.ppi-card h4{margin:0;font:800 16px Archivo,Inter,sans-serif}.ppi-card h4 a{color:inherit;text-decoration:none}.ppi-card h4 a:hover{text-decoration:underline}
+.ppi-card h4{margin:0;font:800 16px Poppins,Inter,sans-serif}.ppi-card h4 a{color:inherit;text-decoration:none}.ppi-card h4 a:hover{text-decoration:underline}
 .ppi-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .ppi-b{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font:700 12px Inter,sans-serif;border:1px solid var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 16%,transparent)}
 .ppi-b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -369,7 +369,7 @@
 .ppi-tl time{color:var(--mute);font-size:12.5px;font-weight:600}.ppi-tl a,.ppi-fact a,.ppi-s a,.ppi-nums a{color:var(--mute);font-size:12px}
 .ppi-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
 .ppi-nums div{padding:10px 12px;border-radius:14px;border:1px solid var(--edge);display:flex;flex-direction:column;gap:3px}
-.ppi-nums b{font:800 22px Archivo,Inter,sans-serif;line-height:1.1}.ppi-nums span{font-size:13px;line-height:1.35}
+.ppi-nums b{font:800 22px Poppins,Inter,sans-serif;line-height:1.1}.ppi-nums span{font-size:13px;line-height:1.35}
 .ppi-fact{margin:8px 0;font-size:14px;line-height:1.5}
 .ppi-s{margin-top:10px;font-size:12px;line-height:1.6;color:var(--mute)}
 .ppi-maj{margin:8px 0 0;font-size:11.5px;color:var(--mute)}
@@ -380,14 +380,14 @@
 .ppi-f select option{color:#111}.ppi-f .ppi-ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}.ppi-f .ppi-ck input{min-width:0;width:18px;height:18px}
 .ppi-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 6px}
 .ppi-res div{padding:10px 12px;border-radius:14px;border:1px solid var(--edge);display:flex;flex-direction:column;gap:2px}
-.ppi-res small{color:var(--mute);font-size:12px}.ppi-res b{font:800 22px Archivo,Inter,sans-serif}.ppi-res span{font-size:12.5px;color:var(--mute)}
+.ppi-res small{color:var(--mute);font-size:12px}.ppi-res b{font:800 22px Poppins,Inter,sans-serif}.ppi-res span{font-size:12.5px;color:var(--mute)}
 .ppi-res .ppi-new{border-color:#34d378;background:color-mix(in srgb,#34d378 10%,transparent)}
 .ppi-verdict{margin:6px 0;font-size:15px}.ppi-note{margin:6px 0 0;font-size:12px;color:var(--mute);line-height:1.45}
 .ppi-out p{margin:6px 0}
 .ppi-sum{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 .ppi-sum button{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;border-left:4px solid var(--c,var(--edge))}
-.ppi-sum button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 22%,transparent)}.ppi-sum b{font:800 18px Archivo,Inter,sans-serif}
-.ppi-h3{font:800 20px Archivo,Inter,sans-serif;margin:22px 0 4px}
+.ppi-sum button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 22%,transparent)}.ppi-sum b{font:800 18px Poppins,Inter,sans-serif}
+.ppi-h3{font:800 20px Poppins,Inter,sans-serif;margin:22px 0 4px}
 .ppi-sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 14px}
 @media (max-width:560px){.ppi-tl li{grid-template-columns:1fr;gap:0}.ppi-res b,.ppi-nums b{font-size:19px}}`;
   const st = document.createElement('style'); st.id = 'ppi-css'; st.textContent = css; document.head.appendChild(st);

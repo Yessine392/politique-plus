@@ -50,7 +50,7 @@
     const eb = stage.querySelector(':scope > .eyebrow'), h = stage.querySelector(':scope > .q'),
       vote = stage.querySelector(':scope > .vote'), subv = stage.querySelector(':scope > .subv');
     if (!eb || !h || !vote) return;
-    const isToday = !!eb.querySelector('.live');
+    const isToday = !!eb.querySelector('.live'), future = stage.dataset.when === 'future';
     const when = eb.querySelector(':scope > b')?.textContent.trim() || 'Débat';
     const text = h.textContent.replace(/\s+/g, ' ').trim();
 
@@ -60,11 +60,12 @@
     else title.textContent = when;
 
     /* encart du vote */
-    const card = el('div', 'vdj' + (isToday ? '' : ' old'));
+    const card = el('div', 'vdj' + (isToday ? '' : future ? ' old soon' : ' old'));
     card.setAttribute('role', 'group'); card.setAttribute('aria-label', isToday ? 'Vote du jour' : 'Vote');
     const top = el('div', 'vdj-top', isToday
       ? '<b><i aria-hidden="true"></i>Vote du jour · à toi de voter</b><span data-left></span>'
-      : '<b>Vote toujours ouvert</b><span>Tu peux voter sur les débats passés</span>');
+      : future ? '<b>À venir · vote en avance</b><span>Le débat ouvre ce jour-là, tu peux déjà donner ton avis</span>'
+      : '<b>Débat passé · vote toujours ouvert</b><span>Tu peux encore donner ton avis</span>');
     const inner = el('div', 'vdj-in');
     const q = el('h2', 'q');
     const lbl = el('p', 'vdj-lbl', 'Ton vote');
@@ -79,6 +80,10 @@
     typeIn(q, text);
     document.title = (text.length > 70 ? text.slice(0, 68) + '…' : text) + ' · Politique+';
 
+    /* après le vote : un lien vers la suite du parcours (candidats, boussole, débats suivants) */
+    const next = el('a', 'vdj-next', 'Et maintenant ? Compare avec les candidats <span aria-hidden="true">↓</span>');
+    next.href = '#'; inner.append(next);
+    next.addEventListener('click', e => { e.preventDefault(); const ns = app.querySelector('section.ns'); if (ns) { ns.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); ns.querySelector('a,button')?.focus({preventScroll: true}); } });
     const sync = () => card.classList.toggle('done', !!card.querySelector('[data-vote][aria-pressed="true"]'));
     sync();
     new MutationObserver(sync).observe(card, {subtree: true, attributes: true, attributeFilter: ['aria-pressed']});
@@ -89,7 +94,14 @@
     }
   }
 
-  const scan = () => app.querySelectorAll('.stage:not([data-vdj])').forEach(build);
+  /* chiffres posés sur la couleur d'un candidat : texte noir si la couleur est claire */
+  const ink = () => app.querySelectorAll('.pz-split span[style*="background"]:not([data-ink])').forEach(sp => {
+    sp.dataset.ink = '1';
+    const m = getComputedStyle(sp).backgroundColor.match(/[\d.]+/g); if (!m || (m[3] != null && +m[3] < .6)) return;
+    const L = ([r, g, b]) => { const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    const l = L(m.map(Number)); if ((l + .05) / .0556 > 1.05 / (l + .05)) sp.style.color = '#111';
+  });
+  const scan = () => { app.querySelectorAll('.stage:not([data-vdj])').forEach(build); ink(); };
   new MutationObserver(scan).observe(app, {childList: true, subtree: true});
   scan();
 })();
