@@ -78,19 +78,19 @@ def question(title):
     t = re.sub(r"\s*\((première|deuxième|nouvelle) lecture\)|\s*\(texte de la commission mixte paritaire\)|\s*\(lecture définitive\)|\s*\(article 34-1.*?\)", "", title).strip()
     m = re.match(r"(?:La |Le )?(?:proposition|projet) de (?:loi(?: organique| constitutionnelle)?|résolution) (.+)$", t, re.I)
     if not m:
-        return f"Êtes-vous favorable à ce texte : « {t} » ?"
+        return f"Es-tu favorable à ce texte : « {t} » ?"
     rest = m.group(1)
-    for pre, rep in (("visant à ", "Faut-il, selon vous, "), ("tendant à ", "Faut-il, selon vous, "), ("pour ", "Faut-il, selon vous, ")):
+    for pre, rep in (("visant à ", "Faut-il, selon toi, "), ("tendant à ", "Faut-il, selon toi, "), ("pour ", "Faut-il, selon toi, ")):
         if rest.startswith(pre) and re.match(r"(mieux |)\w+(er|ir|re)\b", rest[len(pre):]):
             return rep + re.sub(r" et à (?=\w+(er|ir|re)\b)", " et ", rest[len(pre):]) + " ?"
     w = rest.split(" ", 1)
     if w[0] in PART and len(w) > 1:
-        return f"Faut-il, selon vous, {PART[w[0]]} {w[1]} ?"
+        return f"Faut-il, selon toi, {PART[w[0]]} {w[1]} ?"
     for pre, rep in (("visant au ", "au "), ("visant aux ", "aux "), ("visant à la ", "à la "), ("visant à l'", "à l'"),
                      ("visant la ", "à la "), ("visant le ", "au "), ("visant les ", "aux "), ("visant l'", "à l'")):
         if rest.startswith(pre):
-            return "Êtes-vous favorable " + rep + rest[len(pre):] + " ?"
-    return "Êtes-vous favorable " + ("au " if re.match(r"(le )?projet", t, re.I) else "à la ") + re.sub(r"^(La |Le )", "", t)[0].lower() + re.sub(r"^(La |Le )", "", t)[1:] + " ?"
+            return "Es-tu favorable " + rep + rest[len(pre):] + " ?"
+    return "Es-tu favorable " + ("au " if re.match(r"(le )?projet", t, re.I) else "à la ") + re.sub(r"^(La |Le )", "", t)[0].lower() + re.sub(r"^(La |Le )", "", t)[1:] + " ?"
 
 
 GROUP_ORDER = ["RN", "LFI", "SOC", "EPR", "HOR", "DR", "ECOS", "GDR", "DEM", "LIOT", "UDR"]
@@ -114,7 +114,7 @@ def make_auto(target, live, used):
                f", lors d'un {v['type']}. Le texte a été {v['res'].lower()} par {p} voix pour, {c} contre et {a} abstentions."
                + (" Il s'agissait d'un texte issu d'un accord entre députés et sénateurs : il est en passe d'être définitivement adopté." if lecture and "mixte" in lecture.group(1) else "")
                + (" Le texte poursuit maintenant sa navette au Sénat." if lecture and lecture.group(1) == "première lecture" and v["res"] == "Adopté" else "")
-               + " Et vous, qu'auriez-vous voté ? Votez, puis découvrez ce qu'ont voté les groupes des candidats.")
+               + " Et toi, qu'aurais-tu voté ? Vote, puis découvre ce qu'ont voté les groupes des candidats.")
         return {"id": "j" + target.replace("-", ""), "origin": "auto", "theme": v["theme"] if v["theme"] != "Autres textes" else "Assemblée",
                 "q": question(t), "ctx": ctx, "an": [v["id"]], "voices": []}
     # Journée de motions de censure : une seule question
@@ -125,7 +125,7 @@ def make_auto(target, live, used):
            f"(adoption d'un texte sans vote). Pour renverser le gouvernement, une motion doit réunir la majorité absolue des députés (289 voix si l'Assemblée est au complet). "
            f"La plus soutenue a recueilli {(best.get('tot') or [0])[0]} voix : le gouvernement reste en place et le texte est considéré comme adopté.")
     return {"id": "j" + target.replace("-", ""), "origin": "auto", "theme": "Institutions",
-            "q": "Fallait-il, selon vous, censurer le gouvernement ?", "ctx": ctx, "an": ids, "voices": []}
+            "q": "Fallait-il, selon toi, censurer le gouvernement ?", "ctx": ctx, "an": ids, "voices": []}
 
 
 # --- anticipation : les votes importants annoncés à l'ordre du jour (live.avenir, écrit par maj_an.py) ---
@@ -169,15 +169,15 @@ def make_upcoming(iso, pts):
     if p["k"] == "censure":
         n = sum(1 for x in pts if x["k"] == "censure")
         return {"id": "j" + iso.replace("-", ""), "origin": "agenda", "theme": "Institutions",
-                "q": "Faut-il, selon vous, censurer le gouvernement ?",
+                "q": "Faut-il, selon toi, censurer le gouvernement ?",
                 "ctx": (f"Le {jour}, l'Assemblée vote sur {n} motion{'s' if n > 1 else ''} de censure. Si l'une d'elles réunit la majorité absolue des députés "
-                        "(289 voix si l'Assemblée est au complet), le gouvernement est renversé. Votez avant les députés : leur vote s'affichera ici dès qu'il sera connu."),
+                        "(289 voix si l'Assemblée est au complet), le gouvernement est renversé. Vote avant les députés : leur vote s'affichera ici dès qu'il sera connu."),
                 "pend": {"k": "censure", "iso": iso, "h": p["h"], "t": p["t"]}, "voices": []}
     t = agenda_title(p)
     ctx = (f"Le {jour}" + (f" à partir de {int(p['h'][:2])} h" + (p['h'][3:] if p['h'][3:] != '00' else '') if p["h"] else "") + ", l'Assemblée nationale "
            + ("vote sur " if p["k"] == "vote" else "examine ") + t[0].lower() + t[1:] + ". "
            + ("C'est un vote solennel : chaque député est appelé à se prononcer. " if re.search(r"solennel", p["t"], re.I) else "")
-           + "Votez avant les députés : leur vote s'affichera ici dès qu'il sera connu.")
+           + "Vote avant les députés : leur vote s'affichera ici dès qu'il sera connu.")
     th = theme_of(t)
     return {"id": "j" + iso.replace("-", ""), "origin": "agenda", "theme": th if th and th != "Autres textes" else "Assemblée", "q": question(t), "ctx": ctx,
             "pend": {"k": p["k"], "iso": iso, "h": p["h"], "t": t}, "voices": []}
