@@ -6,16 +6,121 @@
  "ctx": "Le 18 décembre 2026, les budgets de l'État et de la Sécurité sociale pour 2027 ont été définitivement adoptés, sans vote final, grâce à sept recours au 49.3 en moins de deux semaines. La gauche a répondu par quatorze motions de censure : toutes ont été rejetées, aucune n'approchant les 288 voix nécessaires, car le Rassemblement national a refusé de les voter après avoir obtenu l'indexation des retraites sur l'inflation. Les budgets s'appliqueront donc dès le 1er janvier, une première depuis la dissolution de 2024, avec un objectif de déficit public ramené à 5 %. À gauche, Raphaël Glucksmann s'est dit opposé à la censure, alors qu'une majorité de députés socialistes l'a votée.",
  "pour": "Le 49.3 répété a privé l'Assemblée d'un vote sur des budgets d'économies : censurer, c'était refuser ce passage en force et renvoyer les choix aux électeurs.",
  "contre": "Faire tomber le gouvernement à quelques mois de la présidentielle aurait laissé la France sans budget et exposée à une crise financière.",
- "an": ["v10462", "v10463"],
- "voices": [["lepen", "j19_lp", "contre"], ["attal", "j19_at", "contre"]],
+ "an": [
+  "v10462",
+  "v10463"
+ ],
+ "voices": [
+  [
+   "lepen",
+   "j19_lp",
+   "contre"
+  ],
+  [
+   "glucksmann",
+   "j19_gl",
+   "contre"
+  ],
+  [
+   "attal",
+   "j19_at",
+   "contre"
+  ],
+  [
+   "lisnard",
+   "j19_li",
+   "contre"
+  ],
+  [
+   "lepen",
+   "j19_lp2",
+   "contre"
+  ]
+ ],
  "quotes": [
-  {"id": "j19_lp", "c": "lepen", "s": "j19_prov", "t": "Le déclenchement d'une crise financière en France aurait des conséquences absolument cataclysmiques.", "note": "Pour justifier la non-censure du RN, à Mamoudzou"},
-  {"id": "j19_at", "c": "attal", "s": "j19_fi", "t": "Je considère qu'on ne peut pas faire confiance au Rassemblement national. […] Les députés de mon groupe ne censureront pas le gouvernement."}
+  {
+   "id": "j19_lp",
+   "c": "lepen",
+   "s": "j19_prov",
+   "t": "Le déclenchement d'une crise financière en France aurait des conséquences absolument cataclysmiques.",
+   "note": "Pour justifier la non-censure du RN, à Mamoudzou"
+  },
+  {
+   "id": "j19_at",
+   "c": "attal",
+   "s": "j19_fi",
+   "t": "Je considère qu'on ne peut pas faire confiance au Rassemblement national. […] Les députés de mon groupe ne censureront pas le gouvernement."
+  },
+  {
+   "id": "j19_gl",
+   "c": "glucksmann",
+   "s": "j19_f24",
+   "t": "Ce que je dis, c'est que la vraie censure, ce sera l'élection présidentielle et que le moment où on choisira le budget de la France, ce sera l'élection présidentielle.",
+   "note": "« En tant que candidat à la présidentielle », il n'aurait pas voté la censure, tout en comprenant les députés PS qui l'ont votée"
+  },
+  {
+   "id": "j19_li",
+   "c": "lisnard",
+   "s": "j19_tf1",
+   "t": "[Il] vaut mieux un budget, même très mauvais, que pas de budget.",
+   "note": "Sur France 2, pour expliquer qu'il est contre la censure"
+  },
+  {
+   "id": "j19_lp2",
+   "c": "lepen",
+   "s": "j19_eu",
+   "t": "Le RN ne censure pas le projet de loi de finances de la sécurité sociale car dans ce texte nous avons obtenu la réindexation totale des retraites.",
+   "note": "Sur X, avant les premiers votes de censure"
+  }
  ],
  "src": {
-  "j19_prov": {"m": "La Provence (AFP)", "d": "13 déc. 2026", "u": "https://www.laprovence.com/article/politique/3271700113835215/retraites-et-impots-marine-le-pen-explique-la-non-censure-du-rn-par-un-accord-sur-le-budget-et-la-menace-d-une-crise"},
-  "j19_fi": {"m": "franceinfo (via Polyfact)", "d": "9 déc. 2026", "u": "https://www.polyfact.com/videos/4AEkESZE6pM?t=27&view=video"},
-  "j19_lcp": {"m": "LCP", "d": "18 déc. 2026", "u": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d"}
+  "j19_prov": {
+   "m": "La Provence (AFP)",
+   "d": "13 déc. 2026",
+   "u": "https://www.laprovence.com/article/politique/3271700113835215/retraites-et-impots-marine-le-pen-explique-la-non-censure-du-rn-par-un-accord-sur-le-budget-et-la-menace-d-une-crise"
+  },
+  "j19_fi": {
+   "m": "franceinfo (via Polyfact)",
+   "d": "9 déc. 2026",
+   "u": "https://www.polyfact.com/videos/4AEkESZE6pM?t=27&view=video"
+  },
+  "j19_lcp": {
+   "m": "LCP",
+   "d": "18 déc. 2026",
+   "u": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d"
+  },
+  "j19_f24": {
+   "m": "France 24 (AFP)",
+   "d": "10 déc. 2026",
+   "u": "https://www.france24.com/fr/info-en-continu/20261210-budget-en-tant-que-candidat-%C3%A0-la-pr%C3%A9sidentielle-glucksmann-pas-favorable-%C3%A0-la-censure"
+  },
+  "j19_tf1": {
+   "m": "TF1 Info (direct)",
+   "d": "10 déc. 2026",
+   "u": "https://www.tf1info.fr/politique/elections/presidentielle/direct-presidentielle-budget-2027-secu-le-rn-ne-censurera-pas-pour-le-moment-mais-maintient-la-pression-sur-lecornu-les-dernieres-informations-de-ce-jeudi-10-decembre2026-2481007.html"
+  },
+  "j19_eu": {
+   "m": "Euronews",
+   "d": "11 déc. 2026",
+   "u": "http://fr.euronews.com/2026/12/11/budget-de-la-securite-sociale-lecornu-face-a-deux-motions-de-censure-le-rn-maintient-la-pr"
+  }
  },
- "figs": [["7", "recours au 49.3 en deux semaines", "j19_lcp"], ["14", "motions de censure, toutes rejetées", "j19_lcp"], ["288", "voix nécessaires pour renverser le gouvernement", "j19_lcp"]]
+ "figs": [
+  [
+   "7",
+   "recours au 49.3 en deux semaines",
+   "j19_lcp"
+  ],
+  [
+   "14",
+   "motions de censure, toutes rejetées",
+   "j19_lcp"
+  ],
+  [
+   "288",
+   "voix nécessaires pour renverser le gouvernement",
+   "j19_lcp"
+  ]
+ ],
+ "maj": 288
 }
