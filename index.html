@@ -476,15 +476,18 @@ function viewDebate(n, isToday) {
     <div class="subv"><button data-vote="neutre" data-id="${d.id}" aria-pressed="${v==='neutre'}">Sans avis</button><span id="rnote"></span>${isToday ? '<span class="timer" id="timer"></span>' : ''}</div>
     <details class="ctxt"><summary>Le contexte en 1 minute</summary><div class="in"><p style="margin:0">${esc(d.ctx)}</p>
       ${d.pour || d.contre ? `<div class="args"><div class="p"><b>L'argument pour</b>${esc(d.pour)}</div><div class="c"><b>L'argument contre</b>${esc(d.contre)}</div></div>` : ''}</div></details>
-    ${window.PPdeb ? PPdeb(d) : ''}
-    ${isToday ? statsHtml() : ''}
-    ${isToday && window.PPjour ? PPjour.hier(window.PPX) + PPjour.avenir(window.PPX) : ''}
   </section>
   ${d.voices.length ? `<section>
     <div class="sh"><div><h2 class="rv">Ce qu'en disent les candidats</h2><p class="rv" style="--d:1">${d.voices.length} prise${d.voices.length > 1 ? 's' : ''} de parole, chacune avec sa source.</p></div>
       <div class="cnav"><button data-car="-1" aria-label="Précédent">←</button><button data-car="1" aria-label="Suivant">→</button></div></div>
     <div class="car" id="car">${d.voices.map(([c, q, st], i) => quoteCard(c, q, st, i)).join('')}</div>
-  </section>` : ''}${window.PPjour ? PPjour.block(d, v) : ''}${nextSteps(d, n, isToday)}${votesFor(d.theme)}${isToday ? actuCard() : ''}</div>`;
+  </section>` : ''}
+${window.PPjour ? PPjour.block(d, v) : ''}
+  <section class="stage-more">
+    ${window.PPdeb ? PPdeb(d) : ''}
+    ${isToday ? statsHtml() : ''}
+    ${isToday && window.PPjour ? PPjour.hier(window.PPX) + PPjour.avenir(window.PPX) : ''}
+  </section>${nextSteps(d, n, isToday)}${votesFor(d.theme)}${isToday ? actuCard() : ''}</div>`;
 }
 function refreshNext() { const ns = app.querySelector('section.ns'); if (!ns) return; const k = +ns.dataset.n; ns.outerHTML = nextSteps(debateFor(k), k, ns.dataset.today === '1'); app.querySelectorAll('section.ns .rv').forEach(e => e.classList.add('in')); }
 /* --- parcours : la suite après le débat (débat à rattraper, boussole, comparateur, votes) --- */
