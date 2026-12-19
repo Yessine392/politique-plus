@@ -499,7 +499,7 @@ function nextSteps(d, n, isToday) {
   cards.push(card('#comparer', 'Comparer', 'Les candidats sur « ' + esc(d.theme) + ' »', 'Leurs propositions et citations côte à côte, thème par thème.', cards.length));
   if (cards.length < 4) cards.push(card('#presidentielle', 'Présidentielle 2027', 'Où en sont les sondages ?', 'Moyenne des intentions de vote, second tour, calendrier.', cards.length));
   const nav = isToday ? '' : `<div class="row ns-nav">${n > 0 ? `<a class="btn" href="#jour-${n - 1}">← Débat précédent</a>` : ''}<a class="btn solid" href="#aujourdhui">Débat du jour</a>${n < today ? `<a class="btn" href="#jour-${n + 1}">Débat suivant →</a>` : ''}</div>`;
-  return `<section class="ns" data-n="${n}" data-today="${isToday ? 1 : 0}"><div class="sh"><div><h2 class="rv">Et maintenant ?</h2><p class="rv" style="--d:1">${mine[d.id] ? 'Merci pour ton vote. Continue le parcours :' : 'Vote en haut de page, puis continuez le parcours :'}</p></div><a class="btn" href="#archives">Tous les débats</a></div>
+  return `<section class="ns" data-n="${n}" data-today="${isToday ? 1 : 0}"><div class="sh"><div><h2 class="rv">Et maintenant ?</h2><p class="rv" style="--d:1">${mine[d.id] ? 'Merci pour ton vote. Continue le parcours :' : 'Vote en haut de page, puis continue le parcours :'}</p></div><a class="btn" href="#archives">Tous les débats</a></div>
     <div class="ns-grid">${cards.join('')}</div>${nav}</section>`;
 }
 function statsHtml() {
