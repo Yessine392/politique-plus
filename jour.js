@@ -120,7 +120,7 @@
     const t0 = X.dateOf(X.today), list = Object.keys(P.jour || {}).filter(k => k > iso(t0)).sort().slice(0, 5)
       .map(k => ({k, d: P.jour[k], n: X.today + Math.round((new Date(k + 'T12:00') - new Date(iso(t0) + 'T12:00')) / 864e5)}));
     if (!list.length) return '';
-    return `<section class="glass pj-an pj-av"><h3>Les prochains débats</h3><p class="sub">Préparés d'après l'ordre du jour de l'Assemblée : votez en avance, avant les députés.</p>
+    return `<section class="glass pj-an pj-av"><h3>Les prochains débats</h3><p class="sub">Préparés d'après l'ordre du jour de l'Assemblée : vote en avance, avant les députés.</p>
       ${list.map(({k, d, n}) => `<a class="pj-avr" href="#jour-${n}"><span class="pj-k">${esc(new Date(k + 'T12:00').toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}))}</span><span class="pj-hq">${esc(d.q)}</span><span class="pj-go">${X.mine[d.id] ? '✓ ' + VL[X.mine[d.id]] : 'Voter →'}</span></a>`).join('')}</section>`;
   }
 
