@@ -41,7 +41,7 @@ window.PP=window.PP||{};window.PP.senat={"updated":"16 décembre 2026","names":[
   X.mirror = (my, votes, keys, get, name, col) => {
     const ids = Object.keys(my).filter(id => votes.some(v => v.id === id)); if (!ids.length) return '';
     const rows = keys.map(k => { let a = 0, t = 0; ids.forEach(id => { const p = get(votes.find(v => v.id === id), k); if (p === 'P' || p === 'C') { t++; if (p === my[id]) a++; } }); return {k, pct: t ? Math.round(100 * a / t) : null}; }).filter(r => r.pct != null).sort((x, y) => y.pct - x.pct);
-    return `<div class="glass" style="padding:20px;border-radius:22px;margin-top:18px"><h3 style="margin:0 0 4px;font:800 20px Archivo,sans-serif">Votre famille politique miroir</h3><p class="src" style="margin:0 0 14px">Accord entre vos ${ids.length} réponse${ids.length > 1 ? 's' : ''} et la position majoritaire de chaque groupe.</p><div class="mirror">${rows.map(r => `<div class="gb"><b>${esc(name(r.k))}</b><span class="bar"><i style="width:${r.pct}%;background:${col(r.k)}"></i></span><small>${r.pct} %</small></div>`).join('')}</div></div>`;
+    return `<div class="glass" style="padding:20px;border-radius:22px;margin-top:18px"><h3 style="margin:0 0 4px;font:800 20px Poppins,sans-serif">Votre famille politique miroir</h3><p class="src" style="margin:0 0 14px">Accord entre vos ${ids.length} réponse${ids.length > 1 ? 's' : ''} et la position majoritaire de chaque groupe.</p><div class="mirror">${rows.map(r => `<div class="gb"><b>${esc(name(r.k))}</b><span class="bar"><i style="width:${r.pct}%;background:${col(r.k)}"></i></span><small>${r.pct} %</small></div>`).join('')}</div></div>`;
   };
   X.you = (id, my, attr) => `<div class="you"><b style="font-size:14px">Et vous ?</b><button class="p" data-${attr}="P" data-xid="${id}" aria-pressed="${my[id] === 'P'}">Pour</button><button class="c" data-${attr}="C" data-xid="${id}" aria-pressed="${my[id] === 'C'}">Contre</button></div>`;
   X.searchBox = (id, ph, val) => `<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">${esc(ph)}</span><input id="${id}" type="search" placeholder="${esc(ph)}" value="${esc(val)}" autocomplete="off"></label>`;
@@ -103,7 +103,7 @@ window.PP=window.PP||{};window.PP.senat={"updated":"16 décembre 2026","names":[
     if (sPick != null) {
       const i = sPick, rows = S.votes.map(v => [v, ...sPos(v, i)]).filter(r => r[1] !== '-');
       const ag = SO.map(k => { let s = 0, t = 0; rows.forEach(([v, p]) => { const m = sMaj(v, k); if (!m || m === 'N' || p === 'N') return; t++; if (m === p) s++; }); return [k, t ? Math.round(100 * s / t) : null]; }).filter(x => x[1] != null && SG[x[0]][2]).sort((a, b) => b[1] - a[1]);
-      card = `<div class="glass" style="padding:20px;border-radius:22px;margin-top:12px" id="snc"><div class="hwh"><h3 style="margin:0;font:800 22px Archivo,sans-serif">${esc(S.names[i])}</h3><span class="gtag" style="--c:${sCol(S.lastg[i])}">${esc(sName(S.lastg[i]))}</span></div>
+      card = `<div class="glass" style="padding:20px;border-radius:22px;margin-top:12px" id="snc"><div class="hwh"><h3 style="margin:0;font:800 22px Poppins,sans-serif">${esc(S.names[i])}</h3><span class="gtag" style="--c:${sCol(S.lastg[i])}">${esc(sName(S.lastg[i]))}</span></div>
         <p class="src" style="margin:6px 0 12px">${rows.length} vote${rows.length > 1 ? 's' : ''} sur les ${S.votes.length} scrutins retenus ici. Accord avec la majorité des groupes des candidats :</p>
         ${ag.map(([k, p]) => `<div class="gb"><b>${esc(C[SG[k][2]].short)} · ${k}</b><span class="bar"><i style="width:${p}%;background:${sCol(k)}"></i></span><small>${p} %</small></div>`).join('')}
         <div class="dvl" style="margin-top:12px">${rows.map(([v, p]) => `<a href="${esc(v.u)}" target="_blank" rel="noopener">${X.pill(p)}<span><b>${esc(v.title)}</b><br><small class="src">${esc(v.date)} · ${v.res}</small></span></a>`).join('')}</div>
@@ -127,10 +127,10 @@ window.PP=window.PP||{};window.PP.senat={"updated":"16 décembre 2026","names":[
       </tbody></table></div>
       <p class="src" style="margin-top:12px;line-height:1.5">Source : analyses des scrutins publics publiées par le Sénat (senat.fr), relevé du ${esc(S.updated)}. Les intitulés courts sont une reformulation ; l’objet officiel figure dans le détail. Le groupe Union centriste s’appelle « Union centriste et indépendants » depuis octobre 2026.</p>
       <div id="snm">${X.mirror(sMy, S.votes, SO.filter(k => k !== 'NI'), sMaj, k => (SG[k][2] ? C[SG[k][2]].short + ' · ' : '') + k, sCol)}</div>
-      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Qui vote avec qui au Sénat ?</h3>
+      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Poppins,sans-serif">Qui vote avec qui au Sénat ?</h3>
       <p class="src rv" style="margin:0 0 12px;line-height:1.5">Part des ${recent.length} scrutins de la session 2026-2027 retenus ici où deux groupes ont adopté la même position majoritaire (calcul Politique+ à partir des données du Sénat). Vert : souvent d’accord ; rouge : rarement.</p>
       ${X.matrix(SO.filter(k => k !== 'NI'), recent, sMaj, sName, sCol)}
-      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">Suivre un sénateur</h3>
+      <h3 class="rv" style="margin:36px 0 6px;font:800 24px Poppins,sans-serif">Suivre un sénateur</h3>
       <p class="src rv" style="margin:0 0 4px">Tapez un nom (par exemple Retailleau, Amard, Jomier) ou touchez un point d’un hémicycle.</p>
       <div class="tools">${X.searchBox('snn', 'Nom d’un sénateur', sNQ)}</div><div id="snr">${sPerson()}</div>
     </section>`;

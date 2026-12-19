@@ -99,7 +99,7 @@ window.PP=window.PP||{};window.PP.sen={"updated":"16 décembre 2026","list":[{"m
   }
 
   function ranks() {
-    const Hd = t => `<h3 style="margin:36px 0 6px;font:800 24px Archivo,sans-serif">${t}</h3>`;
+    const Hd = t => `<h3 style="margin:36px 0 6px;font:800 24px Poppins,sans-serif">${t}</h3>`;
     const row = (p, r, val, sub) => `<button class="rk" data-sfk="${p.k}"><i>${r}</i><span>${dav(p)}</span><span class="rn"><b>${esc(p.n)}</b><small>${sub}</small></span><b class="rv2">${val}</b></button>`;
     const reb = L.filter(p => p.g !== 'NI' && p.loy != null && stats(p).cast.length >= 10).sort((a, b) => a.loy - b.loy || b.nreb - a.nreb).slice(0, 10);
     const anc = [...L].sort((a, b) => b.yrs - a.yrs).slice(0, 10);

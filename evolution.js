@@ -306,7 +306,7 @@
 .ppe-stats{margin-top:12px}
 .ppe-sec{padding:28px 0 6px;border-top:1px solid var(--edge);margin-top:22px}
 .ppe-sec h3{font-size:clamp(22px,3vw,30px)}
-.ppe .ppe-h4,.ppe-ins h4{font:800 17px/1.2 Archivo,Inter,sans-serif;margin:22px 0 6px}
+.ppe .ppe-h4,.ppe-ins h4{font:800 17px/1.2 Poppins,Inter,sans-serif;margin:22px 0 6px}
 .ppe-ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .ppe-ins .glass{padding:14px 16px;border-radius:20px}.ppe-ins h4{margin:0}
 .ppe-ins ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}

@@ -2,7 +2,6 @@
    Sombre granuleux par défaut : fond neutre, halos jaune et bleu, grain, Poppins + JetBrains Mono.
    « Contre » en rouge, encart « Vote du jour » (construit par refonte.js).
    Chargé après le style de index.html : il ne fait que surcharger. */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=JetBrains+Mono:wght@500&display=swap");
 
 :root{--bg:#121212;--ink:#ECECEC;--mute:#B5B5B5;--glass:rgba(30,30,30,.72);--edge:rgba(255,255,255,.1);
 --blue:#3C3CEF;--red:#E0281E;--yel:#FCD227;--mono:"JetBrains Mono",ui-monospace,monospace;--disp:Poppins,Inter,sans-serif}
@@ -104,3 +103,93 @@ html.light .vdj-lbl{color:#111;border-top-color:rgba(17,17,17,.3)}
 html.light .vb{color:#fff;border-radius:0;border:2px solid #111}
 html.light .vb.pour[aria-pressed=true],html.light .vb.contre[aria-pressed=true]{box-shadow:5px 5px 0 #111}
 html.light .tag.autre{color:#111}
+
+/* ================= finitions issues des deux panels (déc. 2026) ================= */
+
+/* mobile : le vote du jour tient au-dessus de la barre du bas, Pour et Contre côte à côte */
+.vdj #timer{display:none}
+@media(max-width:600px){
+  .pp-today{font-size:24px;margin:0 0 10px}
+  .pp-today small{display:none}
+  .vdj-top{padding:8px 14px}
+  .vdj-top span{display:none}
+  .vdj-in{padding:14px 14px 16px}
+  .vdj .eyebrow:before{display:none}
+  .vdj .q{font-size:clamp(22px,6.6vw,30px);margin:8px 0 12px}
+  .vdj-lbl{margin:10px 0 8px;padding-top:10px}
+  .vote,.vdj .vote{grid-template-columns:1fr 1fr;gap:10px}
+  .vb{min-height:56px;font-size:19px}
+  .vdj-hint{display:none}
+}
+/* débat à venir : encart bleu, distinct d'un débat passé */
+.vdj.soon{border-color:var(--blue)}
+.vdj.soon .vdj-top{background:var(--blue);color:#fff}
+
+/* bandeau de bienvenue (remplace la fenêtre qui bloquait le vote) */
+#pp-hi{position:fixed;z-index:55;left:50%;bottom:24px;transform:translateX(-50%);width:min(720px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;
+  background:var(--yel);color:#111;border:2px solid #111;box-shadow:6px 6px 0 #111;font-size:14px;line-height:1.35;animation:hiup .35s var(--ease) both}
+#pp-hi p{margin:0;flex:1}
+#pp-hi button{flex:none;min-height:40px;padding:0 12px;font:700 13px var(--disp);color:#111;border:2px solid #111;background:#fff}
+#pp-hi button[data-hi=x]{width:40px;padding:0;font-size:16px;background:transparent;border-color:transparent}
+@keyframes hiup{from{opacity:0;transform:translate(-50%,16px)}}
+@media(max-width:820px){#pp-hi{bottom:calc(88px + env(safe-area-inset-bottom));font-size:13px}#pp-hi button[data-hi=how]{display:none}}
+@media(prefers-reduced-motion:reduce){#pp-hi{animation:none}}
+
+/* onglets de Votes rangés en 3 familles */
+.vtabs{display:grid;gap:8px}
+.vtg{display:flex;align-items:center;gap:12px;min-width:0}
+.vtl{flex:none;width:118px;font:800 11px var(--disp);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.vtg .chips{flex:1;padding-bottom:2px}
+@media(max-width:820px){.vtg{display:block}.vtl{display:block;width:auto;margin:6px 0 4px}}
+
+/* restes de l'ancien style : menu, raccourcis, onglets actifs, comparateur */
+.mega{background:#181818;border-radius:14px;border:1.5px solid rgba(255,255,255,.14)}
+.mega li a{border-radius:8px}
+.mega li a[aria-current]:before{background:var(--yel)}
+.mega-bg{background:rgba(0,0,0,.6)}
+.subnav a{border-radius:8px}
+.subnav a[aria-current],.chips button[aria-pressed=true]{color:#121212;background:var(--ink);border-color:var(--ink)}
+nav{background:rgba(24,24,24,.82)}
+.mx th:first-child,.mx td:first-child{background:rgba(24,24,24,.96)}
+.mx i.pour{background:var(--blue);box-shadow:none}
+.mx i.contre{background:var(--red);box-shadow:none;border-radius:2px}
+.mx i.autre{background:var(--yel);transform:rotate(45deg);border-radius:2px;width:10px;height:10px}
+.mx tbody tr{cursor:pointer}
+.mx tbody tr:focus-visible{outline:2px solid var(--yel);outline-offset:-2px}
+
+/* cibles tactiles d'au moins 24 px */
+.src a,.src button,.subv button,.qc .src a,.qc .src button{display:inline-flex;align-items:center;min-height:28px}
+.subv button{min-height:36px;padding:0 4px}
+summary{min-height:28px}
+
+/* thème clair : textes que la conversion automatique rendait illisibles */
+html.light{--mute:#4a4a4a!important}
+html.light .cf-tabs button[aria-pressed=true]{color:#fff!important}
+html.light .pv-ver:not(.nv),html.light .pv-sum{color:#111!important}
+html.light .res.ok,html.light .gp.P{color:#0b6b35!important}
+html.light .res.ko,html.light .gp.C{color:#a3121f!important}
+html.light .res.nw{color:#2525B8!important}
+html.light .stats .fire b{background:none!important;-webkit-text-fill-color:#111;color:#111!important}
+html.light .src a{color:#111!important;text-decoration-color:rgba(17,17,17,.4)!important}
+html.light .mega{background:#FDF4DF!important;border:2px solid #111!important;box-shadow:8px 8px 0 #111}
+html.light nav{background:rgba(253,244,223,.92)!important;border-color:#111!important}
+html.light nav a[aria-current]{color:#FDF4DF!important}
+html.light nav a[aria-current]:before{background:#111!important}
+html.light .subnav a[aria-current],html.light .chips button[aria-pressed=true]{color:#FDF4DF!important;background:#111!important;border-color:#111!important}
+html.light .mx th:first-child,html.light .mx td:first-child{background:rgba(253,244,223,.97)!important}
+html.light .toast{background:#111!important;color:#FDF4DF!important}
+
+/* moins d'animations permanentes sur mobile (batterie, défilement) */
+@media(max-width:820px){.aura i{animation:none!important}}
+.vdj-next{display:none;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 16px;font:800 15px var(--disp);color:#111;background:var(--yel);text-decoration:none;border-radius:10px}
+.vdj.done .vdj-next{display:inline-flex}
+html.light .vdj-next{border:2px solid #111;border-radius:0;box-shadow:4px 4px 0 #111}
+html.light .ppa-P em,html.light .ppe-P em,html.light .ppa-res.ok,html.light .ppe-res.ok,html.light .pv-pos.P{color:#0b6b35!important}
+html.light .ppa-C em,html.light .ppe-C em,html.light .pv-pos.C,html.light em.dn{color:#a3121f!important}
+html.light .pv-pos.A{color:#6b5a1a!important}
+html.light .pz-pill,html.light .pz-dh span{color:#2b3350!important}
+/* petits téléphones (iPhone SE) : on garde la question et les deux boutons dans le premier écran */
+@media(max-width:600px) and (max-height:720px){.vdj .eyebrow,.vdj-lbl{display:none}.vdj .q{margin-top:0}.pp-today{font-size:21px;margin-bottom:8px}}
+/* message de confirmation : sur une ligne, en haut sur mobile pour ne pas cacher les résultats */
+.toast{white-space:nowrap;border-radius:10px;background:var(--ink);color:#121212;font-family:var(--disp)}
+@media(max-width:820px){.toast{bottom:auto;top:calc(74px + env(safe-area-inset-top));transform:translate(-50%,-20px)}.toast.on{transform:translate(-50%,0)}}

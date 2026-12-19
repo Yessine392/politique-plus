@@ -749,7 +749,7 @@ X("35heures",{links:{an:["v30"]}});
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const css = `.ppd-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
 .ppd-fig{padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
-.ppd-fig b{display:block;font:800 26px/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.01em}
+.ppd-fig b{display:block;font:800 26px/1.1 Poppins,system-ui,sans-serif;letter-spacing:-.01em}
 .ppd-fig span{display:block;margin-top:6px;font-size:14px;line-height:1.35;opacity:.86}
 .ppd-fig a{display:inline-block;margin-top:8px;font-size:12px;opacity:.7;color:inherit}
 .ppd-h{margin:22px 0 4px;font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}

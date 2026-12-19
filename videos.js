@@ -255,13 +255,13 @@ const css = `
 .vx-face:hover img{opacity:.7;transform:scale(1.03)}
 .vx-face:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .vx-pbtn,.vx-pt{position:relative;z-index:1}
-.vx-wm{position:absolute;top:10px;left:18px;font:900 clamp(90px,14vw,170px)/1 Archivo,sans-serif;color:var(--c);opacity:.35;letter-spacing:-.04em;z-index:0;pointer-events:none}
+.vx-wm{position:absolute;top:10px;left:18px;font:900 clamp(90px,14vw,170px)/1 Poppins,sans-serif;color:var(--c);opacity:.35;letter-spacing:-.04em;z-index:0;pointer-events:none}
 .vx-pbtn{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 18px 40px -10px var(--c)}
 .vx-pbtn svg{width:30px;height:30px;margin-left:4px}
-.vx-pt b{display:block;font:800 19px/1.2 Archivo,sans-serif}.vx-pt small{color:rgba(255,255,255,.8);font-size:14px}
+.vx-pt b{display:block;font:800 19px/1.2 Poppins,sans-serif}.vx-pt small{color:rgba(255,255,255,.8);font-size:14px}
 .vx-frame{position:absolute;inset:0}.vx-frame iframe{width:100%;height:100%;border:0;display:block}
 .vx-fb{padding:24px 26px}
-.vx-h{font:800 clamp(24px,3vw,34px)/1.1 Archivo,sans-serif;margin:12px 0 14px}
+.vx-h{font:800 clamp(24px,3vw,34px)/1.1 Poppins,sans-serif;margin:12px 0 14px}
 .vx-q{margin:0;font-size:17px;line-height:1.6;border-left:3px solid var(--c);padding:2px 0 2px 16px;max-height:15.5em;overflow:auto}
 .vx-dia{display:grid;gap:10px}.vx-dia p{margin:0;padding-left:14px;border-left:3px solid var(--c);font-size:16px;line-height:1.55}.vx-dia b{display:block;font-size:13px;color:var(--c);filter:brightness(1.6)}
 .vx-meta{margin-top:12px}
@@ -275,7 +275,7 @@ const css = `
 .vx-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 60%,var(--edge))}
 .vx-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vx-card.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
-.vx-card>b{font:700 17px/1.25 Archivo,sans-serif}
+.vx-card>b{font:700 17px/1.25 Poppins,sans-serif}
 .vx-ct{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .vx-mini{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:11px}
 .vx-seen{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08)}

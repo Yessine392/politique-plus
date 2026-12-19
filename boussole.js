@@ -80,7 +80,7 @@ function fromDaily() {
   QS.forEach(q => {
     if (q.d && (mine[q.d] === 'pour' || mine[q.d] === 'contre')) { out[q.id] = {v: mine[q.d] === 'pour' ? 2 : -2, from: 'le débat du jour'}; return; }
     const hit = (q.s || []).find(([id]) => myS[id] === 'P' || myS[id] === 'C');
-    if (hit) out[q.id] = {v: (myS[hit[0]] === 'P' ? 2 : -2) * hit[1], from: 'votre vote sur le scrutin « ' + SC[hit[0]].title + ' »'};
+    if (hit) out[q.id] = {v: (myS[hit[0]] === 'P' ? 2 : -2) * hit[1], from: 'ton vote sur le scrutin « ' + SC[hit[0]].title + ' »'};
   });
   return out;
 }
@@ -137,12 +137,12 @@ const css = `
 .bx .btabs button[aria-selected=true]{background:#f3f4ff;color:#05071a}
 .bx .bpod{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
 .bx .bpod>div{padding:20px;border-radius:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.bx .bpod .n{font:900 46px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}.bx .bpod .n small{font-size:20px;color:var(--mute)}
+.bx .bpod .n{font:900 46px/1 Poppins,sans-serif;font-variant-numeric:tabular-nums}.bx .bpod .n small{font-size:20px;color:var(--mute)}
 .bx .bpod .rk{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .bx .bpod>div:first-child{background:linear-gradient(140deg,color-mix(in srgb,var(--c) 38%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--c) 70%,transparent)}
 .bx .brow{display:grid;grid-template-columns:200px minmax(0,1fr) 64px 92px;gap:14px;align-items:center;padding:12px 16px;border-radius:18px;margin-bottom:8px}
 .bx .brow .tk{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.bx .brow .tk i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%,#fff))}
-.bx .brow b.pc{font:800 20px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.bx .brow small{color:var(--mute);font-size:12px;text-align:right}
+.bx .brow b.pc{font:800 20px Poppins,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.bx .brow small{color:var(--mute);font-size:12px;text-align:right}
 .bx .gsw{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:8px;vertical-align:-1px}
 .bx .bmap{padding:16px;border-radius:26px}.bx .bmap svg{width:100%;max-width:760px;margin:0 auto;height:auto;display:block}.bx.noan{animation:none}
 .bx .bmap text{font-family:Inter,sans-serif}
@@ -161,7 +161,7 @@ const css = `
 .bx .bnote{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.55}
 .bx .cpk{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.bx .cpk button{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);font-size:13.5px;font-weight:600}.bx .cpk button .av{width:26px;height:26px;font-size:9px}
 .bx .cpk button[aria-pressed=true]{background:#f3f4ff;color:#05071a}
-.bx .bsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.bx .bsum>div{padding:14px 16px;border-radius:20px}.bx .bsum b{display:block;font:900 28px/1 Archivo,sans-serif}.bx .bsum span{font-size:13px;color:var(--mute)}
+.bx .bsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.bx .bsum>div{padding:14px 16px;border-radius:20px}.bx .bsum b{display:block;font:900 28px/1 Poppins,sans-serif}.bx .bsum span{font-size:13px;color:var(--mute)}
 .bx .shared{padding:14px 18px;border-radius:20px;margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(90deg,rgba(47,91,255,.25),rgba(255,46,77,.18))}
 @media(max-width:560px){.bx .bsum{grid-template-columns:1fr}.bx .bsum>div{display:flex;align-items:baseline;gap:10px}}
 @media(max-width:820px){.bx .bhero{grid-template-columns:1fr}.bx .bpod{grid-template-columns:1fr}.bx .bpod>div:not(:first-child){flex-direction:row;align-items:center;padding:12px 16px}.bx .bpod>div:not(:first-child) .n{font-size:26px;margin-left:auto}.bx .brow{grid-template-columns:120px minmax(0,1fr) 50px;gap:10px;padding:10px 12px}.bx .brow small{display:none}.bx .bsum b{font-size:22px}}
@@ -176,14 +176,14 @@ const setAura = () => { const r = document.documentElement.style; r.setProperty(
 function vIntro() {
   const pre = fromDaily(), np = Object.keys(pre).length, na = answered(st.a);
   return `<section class="glass bhero">
-    <div><span class="bth">Boussole présidentielle 2027</span><h2>Quel candidat vous ressemble vraiment&nbsp;?</h2>
-    <p>${N} affirmations, de la retraite à l'Europe. Dites si vous êtes d'accord, nuancez, marquez ce qui compte le plus pour vous. On croise vos réponses avec ce que les sept candidats ont dit et avec la manière dont leurs députés ont réellement voté.</p>
+    <div><span class="bth">Boussole présidentielle 2027</span><h2>Quel candidat te ressemble vraiment&nbsp;?</h2>
+    <p>${N} affirmations, de la retraite à l'Europe. Dis si tu es d'accord, nuance, marque ce qui compte le plus pour toi. On croise tes réponses avec ce que les sept candidats ont dit et avec la manière dont leurs députés ont réellement voté.</p>
     <div class="row" style="margin-top:22px">${na ? `<button class="btn solid" data-bx="resume">Reprendre (${na}/${N})</button><button class="btn" data-bx="res">Voir mes résultats</button><button class="btn" data-bx="reset">Recommencer</button>` : `<button class="btn solid" data-bx="start">Commencer · 4 min</button>`}</div>
-    ${np && !na ? `<p class="bpre">${np} réponse${np > 1 ? 's' : ''} seront pré-remplie${np > 1 ? 's' : ''} à partir de vos votes du jour. Vous pourrez les modifier.</p>` : ''}</div>
+    ${np && !na ? `<p class="bpre">${np} réponse${np > 1 ? 's' : ''} seront pré-remplie${np > 1 ? 's' : ''} à partir de tes votes du jour. Tu pourras les modifier.</p>` : ''}</div>
     <ul class="bfeat">
       <li><i>❝</i><div><b>Ce qu'ils disent</b>Citations sourcées des débats du jour et propositions de programme.</div></li>
       <li><i>🏛</i><div><b>Ce que leurs députés votent</b>${D.scrutins.length} scrutins de l'Assemblée (Datan) et ${(D.lv || []).length} thèmes Leurs Votes.</div></li>
-      <li><i>◎</i><div><b>Une carte et un classement</b>Votre position sur deux axes, le détail question par question, un lien à partager.</div></li>
+      <li><i>◎</i><div><b>Une carte et un classement</b>Ta position sur deux axes, le détail question par question, un lien à partager.</div></li>
     </ul></section>`;
 }
 
@@ -202,7 +202,7 @@ function vQuiz() {
 
 function mapSvg(R, opts) {
   const W = 640, H = 520, P = 50, sx = x => P + (x + 1) / 2 * (W - 2 * P), sy = y => H - P - (y + 1) / 2 * (H - 2 * P);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte politique : votre position et celle des candidats sur deux axes">
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte politique : ta position et celle des candidats sur deux axes">
   <defs><radialGradient id="bxg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
   <rect x="${P}" y="${P}" width="${W - 2 * P}" height="${H - 2 * P}" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.1)"/>
   <rect x="${P}" y="${P}" width="${(W - 2 * P) / 2}" height="${(H - 2 * P) / 2}" rx="18" fill="rgba(255,46,77,.05)"/><rect x="${W / 2}" y="${P}" width="${(W - 2 * P) / 2}" height="${(H - 2 * P) / 2}" rx="18" fill="rgba(47,91,255,.06)"/>
@@ -213,7 +213,7 @@ function mapSvg(R, opts) {
   if (opts.groups) R.groups.forEach(g => { if (!g.xy) return; const x = sx(g.xy[0]), y = sy(g.xy[1]); s += `<g opacity=".8"><rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="3" transform="rotate(45 ${x} ${y})" fill="${G[g.g].color}" stroke="#05071a"/><text x="${x + 10}" y="${y + 4}" font-size="10.5" fill="#cfd2ee">${esc(g.g)}</text></g>`; });
   if (R.me && R.cands[0]?.xy) { const t = R.cands[0].xy; s += `<line x1="${sx(R.me[0])}" y1="${sy(R.me[1])}" x2="${sx(t[0])}" y2="${sy(t[1])}" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 4"/>`; }
   R.cands.forEach(r => { if (!r.xy) return; const x = sx(r.xy[0]), y = sy(r.xy[1]); s += `<g><circle cx="${x}" cy="${y}" r="17" fill="${r.c.color}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${esc(r.c.ini)}</text><text x="${x}" y="${y + 31}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f3f4ff">${esc(r.c.short)}</text></g>`; });
-  if (R.me) { const x = sx(R.me[0]), y = sy(R.me[1]); s += `<circle cx="${x}" cy="${y}" r="34" fill="url(#bxg)"/><circle cx="${x}" cy="${y}" r="13" fill="#fff"/><circle cx="${x}" cy="${y}" r="5" fill="#05071a"/><text x="${x}" y="${y - 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${opts.who || 'Vous'}</text>`; }
+  if (R.me) { const x = sx(R.me[0]), y = sy(R.me[1]); s += `<circle cx="${x}" cy="${y}" r="34" fill="url(#bxg)"/><circle cx="${x}" cy="${y}" r="13" fill="#fff"/><circle cx="${x}" cy="${y}" r="5" fill="#05071a"/><text x="${x}" y="${y - 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${opts.who || 'Toi'}</text>`; }
   return s + '</svg>';
 }
 
@@ -233,9 +233,9 @@ function vDetail(ans, w, R) {
     const tag = a == null ? ['–', 'rgba(255,255,255,.08)', '#a3a8cc'] : a >= .75 ? ['Accord', 'rgba(52,211,120,.18)', '#7ff0ac'] : a >= .5 ? ['Proche', 'rgba(163,168,204,.15)', '#d9dcf5'] : ['Désaccord', 'rgba(255,77,106,.18)', '#ff9aab'];
     const pos = v => `${(v + 2) / 4 * 100}%`;
     return `<details class="glass bqi"><summary><span class="th">${esc(q.th)}${w[q.id] ? ' · compte double' : ''}</span><b>${esc(q.t)}</b><span class="ag" style="background:${tag[1]};color:${tag[2]}">${tag[0]}</span></summary>
-      <div class="bqb"><div class="scl">${D.candidates.map(k => { const pp = CP[q.id][k.id]; return pp && pp.v != null ? `<span class="av" style="--c:${k.color};left:${pos(pp.v)};opacity:${k.id === cid ? 1 : .45};z-index:${k.id === cid ? 2 : 1}" title="${esc(k.short)}">${esc(k.ini)}</span>` : ''; }).join('')}<span class="me" style="left:${pos(u)}">Vous</span></div>
+      <div class="bqb"><div class="scl">${D.candidates.map(k => { const pp = CP[q.id][k.id]; return pp && pp.v != null ? `<span class="av" style="--c:${k.color};left:${pos(pp.v)};opacity:${k.id === cid ? 1 : .45};z-index:${k.id === cid ? 2 : 1}" title="${esc(k.short)}">${esc(k.ini)}</span>` : ''; }).join('')}<span class="me" style="left:${pos(u)}">Toi</span></div>
       <div class="sclab"><span>Pas du tout d'accord</span><span>Tout à fait d'accord</span></div>
-      <p style="margin:0;font-size:13.5px">Votre réponse : <b>${lab(u)}</b></p>
+      <p style="margin:0;font-size:13.5px">Ta réponse : <b>${lab(u)}</b></p>
       <ul>${D.candidates.map(k => `<li>${av(k)}<div><b>${esc(k.short)}</b> ${basis(q, k, CP[q.id][k.id])}</div></li>`).join('')}</ul></div></details>`;
   }).join('');
   return `<div class="cpk" role="group" aria-label="Comparer avec">${R.cands.map(r => `<button data-bx="cmp" data-c="${r.c.id}" aria-pressed="${r.c.id === cid}">${av(r.c)}${esc(r.c.short)}</button>`).join('')}</div>
@@ -247,15 +247,15 @@ function vResults(ans, w, shared) {
   if (!top.length) return `<div class="glass empty">Pas assez de réponses pour calculer une proximité. <button class="btn solid" data-bx="resume">Continuer le questionnaire</button></div>`;
   const quad = R.me ? (R.me[0] < -0.15 ? 'redistribution' : R.me[0] > 0.15 ? 'libéralisme économique' : 'centre économique') + ', ' + (R.me[1] > 0.15 ? 'autorité et tradition' : R.me[1] < -0.15 ? 'progressisme et ouverture' : 'centre sur les questions de société') : '';
   const tab = st.tab;
-  const body = tab === 'carte' ? `<div class="glass bmap">${mapSvg(R, {groups: st.grp, who: shared ? 'Profil partagé' : 'Vous'})}</div>
+  const body = tab === 'carte' ? `<div class="glass bmap">${mapSvg(R, {groups: st.grp, who: shared ? 'Profil partagé' : 'Toi'})}</div>
       <div class="row" style="margin-top:10px"><label class="bimp"><input type="checkbox" data-bx="grp" ${st.grp ? 'checked' : ''}> Afficher les groupes de l'Assemblée</label></div>
       <p class="bnote">Position calculée : chaque affirmation pèse sur l'axe économique et/ou l'axe de société. Les candidats sont placés à partir de leurs positions référencées, les groupes à partir de leurs votes réels. Une carte à deux axes simplifie forcément.</p>`
-    : tab === 'groupes' ? `<p class="bnote" style="margin:0 0 12px">Proximité entre vos réponses et les votes réels des groupes à l'Assemblée nationale (scrutins Datan et scores Leurs Votes), sur les questions liées à des votes.</p>${R.groups.filter(g => g.pct != null).map(g => `<div class="glass brow" style="--c:${G[g.g].color}"><b><span class="gsw"></span>${esc(g.g)}</b><div class="tk"><i style="width:${g.pct}%"></i></div><b class="pc">${g.pct} %</b><small>${g.n} question${g.n > 1 ? 's' : ''}</small></div>`).join('')}<p class="bnote">${GK.map(g => `<b>${g}</b> ${esc(G[g].name)}`).join(' · ')}</p>`
+    : tab === 'groupes' ? `<p class="bnote" style="margin:0 0 12px">Proximité entre tes réponses et les votes réels des groupes à l'Assemblée nationale (scrutins Datan et scores Leurs Votes), sur les questions liées à des votes.</p>${R.groups.filter(g => g.pct != null).map(g => `<div class="glass brow" style="--c:${G[g.g].color}"><b><span class="gsw"></span>${esc(g.g)}</b><div class="tk"><i style="width:${g.pct}%"></i></div><b class="pc">${g.pct} %</b><small>${g.n} question${g.n > 1 ? 's' : ''}</small></div>`).join('')}<p class="bnote">${GK.map(g => `<b>${g}</b> ${esc(G[g].name)}`).join(' · ')}</p>`
     : tab === 'detail' ? vDetail(ans, w, R)
     : `<div class="bpod">${top.slice(0, 3).map((r, i) => `<div class="glass" style="--c:${r.c.color}"><span class="rk">${['1er', '2e', '3e'][i]}</span><div class="row" style="flex-wrap:nowrap">${av(r.c, i ? 0 : 52)}<div><b style="font-size:${i ? 16 : 20}px">${esc(r.c.name)}</b><div style="font-size:12.5px;color:var(--mute)">${esc(r.c.party)}</div></div></div><span class="n">${r.pct}<small> %</small></span></div>`).join('')}</div>
       ${R.cands.map(r => `<div class="glass brow" style="--c:${r.c.color}"><div class="row" style="flex-wrap:nowrap">${av(r.c)}<b>${esc(r.c.short)}</b></div><div class="tk"><i style="width:${r.pct ?? 0}%"></i></div><b class="pc">${r.pct == null ? '–' : r.pct + ' %'}</b><small>sur ${r.n} question${r.n > 1 ? 's' : ''}</small></div>`).join('')}
-      <p class="bnote">Le pourcentage mesure l'écart entre vos réponses nuancées et la position de chaque candidat, question par question (les sujets marqués « compte double » pèsent deux fois plus). Le nombre de questions varie : David Lisnard n'a pas de groupe à l'Assemblée, ses positions ne viennent que de ses déclarations et de son programme. C'est un outil de réflexion, pas une consigne de vote.</p>`;
-  return `${shared ? `<div class="shared"><span><b>Boussole partagée</b> · ${na} réponses. Et vous, où vous situez-vous&nbsp;?</span><button class="btn solid" data-bx="mine">Faire mon test</button></div>` : ''}
+      <p class="bnote">Le pourcentage mesure l'écart entre tes réponses nuancées et la position de chaque candidat, question par question (les sujets marqués « compte double » pèsent deux fois plus). Le nombre de questions varie : David Lisnard n'a pas de groupe à l'Assemblée, ses positions ne viennent que de ses déclarations et de son programme. C'est un outil de réflexion, pas une consigne de vote.</p>`;
+  return `${shared ? `<div class="shared"><span><b>Boussole partagée</b> · ${na} réponses. Et toi, où te situes-tu&nbsp;?</span><button class="btn solid" data-bx="mine">Faire mon test</button></div>` : ''}
     <div class="bsum"><div class="glass"><b>${esc(top[0].c.short)}</b><span>le plus proche (${top[0].pct} %)</span></div><div class="glass"><b>${R.groups[0]?.pct != null ? esc(R.groups[0].g) : '–'}</b><span>groupe de députés le plus proche</span></div><div class="glass"><b>${na}/${N}</b><span>${esc(quad) || 'réponses'}</span></div></div>
     <div class="btabs" role="tablist">${[['rang', 'Classement'], ['carte', 'Carte'], ['groupes', "À l'Assemblée"], ['detail', 'Question par question']].map(([k, l]) => `<button role="tab" data-bx="tab" data-t="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
     ${body}
@@ -270,7 +270,7 @@ function view(h, quiet) {
   else if (st.mode === 'q') inner = vQuiz();
   else if (st.mode === 'res' && answered(st.a)) inner = vResults(st.a, st.w, false);
   else inner = vIntro();
-  return `<div class="view bx${quiet ? ' noan' : ''}"><section>${st.mode === 'intro' && !sh ? '' : `<div class="sh"><div><h2>Ma boussole</h2><p>${st.mode === 'q' && !sh ? 'Répondez avec nuance. Vous pouvez passer une question.' : 'Votre proximité avec les candidats et les groupes de députés.'}</p></div></div>`}${inner}</section></div>`;
+  return `<div class="view bx${quiet ? ' noan' : ''}"><section>${st.mode === 'intro' && !sh ? '' : `<div class="sh"><div><h2>Ma boussole</h2><p>${st.mode === 'q' && !sh ? 'Réponds avec nuance. Tu peux passer une question.' : 'Ta proximité avec les candidats et les groupes de députés.'}</p></div></div>`}${inner}</section></div>`;
 }
 
 // ---------- interactions ----------
@@ -298,7 +298,7 @@ document.addEventListener('click', ev => {
   if (k === 'share') {
     const R = results(st.a, st.w), top = R.cands.filter(r => r.pct != null).slice(0, 3);
     const url = location.href.split('#')[0] + '#boussole-' + enc(st.a, st.w);
-    const txt = `Ma boussole Politique+ : ${top.map(r => `${r.c.short} ${r.pct} %`).join(', ')}. Et vous ?`;
+    const txt = `Ma boussole Politique+ : ${top.map(r => `${r.c.short} ${r.pct} %`).join(', ')}. Et toi ?`;
     if (navigator.share) return navigator.share({title: 'Ma boussole Politique+', text: txt, url}).catch(() => {});
     navigator.clipboard?.writeText(txt + ' ' + url).then(() => toast('Lien copié, prêt à partager'), () => toast('Copie impossible ici'));
   }
